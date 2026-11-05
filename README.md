@@ -23,7 +23,7 @@ pip install py7zr              # only if you have .7z files (zip needs nothing e
 - EasyOCR downloads its models the first time it runs, so you need internet for the first run.
 - It uses the GPU if one is available and falls back to CPU otherwise (set `USE_GPU = False` to force CPU; in the notebook the **CPU or GPU** cell shows the device you got and lets you flip it). CPU works but is slower.
 
-## Capturing screenshots (Windows only, optional)
+## Auto Capturing screenshots (Windows only, optional otherwise you do it manually) ~ I've used it a few times, I'm not responsible if they ever ban your account for this. 
 
 `1080_macro_scrnsht.ahk` is an [AutoHotkey v2](https://www.autohotkey.com/) script that clicks through the game's pages and takes the screenshots for you. It is **Windows only**: it needs AutoHotkey and Windows' built-in **Win + PrtScn** screenshot shortcut, which saves each screenshot as a PNG in `C:\Users\<you>\Pictures\Screenshots` (named `Screenshot (180).png`, `Screenshot (181).png`, ...).
 
@@ -31,7 +31,7 @@ pip install py7zr              # only if you have .7z files (zip needs nothing e
 - Install AutoHotkey **v2** (the script starts with `#Requires AutoHotkey v2.0`).
 - Run the game in **1080p (1920×1080)** and fill the screen. All click positions are absolute screen coordinates recorded at that size, and the counter's `CROP_BOX` and templates assume 1080p screenshots too. A different resolution means clicks land in the wrong place and the crop misses the gems.
 - The game window must be titled `hololive-Dreams` (Unity window). If it isn't found, the script silently does nothing.
-- Start from the game screen the first click expects, then watch one full cycle to confirm every click lands correctly.
+- Start from the game screen the first click expects (will insert screenshot (Do a screenshot first at the 1st holomem in holomem in the main menu) , then watch one full cycle to confirm every click lands correctly.
 
 ### Controls
 | Key | Action |
@@ -276,3 +276,8 @@ OCR is the slow part. On a CPU-only runtime EasyOCR can take seconds per number,
 - If OCR can't read a number, that slot is counted as 0. Use `--debug` to catch these.
 - If two colours both match one slot, the stronger match wins.
 - Duplicate screenshots are counted twice, so make sure your zips don't overlap.
+## To Do
+- Clean up autohotkey script/Show screenshots of procedures
+- Clean up this readme
+- translations
+- Screenshot board and put into holodori.best boards
