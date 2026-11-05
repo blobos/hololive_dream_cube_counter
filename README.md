@@ -8,7 +8,8 @@ Counts Cubes in current membership board and then add cubes from your inventory 
 > **Don't want to set anything up?** Open [`cube_counter.ipynb`](cube_counter.ipynb) in [Google Colab](https://colab.research.google.com/), run the cells top to bottom and use the UI at the bottom. You only need your screenshots (or a zip / 7z of them).
 <img width="649" height="1242" alt="image" src="https://github.com/user-attachments/assets/e5b1783f-d83c-4db9-9020-6e1aaf9ac7fd" />
 
-Counts gems from inventory screenshots. For each screenshot it finds which of the 6 slots hold a gem, works out the colour and size (small/big), reads the quantity printed under it with OCR, and adds everything up across all your images.
+Counts gems from inventory screenshots. For each 1080p screenshot it finds which of the 6 slots hold a gem, works out the colour and size (small/big), reads the quantity printed under it with OCR, and adds everything up across all your images.
+<img width="1280" height="720" alt="Screenshot (235)" src="https://github.com/user-attachments/assets/18568926-1fdd-484f-ad27-e5cd59e0aa3e" />
 
 ## Install (if not using colab)
 
