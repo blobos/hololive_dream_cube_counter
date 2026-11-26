@@ -1,0 +1,91 @@
+# `cube_counter.ipynb`: revision experiment analysis
+
+## Scope and confidence
+
+This report compares the 105 exported revisions in [`colab-revisions/`](./colab-revisions/), from Oct 9 through Oct 22, 2026. It focuses on algorithm and configuration changes, not transient code/syntax failures. The revision snapshots retain code and comments, but notebook outputs were intentionally omitted. As a result:
+
+- Code comments explicitly describing a problem are treated as documented failure evidence.
+- Parameter changes without a written reason are described as experiments; the reason for the change is not assumed.
+- The final code shows what was selected, but the omitted outputs mean we cannot prove that the final settings consistently produced correct counts.
+- Revision times below are the timestamps in the exported filenames; their timezone is not recorded here.
+
+## Executive summary
+
+The notebook developed through four main stages:
+
+1. **Find the screenshot region and isolate gem colors.** Crop coordinates moved as the input framing changed; OpenCV HSV masks, contours, area cutoffs, and visual debugging were tried.
+2. **Read quantities.** PyTesseract was tested with different ROI crops, threshold polarity, color channels, and scaling. The comments record digit errors (`35` read as `3`, `1K` read as `4K`), followed by an EasyOCR switch.
+3. **Automate whole collections.** The notebook grew from single-image experiments into a reusable batch pipeline for archives/folders, with debug output, a CLI, and later a Gradio interface.
+4. **Rework detection.** Grid occupancy and a 5% color threshold replaced contour-area counting. Later revisions added pill-based occupied-slot detection, shape-solidity sizing, and optional template matching. The final default remains HSV color detection, not template matching.
+
+## Chronological experiment log
+
+| Date/time | Component | Experiment or change | Failure evidence and what followed |
+|---|---|---|---|
+| Oct 9, 19:19–19:38 | Screenshot crop | Started with `(1006, 10, 1903, 710)` (897×700), then narrowed to `(1183, 237, 1722, 370)` (539×133), and moved the top edge to `273` (539×97). | No reason is written beside these edits. They show iterative retargeting of the region, but the exports do not show the source image dimensions or the visual result. See [19:19](./colab-revisions/cube_counter_2026-10-09_1919_r001.ipynb), [19:34](./colab-revisions/cube_counter_2026-10-09_1934_r001.ipynb), and [19:38](./colab-revisions/cube_counter_2026-10-09_1938_r001.ipynb). |
+| Oct 9, 19:42–20:19 | Color masks | Added OpenCV HSV masks, then hand-tuned per-color bounds. Early experiments also used contours to distinguish gem sizes. | The code includes visual mask display and runs against `Screenshot (53).png` and `Screenshot (20).png`; no numeric accuracy results survive. |
+| Oct 9, 20:22–20:51 | Size/noise detection | Introduced contour-area cutoffs (`MIN_GEM_AREA=100`, `BIG_GEM_AREA=1200`); added bounding boxes and morphological opening. Tried a 3×3 kernel, changed it to 5×5, then returned to 3×3. | The snapshots prove parameter trials, but do not say which visual artifacts motivated each adjustment. See [20:22](./colab-revisions/cube_counter_2026-10-09_2022_r001.ipynb), [20:27](./colab-revisions/cube_counter_2026-10-09_2027_r001.ipynb), [20:47](./colab-revisions/cube_counter_2026-10-09_2047_r001.ipynb), and [20:51](./colab-revisions/cube_counter_2026-10-09_2051_r001.ipynb). |
+| Oct 9, 20:56 | Slot detection | Added six-column grid detection: count white pixels in each color mask and treat a slot as occupied at `min_pct_threshold=5.0`. | This replaces reliance on finding/classifying individual contours as the core slot detector. No failure reason is written. See [20:56](./colab-revisions/cube_counter_2026-10-09_2056_r001.ipynb). |
+| Oct 9, 21:01–21:29 | PyTesseract OCR | Tried reading the bottom 20% of each slot, initially with grayscale and inverted Otsu thresholding. Follow-up revisions tried non-inverted Otsu, red-channel processing, 4× bicubic upscaling, padding, and a badge-mask/tight-crop branch. | These are successive preprocessing experiments, but most have no recorded outcome. See [21:01](./colab-revisions/cube_counter_2026-10-09_2101_r001.ipynb), [21:15](./colab-revisions/cube_counter_2026-10-09_2115_r001.ipynb), [21:18](./colab-revisions/cube_counter_2026-10-09_2118_r001.ipynb), and [21:29](./colab-revisions/cube_counter_2026-10-09_2129_r001.ipynb). |
+| Oct 9, 22:20 | Screenshot crop | Changed the crop to `(363, 335, 1557, 560)` (1194×225). This is the crop retained in the latest main pipeline. | This large coordinate/shape change is consistent with a different screenshot framing or scale, but the notebook does not record the source resolution or explicitly explain the change. See [22:20](./colab-revisions/cube_counter_2026-10-09_2220_r001.ipynb) and [latest revision](./colab-revisions/cube_counter_2026-10-22_1322_r001.ipynb). |
+| Oct 9, 22:39–22:49 | OCR accuracy/library | Added parsing for `K/M/B` quantities. A comment says 3× upscaling was intended to fix Tesseract dropping digits, e.g. `35` → `3`. At 22:46 the notebook added EasyOCR; by 22:49 its comment says the change was to stop `1K` being read as `4K`. EasyOCR processing tried 2× and then 3× upscaling, with `text_threshold=0.5` and `low_text=0.3`. | These are the clearest documented OCR failures and responses. The code records the goal of the EasyOCR change, not proof in retained outputs that it fixed every case. See [22:39](./colab-revisions/cube_counter_2026-10-09_2239_r001.ipynb), [22:46](./colab-revisions/cube_counter_2026-10-09_2246_r001.ipynb), and [22:49](./colab-revisions/cube_counter_2026-10-09_2249_r001.ipynb). |
+| Oct 9, 23:09 onward | Batch workflow | Added per-image counting, folder totals, ordered output, and manual extra-gem entry. Later revisions consolidated image/archive processing and debug support. | This is an automation/productivity addition rather than a documented algorithm failure. |
+| Oct 21, 16:32–17:34 | Reusable pipeline/UI | Consolidated the code into a configurable pipeline and CLI; added recursive ZIP/7z handling, a `--no-crop` path, debug images, and a Gradio upload UI for multiple archives and manual extras. | No explicit failure is recorded as the reason for these additions. See [pipeline/UI revision](./colab-revisions/cube_counter_2026-10-21_1632_r001.ipynb) and [later UI revision](./colab-revisions/cube_counter_2026-10-21_1734_r001.ipynb). |
+| Oct 22, 12:16 | Occupancy and size classification | Added pill-based occupied-slot detection and shape-solidity classification. A 7×7 elliptical closing bridges gaps in masks; solidity `>=0.92` means small, otherwise big. The last occupied slot can be skipped as the orb. | The code explicitly says raw pixel counts did not separate sizes reliably because color masks cover different amounts for different colors. This is the clearest documented reason for replacing area-based size classification. See [12:16](./colab-revisions/cube_counter_2026-10-22_1216_r001.ipynb). |
+| Oct 22, 12:16 onward | Alternative detector | Added an optional template-matching route using saved gem patches and a `0.85` match-score cutoff. | It remains an alternative; the latest config selects `DETECTOR="color"`. No reason or comparative result for preferring color over templates is recorded. |
+| Oct 22, 12:16–12:40 | OCR ROI/performance | Changed the text ROI start from 80% to 72% of strip height. The comment explicitly says 80% cut the digits in half. The final path uses 3× upscaling, trims 15% from each side, normalizes contrast, and first tries EasyOCR recognition without text detection, falling back to `readtext()`. | The ROI change has an explicit failure reason. The recognition shortcut is described as faster; the fallback remains for cases where `recognize()` fails. See [12:16](./colab-revisions/cube_counter_2026-10-22_1216_r001.ipynb) and [12:40](./colab-revisions/cube_counter_2026-10-22_1240_r001.ipynb). |
+
+## HSV color-bound states
+
+The values below are OpenCV HSV `(H, S, V)` lower/upper bounds. `H` uses OpenCV's 0–179 scale. These are the distinct valid states visible in the notebook's color-bound function; transient malformed code is excluded.
+
+| First visible | Blue | Green | Yellow | Red/orange |
+|---|---|---|---|---|
+| Oct 9, 19:49 | `[100,50,50]–[130,255,255]` | `[35,50,50]–[85,255,255]` | `[20,50,50]–[35,255,255]` | Initially orange `[10,50,50]–[20,255,255]` |
+| Oct 9, 19:53 | same | same | same | Replaced orange with red `[0,50,50]–[10,255,255]` |
+| Oct 9, 20:19 | `[95,80,80]–[125,255,255]` | `[40,100,100]–[80,255,255]` | `[12,150,120]–[28,255,255]` | `[0,150,100]–[10,255,255]` |
+| Oct 9, 20:22 | Broadened to `[85,40,80]–[135,255,255]` | unchanged | unchanged | unchanged |
+| Oct 19, 22:39 | `[95,120,80]–[125,255,255]` | `[60,120,80]–[95,255,255]` | `[18,120,100]–[38,255,255]` | Red was corrected in the next valid state |
+| Oct 19, 22:43 → latest | same | same | same | `[160,60,80]–[179,255,255]`; low-hue `[0,60,80]–[10,255,255]` is mentioned as an optional second band but left commented |
+
+At 19:49, `threshold_percent` could expand or narrow every bound; its default was `0`. That percentage-based adjustment was later replaced by explicit hand-tuned bounds. The stated intent was to isolate vibrant colors from pale UI backgrounds; the reasons for the individual numeric changes are otherwise not documented. The final bound function and comments are in [the Oct 21 consolidated pipeline](./colab-revisions/cube_counter_2026-10-21_1632_r001.ipynb).
+
+## Other thresholds and final settings
+
+| Component | Experiments/states | Latest selected setting |
+|---|---|---|
+| Contour filtering | Early `area > 50`, then an area split around `400`; later explicit `MIN_GEM_AREA=100` and `BIG_GEM_AREA=1200`. | Area is no longer the size classifier. |
+| Grid color occupancy | `min_pct_threshold=5.0` was introduced for the percentage of mask pixels in a slot. | `MIN_SLOT_PCT=5.0`; best matching color is selected for each candidate slot. |
+| Occupied-slot detection | Added later using the light quantity pill: inspect 73–89% of strip height, require at least 50% light/low-saturation pixels; ignore the last occupied slot when it is the orb. | `PILL_ZONE_FRAC=(0.73,0.89)`, `PILL_MIN_FRAC=0.5`, `ORB_IS_LAST_ITEM=True`; light pixels use `S<50`, `V>190`. |
+| Small/big classification | Area thresholds were replaced because area was inconsistent across color masks. | Morphological close with a 7×7 ellipse; `SIZE_SOLIDITY_THRESHOLD=0.92` means small. |
+| Template matching | Added as another possible detector. | `TEMPLATE_MIN_SCORE=0.85`, but `DETECTOR="color"` remains selected. |
+| OCR detector | EasyOCR `readtext()` with `text_threshold=0.5`, `low_text=0.3`; later a recognition-only path was attempted. | `OCR_SKIP_DETECTION=True`: try `recognize()` on the already-cropped slot; fall back to `readtext()` if it raises. |
+
+## OCR experiment chain
+
+1. **Tesseract baseline (Oct 9, 21:01):** crop the bottom 20% of a slot; grayscale; inverted Otsu; restrict recognition to digits.
+2. **Polarity/channel/preprocessing trials:** switch to non-inverted Otsu (21:15), then red-channel processing, 4× bicubic enlargement and padding (21:18); another branch tried thresholding the badge mask, a tight badge crop, and 20-pixel white padding (21:29). No retained comments say which of these variants performed best.
+3. **Tesseract digit-read issue (22:39):** the code comment says 3× enlargement was to address `35` being read as `3`. A later branch tried red-channel Otsu and added `I`/`l` to the whitelist as alternatives for `1` (22:41). These are documented attempted fixes; the snapshots do not establish that either one worked.
+4. **EasyOCR switch (22:46–22:49):** replaced Tesseract for the main OCR route. It began at 2×, moved to 3×, used a digits/decimal/`K` allowlist, and added EasyOCR text thresholds. The comment identifies `1K` → `4K` as the problem this was intended to address. This is the strongest evidence of a library switch motivated by recognition quality.
+5. **Current OCR crop (Oct 21–22):** text ROI initially began at 80% of strip height, then moved to 72% because the 80% crop cut digits in half. Final preprocessing trims 15% of each slot's width, enlarges 3×, normalizes grayscale contrast, converts back to RGB, and uses EasyOCR.
+6. **Current OCR execution:** use recognition-only on the isolated quantity as a speed optimization, with `readtext()` fallback. The parser supports `K`, `M`, and `B` suffixes. The allowlist is still `"0123456789.kK"`, so OCR itself is not configured to recognize `M` or `B` even though the parser can parse them.
+
+The latest main OCR configuration is in [the final revision](./colab-revisions/cube_counter_2026-10-22_1322_r001.ipynb). Older Tesseract code/comments remain in earlier or experimental notebook cells; their presence does not mean the latest main function uses Tesseract.
+
+## What was actually verified, and what is missing
+
+### Evidence of hands-on tests
+
+- The early cells repeatedly load `Screenshot (53).png` and `Screenshot (20).png`, apply HSV masks, inspect slot percentages, draw bounding boxes, and display OCR crops.
+- Later cells run one-image and folder-level counting, then print cumulative totals. Debug mode saves color masks and OCR crops.
+- Comments document three concrete problems that drove changes: Tesseract dropped a digit (`35` → `3`); EasyOCR was introduced to address `1K` → `4K`; and the 80%-height OCR crop cut digits in half.
+- These are signs of iterative visual/manual verification. The comments do not preserve a before/after count or a written record of what you saw in the images.
+
+### Limits of the reconstruction
+
+- There are no formal assertions, `pytest`/`unittest` cases, or explicit expected-versus-actual comparisons in the 105 snapshots.
+- Outputs were omitted when the notebooks were exported. Consequently, the actual masks, OCR strings, printed totals, and success/failure of the final settings are unavailable for this analysis.
+- The crop changed from 897×700, through smaller strips, to 1194×225. This supports your recollection that the input framing/size changed, but the notebook does not record the original image dimensions or explain the reason for each crop edit.
+- The many HSV edits show color-tuning experiments, but except for the general pale-background comment, the snapshots do not state which colors were being missed or falsely detected at each state. It would be inaccurate to label every changed bound a proven failure or to claim the final values were quantitatively validated.
+
+**Bottom line:** the final chosen approach is HSV color detection plus pill-based slot detection and shape-solidity sizing, with EasyOCR for quantities, 3× OCR scaling, the `(363,335,1557,560)` screenshot crop, and optional template detection left disabled. The recorded comments explain some key fixes, but the missing notebook outputs prevent proving that the final pipeline passed a visual or ground-truth accuracy check.
