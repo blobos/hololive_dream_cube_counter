@@ -69,3 +69,10 @@
   for the labeling protocol and human-readable run log. Per-run JSON reports
   keep detailed options, per-image scores, gains, and clipping diagnostics under
   ignored `temp/experiments/`.
+
+## 2026-11-29 — Added human labeling checklist
+
+- Added separate `label_gems.py` and export commands for the filter-off and
+  yellow-filter datasets at the top of `plan.md`.
+- The commands use distinct temporary state and answer-key paths, preserving
+  existing label files and making the paired accuracy runs reproducible.

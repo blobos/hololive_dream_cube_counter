@@ -1,5 +1,41 @@
 # Plan: Variable-layout and color-robust gem counting
 
+## Tasks for human
+
+### Create hand-verified color-experiment labels
+
+The current inputs are extracted under `temp/color_experiment_inputs/` (not
+`temp/test_images/`). Label each set separately. Leave the labeler blank and
+enter the quantities visible in each screenshot; keep the two state files
+separate so they do not overwrite existing labels.
+
+```bash
+.venv/bin/python label_gems.py \
+  temp/color_experiment_inputs/unfiltered \
+  --state temp/color_experiment_labels/unfiltered.json \
+  --prefill blank
+.venv/bin/python label_gems.py \
+  temp/color_experiment_inputs/yellow_filter \
+  --state temp/color_experiment_labels/yellow_filter.json \
+  --prefill blank
+```
+
+After reviewing both sets, export their answer keys:
+
+```bash
+.venv/bin/python label_gems.py \
+  --state temp/color_experiment_labels/unfiltered.json \
+  --export temp/color_experiment_labels/unfiltered_expected.json
+.venv/bin/python label_gems.py \
+  --state temp/color_experiment_labels/yellow_filter.json \
+  --export temp/color_experiment_labels/yellow_filter_expected.json
+```
+
+These answer keys are inputs to the paired `none` versus `pill-neutral`
+experiments documented in
+[`docs/color_normalization_experiments.md`](docs/color_normalization_experiments.md).
+Keep the label states until the keys have been exported and checked.
+
 ## Goal
 
 Keep the current 1920x1080 crop behavior as the geometry baseline while making
