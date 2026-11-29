@@ -18,6 +18,72 @@ The notebook developed through four main stages:
 3. **Automate whole collections.** The notebook grew from single-image experiments into a reusable batch pipeline for archives/folders, with debug output, a CLI, and later a Gradio interface.
 4. **Rework detection.** Grid occupancy and a 5% color threshold replaced contour-area counting. Later revisions added pill-based occupied-slot detection, shape-solidity sizing, and optional template matching. The final default remains HSV color detection, not template matching.
 
+## Running experiments
+
+`tests/` is the conventional place for automated tests. The synthetic tests there are unit tests; `test_pipeline_fixture.py` is an integration/regression test because it runs the real detector and OCR against screenshots. Use `experiments/` for exploratory comparisons. Neither folder is part of the shippable counter.
+
+The experiment runner imports the production pipeline rather than copying it:
+
+```bash
+python -m experiments.run_counter_experiments \
+  --images ~/Downloads/holocube \
+  --engine easyocr \
+  --reader-mode production \
+  --preprocess current \
+  --output temp/experiments/easyocr-current.json
+```
+
+The JSON report records each image's expected and actual inventories, exact-image count, mismatched labels, total absolute quantity error, elapsed time, and selected options. Run another variant with a different set of flags and compare its report. The runner requires the hand-labelled `tests/fixtures/holocube_expected.json` and a directory containing those screenshots.
+
+For a fair comparison, change one setting at a time and keep the rest at their defaults. The report stores every option so combined experiments remain reproducible. Tesseract is optional: install the Python wrapper with `pip install pytesseract` and install the native Tesseract executable separately so it is on `PATH`.
+
+| Area | Production baseline | Candidate to compare | Runner controls |
+|---|---|---|---|
+| Screenshot crop | Fixed `(363, 335, 1557, 560)` for 1920×1080 | Scale the box to the screenshot resolution, provide a custom box, or skip cropping | `--crop-mode fixed|scaled|none`, `--crop-box`, `--reference-size` |
+| OCR engine | EasyOCR | Tesseract | `--engine easyocr|tesseract`; Tesseract also needs the `pytesseract` package and the Tesseract executable installed |
+| EasyOCR call | `readtext()` then `recognize()` if no text is found | Compare either call alone | `--reader-mode production|readtext|recognize` |
+| OCR preprocessing | Current trimmed, 3× upscaled, normalized grayscale returned as RGB | Grayscale, Otsu, inverted Otsu, red-channel Otsu | `--preprocess`, `--roi-top`, `--trim-x`, `--upscale` |
+| Tesseract segmentation | Not used in production | Try another page segmentation mode | `--psm` |
+| OCR character whitelist | Digits, decimal point, and `K` | Add `I`/`l` candidates when testing whether OCR confuses them with `1` | `--allowlist` |
+| Gem detector | HSV colour masks | Template matching | `--detector color|template`; template mode needs `gem_templates/` |
+| HSV bounds | Current tuned bounds | Earlier Oct 9 bounds or a second low-hue red band | `--color-bounds current|oct9-2019|red-wrap` |
+| Color normalization | None | White-balance from the cropped quantity-pill band | `--color-normalization none|pill-neutral`; experimental, fixed-crop only |
+| Slot occupancy | Light quantity-pill detection | Treat a slot as occupied when a colour mask crosses the slot threshold | `--occupancy pill|color`, `--min-slot-pct` |
+| Small/big classification | Shape solidity, cutoff `0.92` | Contour area with an editable cutoff | `--size-method solidity|area`, `--area-threshold` |
+| Mask morphology | 7×7 elliptical close in the current solidity classifier | No morphology, or 3×3/5×5 open and 3×3/5×5/7×7 close | `--morphology current|none|open-3|open-5|close-3|close-5|close-7` |
+
+Examples:
+
+```bash
+# Compare the earlier Tesseract preprocessing trials
+python -m experiments.run_counter_experiments \
+  --images ~/Downloads/holocube --engine tesseract \
+  --preprocess otsu-inverted --upscale 4 --psm 7 \
+  --allowlist 0123456789Il.kK \
+  --output temp/experiments/tesseract-inverted-4x.json
+
+# Test resolution-scaled cropping with the historical colour bounds
+python -m experiments.run_counter_experiments \
+  --images ~/Downloads/holocube --crop-mode scaled \
+  --color-bounds oct9-2019 --output temp/experiments/scaled-old-hsv.json
+
+# Try the alternative occupancy and area-size heuristics
+python -m experiments.run_counter_experiments \
+  --images ~/Downloads/holocube --occupancy color \
+  --size-method area --area-threshold 400 --morphology open-5 \
+  --output temp/experiments/color-occupancy-area.json
+```
+
+The runner's answer key is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs manually labelled slot crops and their expected text. Adaptive crop detection remains a follow-up; the runner now has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. It is disabled by default and needs hand-labelled examples before its accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
+
+Run the automated tests with:
+
+```bash
+python -m pytest tests -q
+```
+
+This tests the unit helpers and production regression suite. The experiment runner is an opt-in evaluation tool, not a unit test and not part of the release.
+
 ## Chronological experiment log
 
 | Date/time | Component | Experiment or change | Failure evidence and what followed |
@@ -59,7 +125,7 @@ At 19:49, `threshold_percent` could expand or narrow every bound; its default wa
 | Occupied-slot detection | Added later using the light quantity pill: inspect 73–89% of strip height, require at least 50% light/low-saturation pixels; ignore the last occupied slot when it is the orb. | `PILL_ZONE_FRAC=(0.73,0.89)`, `PILL_MIN_FRAC=0.5`, `ORB_IS_LAST_ITEM=True`; light pixels use `S<50`, `V>190`. |
 | Small/big classification | Area thresholds were replaced because area was inconsistent across color masks. | Morphological close with a 7×7 ellipse; `SIZE_SOLIDITY_THRESHOLD=0.92` means small. |
 | Template matching | Added as another possible detector. | `TEMPLATE_MIN_SCORE=0.85`, but `DETECTOR="color"` remains selected. |
-| OCR detector | EasyOCR `readtext()` with `text_threshold=0.5`, `low_text=0.3`; later a recognition-only path was attempted. | `OCR_SKIP_DETECTION=True`: try `recognize()` on the already-cropped slot; fall back to `readtext()` if it raises. |
+| OCR detector | EasyOCR `readtext()` with `text_threshold=0.5`, `low_text=0.3`; later a recognition-only path was attempted. | The current `cube_counter.py` uses `readtext()` first and calls `recognize()` only if it finds no text. The experiment runner can compare that production behavior with either call alone. |
 
 ## OCR experiment chain
 
@@ -68,7 +134,7 @@ At 19:49, `threshold_percent` could expand or narrow every bound; its default wa
 3. **Tesseract digit-read issue (22:39):** the code comment says 3× enlargement was to address `35` being read as `3`. A later branch tried red-channel Otsu and added `I`/`l` to the whitelist as alternatives for `1` (22:41). These are documented attempted fixes; the snapshots do not establish that either one worked.
 4. **EasyOCR switch (22:46–22:49):** replaced Tesseract for the main OCR route. It began at 2×, moved to 3×, used a digits/decimal/`K` allowlist, and added EasyOCR text thresholds. The comment identifies `1K` → `4K` as the problem this was intended to address. This is the strongest evidence of a library switch motivated by recognition quality.
 5. **Current OCR crop (Oct 21–22):** text ROI initially began at 80% of strip height, then moved to 72% because the 80% crop cut digits in half. Final preprocessing trims 15% of each slot's width, enlarges 3×, normalizes grayscale contrast, converts back to RGB, and uses EasyOCR.
-6. **Current OCR execution:** use recognition-only on the isolated quantity as a speed optimization, with `readtext()` fallback. The parser supports `K`, `M`, and `B` suffixes. The allowlist is still `"0123456789.kK"`, so OCR itself is not configured to recognize `M` or `B` even though the parser can parse them.
+6. **Current OCR execution:** the production code calls `readtext()` on the isolated quantity, then tries `recognize()` if no text was found. The parser supports `K`, `M`, and `B` suffixes. The allowlist is still `"0123456789.kK"`, so OCR itself is not configured to recognize `M` or `B` even though the parser can parse them. The experiment runner exposes `production`, `readtext`, and `recognize` modes.
 
 The latest main OCR configuration is in [the final revision](./colab-revisions/cube_counter_2026-10-22_1322_r001.ipynb). Older Tesseract code/comments remain in earlier or experimental notebook cells; their presence does not mean the latest main function uses Tesseract.
 

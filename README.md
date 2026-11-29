@@ -80,7 +80,7 @@ Pass any mix of `.zip` / `.7z` files and folders. Arbitrary nesting is handled t
 ```bash
 python cube_counter.py Screenshots.zip
 python cube_counter.py a.zip b.zip some_folder/
-python cube_counter.py cropped_output/ --no-crop   # images are already cropped
+python cube_counter.py temp/cropped_output/ --no-crop   # images are already cropped
 python cube_counter.py Screenshots.zip --debug     # save masks + OCR crops
 python cube_counter.py Screenshots.zip --no-extras # skip the manual-extras prompt
 ```
@@ -259,12 +259,12 @@ cc.print_totals(totals)
 
 | Folder | Contents |
 |---|---|
-| `extracted_images/` | Unpacked archives, one subfolder per archive |
-| `cropped_output/` | Cropped strips (duplicate filenames get `_2`, `_3`, …) |
+| `temp/extracted_images/` | Unpacked archives, one subfolder per archive |
+| `temp/cropped_output/` | Cropped strips (duplicate filenames get `_2`, `_3`, …) |
 | `gem_templates/` | Gem icons for template detection (created by `make_templates`, never deleted automatically) |
 | `debug_output/` | Only with `--debug`: OCR crops, plus colour masks in colour mode |
 
-`extracted_images/` and `cropped_output/` are **deleted and recreated at the start of every run** so old files are never counted. Don't keep anything in them. (With `--no-crop`, `cropped_output/` is left alone, so you can point the script at it.)
+`temp/extracted_images/` and `temp/cropped_output/` are temporary working folders. A normal run deletes and recreates both at startup; `--no-crop` clears only `temp/extracted_images/` and leaves `temp/cropped_output/` intact so it can be used as input. The last run's outputs remain available for inspection until the next run. Remove `temp/` manually when you no longer need those outputs.
 
 ## Speed
 

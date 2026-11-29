@@ -26,7 +26,7 @@ Install:
 Usage (any mix of zips, 7z files and folders; zips inside zips are opened too):
     python cube_counter.py Screenshots.zip
     python cube_counter.py a.zip b.zip some_folder/
-    python cube_counter.py cropped_output/ --no-crop # already-cropped images
+    python cube_counter.py temp/cropped_output/ --no-crop # already-cropped images
     python cube_counter.py a.zip --debug             # save masks / OCR crops
     python cube_counter.py a.zip --no-extras
 """
@@ -52,8 +52,8 @@ from PIL import Image
 CROP_BOX = (363, 335, 1557, 560)
 
 # Where things go
-EXTRACT_DIR = "extracted_images"
-CROPPED_DIR = "cropped_output"
+EXTRACT_DIR = os.path.join("temp", "extracted_images")
+CROPPED_DIR = os.path.join("temp", "cropped_output")
 DEBUG_DIR = "debug_output"
 
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".bmp")
@@ -382,21 +382,28 @@ def preprocess_slot_text(img_bgr, slot_index, num_slots=NUM_SLOTS):
     return cv2.cvtColor(gray, cv2.COLOR_GRAY2RGB)
 
 
-def ocr_slot_quantity(img_bgr, slot_index, num_slots=NUM_SLOTS):
+def ocr_slot_quantity(img_bgr, slot_index, num_slots=NUM_SLOTS,
+                      ocr_recognizer=None, ocr_preprocessor=None):
     """Reads the quantity for one slot. Returns (count, raw_text, processed_img)."""
-    processed = preprocess_slot_text(img_bgr, slot_index, num_slots)
-
-    reader = get_reader()
-    results = reader.readtext(
-        processed,
-        allowlist=OCR_ALLOWLIST,
-        detail=0,
-        text_threshold=0.5,
-        low_text=0.3,
+    preprocess = (
+        preprocess_slot_text if ocr_preprocessor is None else ocr_preprocessor
     )
-    raw_text = "".join(results)
+    processed = preprocess(img_bgr, slot_index, num_slots)
 
-    if not raw_text:
+    if ocr_recognizer is not None:
+        raw_text = ocr_recognizer(processed)
+    else:
+        reader = get_reader()
+        results = reader.readtext(
+            processed,
+            allowlist=OCR_ALLOWLIST,
+            detail=0,
+            text_threshold=0.5,
+            low_text=0.3,
+        )
+        raw_text = "".join(results)
+
+    if not raw_text and ocr_recognizer is None:
         # Nothing at all was found: recognition-only mode can still answer,
         # because it has no detector that could have missed the line.
         try:
@@ -408,10 +415,19 @@ def ocr_slot_quantity(img_bgr, slot_index, num_slots=NUM_SLOTS):
     return parse_quantity(raw_text), raw_text, processed
 
 
-def ocr_all_slots(img_bgr, slots, debug_dir=None, tag=""):
+def ocr_all_slots(img_bgr, slots, debug_dir=None, tag="",
+                  ocr_recognizer=None, ocr_preprocessor=None):
     """Adds a 'count' to every detected slot dict (in place) and returns it."""
     for slot_index, info in slots.items():
-        count, raw_text, processed = ocr_slot_quantity(img_bgr, slot_index)
+        if ocr_recognizer is None and ocr_preprocessor is None:
+            count, raw_text, processed = ocr_slot_quantity(img_bgr, slot_index)
+        else:
+            count, raw_text, processed = ocr_slot_quantity(
+                img_bgr,
+                slot_index,
+                ocr_recognizer=ocr_recognizer,
+                ocr_preprocessor=ocr_preprocessor,
+            )
         info["count"] = count
 
         if debug_dir:
@@ -461,12 +477,15 @@ def auto_crop_box(image_path, crop_box=CROP_BOX):
     return crop_box
 
 
-def count_gems(image_path, crop_box=None, min_pct_threshold=MIN_SLOT_PCT, debug=False):
+def count_gems(image_path, crop_box=None, min_pct_threshold=MIN_SLOT_PCT, debug=False,
+               ocr_recognizer=None, ocr_preprocessor=None):
     """
     Full pipeline for one screenshot.
 
     crop_box : optional (left, top, right, bottom) applied before processing
     debug    : if True, prints OCR results and saves masks + OCR crops to DEBUG_DIR
+    ocr_recognizer : optional callable that reads one preprocessed quantity crop
+    ocr_preprocessor : optional callable that prepares a quantity crop
 
     Returns (slots, inventory), e.g. inventory = {"blue small": 40, "blue big": 1000, ...}
     """
@@ -502,7 +521,17 @@ def count_gems(image_path, crop_box=None, min_pct_threshold=MIN_SLOT_PCT, debug=
                       f"(colour {info['signal_pct']}%, solidity {info['solidity']})")
 
     # 3. OCR the quantity under each detected gem
-    slots = ocr_all_slots(img, slots, debug_dir=debug_dir, tag=tag)
+    if ocr_recognizer is None and ocr_preprocessor is None:
+        slots = ocr_all_slots(img, slots, debug_dir=debug_dir, tag=tag)
+    else:
+        slots = ocr_all_slots(
+            img,
+            slots,
+            debug_dir=debug_dir,
+            tag=tag,
+            ocr_recognizer=ocr_recognizer,
+            ocr_preprocessor=ocr_preprocessor,
+        )
 
     # 4. Build the inventory dict
     return build_inventory(slots)

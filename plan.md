@@ -14,6 +14,10 @@ colors reliably, and exclude the Holomem/orb tile.
 - The phone examples have responsive layouts: one has items on two rows, while
   the other has a single row. Scaling the existing rectangle by image dimensions
   cannot reliably find every row.
+- The local `Screenshots.7z` and `Screenshot_yellow_filter.7z` archives contain
+  54 and 55 images respectively, all at 1920x1080. The filter-off set is the
+  control; the filtered set supplies one dominant cast level, not a range of
+  strengths.
 - The new warm-filter examples show that a fixed HSV range for the purple dialog
   and the gem colors may change under a yellow cast. The cast can affect both
   panel localization and gem classification.
@@ -69,6 +73,12 @@ This supports using the quantity-pill background as a candidate neutral
 reference after locating it. The two warm samples appear to represent a similar
 cast level, so they do not establish robustness across yellowing intensities.
 
+The archive-backed experiment prototype finds a pill reference in all 54
+filter-off and all 55 yellow-filter screenshots by taking the median of bright
+pixels in the existing quantity-pill band. The median references were
+`[239, 233, 233]` and `[127, 179, 233]` respectively. This is a fixed-crop
+experiment, not a general dialog or pill detector.
+
 A per-channel adjustment based on the warm pill shifted a sampled green gem hue
 from 65 to 77, closer to the unfiltered sample's hue of 80, but the screenshots
 are not matched captures and the test patch was selected manually. The median
@@ -113,7 +123,7 @@ checks.
 
 #### Task 2: Evaluate color-cast normalization
 
-**Status:** Pending
+**Status:** In progress; inventory-accuracy validation pending
 
 **Description:** In development-only experiments, compare color classification
 with no correction, a robust white/neutral reference patch from known UI
@@ -220,9 +230,10 @@ cannot be verified as one focused change.
 
 - Are the supplied phone screenshots representative of the layouts to support,
   or should we collect more resolutions and item counts before implementation?
-- Do the two warm-filter screenshots represent the same filter intensity? Their
-  quantity-pill samples are nearly identical; use controlled synthetic casts to
-  test other levels, while keeping real screenshots as separate validation.
+- The two supplied warm screenshots and all 55 images in the yellow-filter
+  archive have nearly identical pill samples. Collect real screenshots at
+  additional cast strengths; synthetic casts can probe the channel-gain model
+  but are not evidence of real-filter accuracy.
 - Should Task 1 stop at producing a crop of the full grid, or is mobile counting
   (including multi-row tile detection and orb exclusion) the required outcome?
 - Is the orb always the final tile in visual row-major order, including wrapped

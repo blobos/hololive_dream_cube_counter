@@ -45,3 +45,27 @@
 - The user identified the four prior screenshots as filter-off controls. The
   plan now uses their stable pill colors as the reference and asks whether the
   two warm screenshots represent the same cast intensity.
+
+## 2026-11-29 — Started accuracy-led color normalization experiments
+
+- Extracted the local screenshot archives into ignored `temp/color_experiment_inputs/`:
+  54 filter-off and 55 yellow-filter images, all 1920x1080.
+- Added an opt-in `pill-neutral` white-balance candidate to the development
+  experiment runner. It samples the median of bright pixels in the existing
+  quantity-pill band, targets the filter-off reference `[238, 233, 233]`, and
+  applies gains before both pill occupancy and HSV gem thresholds. Production
+  `cube_counter.py` remains unchanged; missing pill references fail visibly.
+- Detector-only smoke check: the filter-off set had 189 occupied slots and 135
+  color-classified slots with or without normalization. On the yellow-filter
+  set, the current detector found none before normalization; the candidate found
+  182 occupied and 127 color-classified slots. These counts are not accuracy
+  results and still need comparison to hand-verified labels.
+- The archived yellow-filter set has a median pill reference of `[127, 179,
+  233]`, similar across all 55 screenshots, so it does not provide multiple
+  real cast strengths. The candidate clipped an average of 6.98% of pixels in
+  the yellow strips, with a 19.16% maximum; inspect that effect and validate
+  labels before accepting the method.
+- Added [color_normalization_experiments.md](docs/color_normalization_experiments.md)
+  for the labeling protocol and human-readable run log. Per-run JSON reports
+  keep detailed options, per-image scores, gains, and clipping diagnostics under
+  ignored `temp/experiments/`.
