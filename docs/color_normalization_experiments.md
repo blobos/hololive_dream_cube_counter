@@ -96,17 +96,16 @@ inventories, scores, and normalization diagnostics. Keep these full reports in
 
 | Date | Dataset | Variant | Exact images | Mismatched labels | Absolute quantity error | Notes |
 |---|---|---|---:|---:|---:|---|
-| 2026-11-29 | Filter-off, 54 images | No correction vs pill-neutral | Not labeled yet | — | — | Detector-only smoke check: 189 occupied slots and 135 color-classified slots in both modes. |
-| 2026-11-29 | Yellow filter, 55 images | No correction vs pill-neutral | Not labeled yet | — | — | Detector-only smoke check: baseline found 0 occupied slots; pill-neutral found 182 occupied and 127 color-classified slots. This is not an accuracy result. |
+| 2026-11-30 | Filter-off, 54 images | No correction | 51/54 (94.4%) | 5 | 1,650 | Baseline. |
+| 2026-11-30 | Filter-off, 54 images | Pill-neutral | 51/54 (94.4%) | 5 | 1,650 | Inventories were identical to the no-correction run. |
+| 2026-11-30 | Yellow filter, 55 images | No correction | 0/55 (0.0%) | 128 | 47,125 | Baseline. |
+| 2026-11-30 | Yellow filter, 55 images | Pill-neutral | 54/55 (98.2%) | 1 | 50 | Missed 50 green-big gems in `Screenshot (133).png`; mean clipped pixels 6.98%, maximum 19.16%. |
 
-In the 54 control images, the pill-band reference median was `[239, 233, 233]`;
-in the 55 yellow-filter images it was `[127, 179, 233]`. All images yielded a
-reference sample. The yellow-filter set appears to have one similar cast level,
-not the range of cast strengths needed to validate an adaptive correction.
-The current correction clipped an average of 6.98% of pixels in the yellow
-strips (maximum 19.16%), so compare its labels and inspect the clipped output
-before considering any production change.
-
-These are only implementation smoke checks. They do not prove the normalized
-inventories are more accurate; complete the hand labels and paired runs before
-accepting the candidate.
+On the filter-off controls, pill-neutral changed no inventories. On the
+yellow-filter set, it improved exact-image accuracy from 0/55 to 54/55 and
+reduced absolute quantity error from 47,125 to 50. All 55 images yielded a
+reference sample, with reference BGR values ranging from `[126, 178, 232]` to
+`[127, 179, 233]`. This is promising for this archive, but it contains only one
+similar cast level and does not establish robustness across other filter
+strengths or layouts. The remaining mismatch and clipped pixels still warrant
+review before any production change.
