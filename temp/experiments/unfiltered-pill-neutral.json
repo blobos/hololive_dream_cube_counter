@@ -1,0 +1,1797 @@
+{
+  "options": {
+    "images": "temp/color_experiment_inputs/unfiltered",
+    "expected": "temp/color_experiment_labels/unfiltered_expected.json",
+    "engine": "easyocr",
+    "reader_mode": "production",
+    "preprocess": "current",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "fixed",
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "color_normalization": "pill-neutral",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "temp/experiments/unfiltered-pill-neutral.json",
+    "verbose": false
+  },
+  "summary": {
+    "images": 54,
+    "exact_images": 51,
+    "image_accuracy_pct": 94.4,
+    "mismatched_labels": 5,
+    "absolute_error": 1650,
+    "elapsed_seconds": 14.119
+  },
+  "results": [
+    {
+      "image": "Screenshot (237).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9350,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (238).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.762
+      }
+    },
+    {
+      "image": "Screenshot (239).png",
+      "actual": {
+        "green small": 260,
+        "yellow small": 1000,
+        "yellow big": 35
+      },
+      "expected": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 260
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 18691,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (240).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 60
+      },
+      "expected": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0043103694915771
+        ],
+        "reference_pixels": 14028,
+        "clipped_pixel_pct": 3.001
+      }
+    },
+    {
+      "image": "Screenshot (241).png",
+      "actual": {
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "green big": 50
+      },
+      "expected": {
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 23375,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (242).png",
+      "actual": {
+        "green small": 860,
+        "green big": 50,
+        "yellow small": 60
+      },
+      "expected": {
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 18699,
+        "clipped_pixel_pct": 8.716
+      }
+    },
+    {
+      "image": "Screenshot (243).png",
+      "actual": {
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "red small": 1000,
+        "green big": 50
+      },
+      "expected": {
+        "red small": 1000,
+        "red big": 100,
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 100,
+        "mismatches": {
+          "red big": {
+            "actual": 0,
+            "expected": 100
+          }
+        }
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 28052,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (244).png",
+      "actual": {
+        "blue small": 1600,
+        "blue big": 135,
+        "green small": 860,
+        "green big": 50,
+        "yellow small": 60
+      },
+      "expected": {
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 28042,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (245).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 1000,
+        "yellow big": 35
+      },
+      "expected": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 18690,
+        "clipped_pixel_pct": 8.612
+      }
+    },
+    {
+      "image": "Screenshot (246).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 60
+      },
+      "expected": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 14026,
+        "clipped_pixel_pct": 6.364
+      }
+    },
+    {
+      "image": "Screenshot (247).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9344,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (248).png",
+      "actual": {
+        "green small": 860,
+        "green big": 50
+      },
+      "expected": {
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 14028,
+        "clipped_pixel_pct": 6.163
+      }
+    },
+    {
+      "image": "Screenshot (249).png",
+      "actual": {
+        "blue small": 1500,
+        "blue big": 85,
+        "green small": 860,
+        "green big": 50,
+        "yellow small": 40
+      },
+      "expected": {
+        "blue small": 1500,
+        "blue big": 85,
+        "yellow small": 40,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 28048,
+        "clipped_pixel_pct": 13.579
+      }
+    },
+    {
+      "image": "Screenshot (250).png",
+      "actual": {
+        "green small": 860,
+        "green big": 50
+      },
+      "expected": {
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 14026,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (251).png",
+      "actual": {
+        "red small": 4400,
+        "red big": 325,
+        "green small": 100
+      },
+      "expected": {
+        "red small": 4400,
+        "red big": 325,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0043103694915771
+        ],
+        "reference_pixels": 18700,
+        "clipped_pixel_pct": 8.336
+      }
+    },
+    {
+      "image": "Screenshot (252).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 60
+      },
+      "expected": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 14026,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (253).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 60
+      },
+      "expected": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 14020,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (254).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.78
+      }
+    },
+    {
+      "image": "Screenshot (255).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (256).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (257).png",
+      "actual": {
+        "red small": 4100,
+        "red big": 325,
+        "green small": 100,
+        "yellow small": 1100,
+        "yellow big": 60
+      },
+      "expected": {
+        "red small": 4100,
+        "red big": 325,
+        "yellow small": 1100,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 28039,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (258).png",
+      "actual": {
+        "blue small": 210,
+        "blue big": 10,
+        "green small": 100
+      },
+      "expected": {
+        "blue small": 210,
+        "blue big": 10,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0043103694915771
+        ],
+        "reference_pixels": 18704,
+        "clipped_pixel_pct": 3.958
+      }
+    },
+    {
+      "image": "Screenshot (259).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (260).png",
+      "actual": {
+        "blue small": 190,
+        "blue big": 10,
+        "green small": 100,
+        "yellow small": 1100,
+        "yellow big": 35
+      },
+      "expected": {
+        "blue small": 190,
+        "blue big": 10,
+        "yellow small": 1100,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0043103694915771
+        ],
+        "reference_pixels": 28043,
+        "clipped_pixel_pct": 5.684
+      }
+    },
+    {
+      "image": "Screenshot (261).png",
+      "actual": {
+        "green small": 540,
+        "yellow small": 550,
+        "yellow big": 35,
+        "green big": 50
+      },
+      "expected": {
+        "yellow small": 35,
+        "yellow big": 550,
+        "green small": 540,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 1030,
+        "mismatches": {
+          "yellow big": {
+            "actual": 35,
+            "expected": 550
+          },
+          "yellow small": {
+            "actual": 550,
+            "expected": 35
+          }
+        }
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 23372,
+        "clipped_pixel_pct": 11.018
+      }
+    },
+    {
+      "image": "Screenshot (262).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.761
+      }
+    },
+    {
+      "image": "Screenshot (263).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0043103694915771
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.923
+      }
+    },
+    {
+      "image": "Screenshot (264).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (265).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 60
+      },
+      "expected": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0043103694915771
+        ],
+        "reference_pixels": 14028,
+        "clipped_pixel_pct": 3.123
+      }
+    },
+    {
+      "image": "Screenshot (266).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (267).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (268).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9346,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (269).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.788
+      }
+    },
+    {
+      "image": "Screenshot (270).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 9346,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (271).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0043103694915771
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.941
+      }
+    },
+    {
+      "image": "Screenshot (272).png",
+      "actual": {
+        "green small": 100,
+        "red small": 225,
+        "red big": 5,
+        "yellow small": 160
+      },
+      "expected": {
+        "red small": 225,
+        "red big": 5,
+        "yellow small": 160,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 23366,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (273).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 140
+      },
+      "expected": {
+        "yellow small": 140,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 14026,
+        "clipped_pixel_pct": 6.357
+      }
+    },
+    {
+      "image": "Screenshot (274).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0043103694915771
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 2.199
+      }
+    },
+    {
+      "image": "Screenshot (275).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.782
+      }
+    },
+    {
+      "image": "Screenshot (276).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 1000,
+        "yellow big": 35
+      },
+      "expected": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 18698,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (277).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 9350,
+        "clipped_pixel_pct": 3.799
+      }
+    },
+    {
+      "image": "Screenshot (278).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 1000,
+        "yellow big": 35
+      },
+      "expected": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 18690,
+        "clipped_pixel_pct": 8.666
+      }
+    },
+    {
+      "image": "Screenshot (279).png",
+      "actual": {
+        "green small": 100
+      },
+      "expected": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0043103694915771
+        ],
+        "reference_pixels": 9352,
+        "clipped_pixel_pct": 3.95
+      }
+    },
+    {
+      "image": "Screenshot (280).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 270,
+        "yellow big": 10
+      },
+      "expected": {
+        "yellow small": 10,
+        "yellow big": 270,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 520,
+        "mismatches": {
+          "yellow big": {
+            "actual": 10,
+            "expected": 270
+          },
+          "yellow small": {
+            "actual": 270,
+            "expected": 10
+          }
+        }
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          238.0,
+          232.0,
+          233.0
+        ],
+        "gains": [
+          1.0,
+          1.0043103694915771,
+          1.0
+        ],
+        "reference_pixels": 18690,
+        "clipped_pixel_pct": 8.627
+      }
+    },
+    {
+      "image": "Screenshot (281).png",
+      "actual": {
+        "blue small": 1500,
+        "blue big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "expected": {
+        "blue small": 1500,
+        "blue big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 23376,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (282).png",
+      "actual": {
+        "green small": 860,
+        "yellow small": 140,
+        "green big": 50
+      },
+      "expected": {
+        "yellow small": 140,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 18690,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (283).png",
+      "actual": {
+        "blue small": 1200,
+        "blue big": 85,
+        "green small": 860,
+        "yellow small": 40,
+        "green big": 50
+      },
+      "expected": {
+        "blue small": 1200,
+        "blue big": 85,
+        "yellow small": 40,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0043103694915771
+        ],
+        "reference_pixels": 28044,
+        "clipped_pixel_pct": 13.755
+      }
+    },
+    {
+      "image": "Screenshot (284).png",
+      "actual": {
+        "green small": 860,
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green big": 50
+      },
+      "expected": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 23366,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (285).png",
+      "actual": {
+        "green small": 860,
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green big": 50
+      },
+      "expected": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 23370,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (286).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 1100,
+        "yellow big": 60
+      },
+      "expected": {
+        "yellow small": 1100,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 18698,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (287).png",
+      "actual": {
+        "blue small": 510,
+        "blue big": 10,
+        "green small": 20
+      },
+      "expected": {
+        "blue small": 510,
+        "blue big": 10,
+        "green small": 20
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 18700,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (288).png",
+      "actual": {
+        "blue small": 730,
+        "blue big": 35,
+        "green small": 100,
+        "yellow small": 100
+      },
+      "expected": {
+        "blue small": 730,
+        "blue big": 35,
+        "yellow small": 100,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0043103694915771
+        ],
+        "reference_pixels": 23370,
+        "clipped_pixel_pct": 4.756
+      }
+    },
+    {
+      "image": "Screenshot (289).png",
+      "actual": {
+        "green small": 100,
+        "red small": 315,
+        "red big": 15,
+        "yellow small": 250,
+        "yellow big": 10
+      },
+      "expected": {
+        "red small": 315,
+        "red big": 15,
+        "yellow small": 250,
+        "yellow big": 10,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          233.0,
+          233.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0,
+          1.0
+        ],
+        "reference_pixels": 28046,
+        "clipped_pixel_pct": 0.0
+      }
+    },
+    {
+      "image": "Screenshot (326).png",
+      "actual": {
+        "green small": 100,
+        "yellow small": 1000,
+        "yellow big": 35
+      },
+      "expected": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          239.0,
+          232.0,
+          232.0
+        ],
+        "gains": [
+          0.9958158731460571,
+          1.0043103694915771,
+          1.0043103694915771
+        ],
+        "reference_pixels": 18702,
+        "clipped_pixel_pct": 8.797
+      }
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "source_images": 54,
+  "per_image": {
+    "Screenshot (237).png": {
+      "green small": 100
+    },
+    "Screenshot (238).png": {
+      "green small": 100
+    },
+    "Screenshot (239).png": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 260
+    },
+    "Screenshot (240).png": {
+      "yellow small": 60,
+      "green small": 100
+    },
+    "Screenshot (241).png": {
+      "blue small": 1800,
+      "blue big": 160,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (242).png": {
+      "yellow small": 60,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (243).png": {
+      "red small": 1000,
+      "red big": 100,
+      "blue small": 1800,
+      "blue big": 160,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (244).png": {
+      "blue small": 1600,
+      "blue big": 135,
+      "yellow small": 60,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (245).png": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 100
+    },
+    "Screenshot (246).png": {
+      "yellow small": 60,
+      "green small": 100
+    },
+    "Screenshot (247).png": {
+      "green small": 100
+    },
+    "Screenshot (248).png": {
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (249).png": {
+      "blue small": 1500,
+      "blue big": 85,
+      "yellow small": 40,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (250).png": {
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (251).png": {
+      "red small": 4400,
+      "red big": 325,
+      "green small": 100
+    },
+    "Screenshot (252).png": {
+      "yellow small": 60,
+      "green small": 100
+    },
+    "Screenshot (253).png": {
+      "yellow small": 60,
+      "green small": 100
+    },
+    "Screenshot (254).png": {
+      "green small": 100
+    },
+    "Screenshot (255).png": {
+      "green small": 100
+    },
+    "Screenshot (256).png": {
+      "green small": 100
+    },
+    "Screenshot (257).png": {
+      "red small": 4100,
+      "red big": 325,
+      "yellow small": 1100,
+      "yellow big": 60,
+      "green small": 100
+    },
+    "Screenshot (258).png": {
+      "blue small": 210,
+      "blue big": 10,
+      "green small": 100
+    },
+    "Screenshot (259).png": {
+      "green small": 100
+    },
+    "Screenshot (260).png": {
+      "blue small": 190,
+      "blue big": 10,
+      "yellow small": 1100,
+      "yellow big": 35,
+      "green small": 100
+    },
+    "Screenshot (261).png": {
+      "yellow small": 35,
+      "yellow big": 550,
+      "green small": 540,
+      "green big": 50
+    },
+    "Screenshot (262).png": {
+      "green small": 100
+    },
+    "Screenshot (263).png": {
+      "green small": 100
+    },
+    "Screenshot (264).png": {
+      "green small": 100
+    },
+    "Screenshot (265).png": {
+      "yellow small": 60,
+      "green small": 100
+    },
+    "Screenshot (266).png": {
+      "green small": 100
+    },
+    "Screenshot (267).png": {
+      "green small": 100
+    },
+    "Screenshot (268).png": {
+      "green small": 100
+    },
+    "Screenshot (269).png": {
+      "green small": 100
+    },
+    "Screenshot (270).png": {
+      "green small": 100
+    },
+    "Screenshot (271).png": {
+      "green small": 100
+    },
+    "Screenshot (272).png": {
+      "red small": 225,
+      "red big": 5,
+      "yellow small": 160,
+      "green small": 100
+    },
+    "Screenshot (273).png": {
+      "yellow small": 140,
+      "green small": 100
+    },
+    "Screenshot (274).png": {
+      "green small": 100
+    },
+    "Screenshot (275).png": {
+      "green small": 100
+    },
+    "Screenshot (276).png": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 100
+    },
+    "Screenshot (277).png": {
+      "green small": 100
+    },
+    "Screenshot (278).png": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 100
+    },
+    "Screenshot (279).png": {
+      "green small": 100
+    },
+    "Screenshot (280).png": {
+      "yellow small": 10,
+      "yellow big": 270,
+      "green small": 100
+    },
+    "Screenshot (281).png": {
+      "blue small": 1500,
+      "blue big": 85,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (282).png": {
+      "yellow small": 140,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (283).png": {
+      "blue small": 1200,
+      "blue big": 85,
+      "yellow small": 40,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (284).png": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (285).png": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (286).png": {
+      "yellow small": 1100,
+      "yellow big": 60,
+      "green small": 100
+    },
+    "Screenshot (287).png": {
+      "blue small": 510,
+      "blue big": 10,
+      "green small": 20
+    },
+    "Screenshot (288).png": {
+      "blue small": 730,
+      "blue big": 35,
+      "yellow small": 100,
+      "green small": 100
+    },
+    "Screenshot (289).png": {
+      "red small": 315,
+      "red big": 15,
+      "yellow small": 250,
+      "yellow big": 10,
+      "green small": 100
+    },
+    "Screenshot (326).png": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 100
+    }
+  },
+  "totals": {
+    "red small": 10040,
+    "red big": 770,
+    "blue small": 11040,
+    "blue big": 775,
+    "yellow small": 11635,
+    "yellow big": 1230,
+    "green small": 15040,
+    "green big": 650
+  },
+  "flagged": [],
+  "unreviewed": [],
+  "skipped": []
+}

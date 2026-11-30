@@ -1,0 +1,762 @@
+{
+  "version": 1,
+  "images": {
+    "Screenshot (237).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (238).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (239).png": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 260
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (240).png": {
+      "values": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (241).png": {
+      "values": {
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "green big"
+      },
+      "orb_slot": 4
+    },
+    "Screenshot (242).png": {
+      "values": {
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "green big",
+        "2": "yellow small"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (243).png": {
+      "values": {
+        "red small": 1000,
+        "red big": 100,
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "red small",
+        "4": "green big"
+      },
+      "orb_slot": 5
+    },
+    "Screenshot (244).png": {
+      "values": {
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "green big",
+        "4": "yellow small"
+      },
+      "orb_slot": 5
+    },
+    "Screenshot (245).png": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (246).png": {
+      "values": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (247).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (248).png": {
+      "values": {
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "green big"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (249).png": {
+      "values": {
+        "blue small": 1500,
+        "blue big": 85,
+        "yellow small": 40,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "green big",
+        "4": "yellow small"
+      },
+      "orb_slot": 5
+    },
+    "Screenshot (250).png": {
+      "values": {
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "green big"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (251).png": {
+      "values": {
+        "red small": 4400,
+        "red big": 325,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "red small",
+        "1": "red big",
+        "2": "green small"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (252).png": {
+      "values": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (253).png": {
+      "values": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (254).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (255).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (256).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (257).png": {
+      "values": {
+        "red small": 4100,
+        "red big": 325,
+        "yellow small": 1100,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "red small",
+        "1": "red big",
+        "2": "green small",
+        "3": "yellow small",
+        "4": "yellow big"
+      },
+      "orb_slot": 5
+    },
+    "Screenshot (258).png": {
+      "values": {
+        "blue small": 210,
+        "blue big": 10,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (259).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (260).png": {
+      "values": {
+        "blue small": 190,
+        "blue big": 10,
+        "yellow small": 1100,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "yellow small",
+        "4": "yellow big"
+      },
+      "orb_slot": 5
+    },
+    "Screenshot (261).png": {
+      "values": {
+        "yellow small": 35,
+        "yellow big": 550,
+        "green small": 540,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big",
+        "3": "green big"
+      },
+      "orb_slot": 4
+    },
+    "Screenshot (262).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (263).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (264).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (265).png": {
+      "values": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (266).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (267).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (268).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (269).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (270).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (271).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (272).png": {
+      "values": {
+        "red small": 225,
+        "red big": 5,
+        "yellow small": 160,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "red small",
+        "2": "red big",
+        "3": "yellow small"
+      },
+      "orb_slot": 4
+    },
+    "Screenshot (273).png": {
+      "values": {
+        "yellow small": 140,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small"
+      },
+      "orb_slot": 2
+    },
+    "Screenshot (274).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (275).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (276).png": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (277).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (278).png": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (279).png": {
+      "values": {
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small"
+      },
+      "orb_slot": 1
+    },
+    "Screenshot (280).png": {
+      "values": {
+        "yellow small": 10,
+        "yellow big": 270,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (281).png": {
+      "values": {
+        "blue small": 1500,
+        "blue big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "green big"
+      },
+      "orb_slot": 4
+    },
+    "Screenshot (282).png": {
+      "values": {
+        "yellow small": 140,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "green big"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (283).png": {
+      "values": {
+        "blue small": 1200,
+        "blue big": 85,
+        "yellow small": 40,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "yellow small",
+        "4": "green big"
+      },
+      "orb_slot": 5
+    },
+    "Screenshot (284).png": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big",
+        "3": "green big"
+      },
+      "orb_slot": 4
+    },
+    "Screenshot (285).png": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big",
+        "3": "green big"
+      },
+      "orb_slot": 4
+    },
+    "Screenshot (286).png": {
+      "values": {
+        "yellow small": 1100,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (287).png": {
+      "values": {
+        "blue small": 510,
+        "blue big": 10,
+        "green small": 20
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small"
+      },
+      "orb_slot": 3
+    },
+    "Screenshot (288).png": {
+      "values": {
+        "blue small": 730,
+        "blue big": 35,
+        "yellow small": 100,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "blue small",
+        "1": "blue big",
+        "2": "green small",
+        "3": "yellow small"
+      },
+      "orb_slot": 4
+    },
+    "Screenshot (289).png": {
+      "values": {
+        "red small": 315,
+        "red big": 15,
+        "yellow small": 250,
+        "yellow big": 10,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "red small",
+        "2": "red big",
+        "3": "yellow small",
+        "4": "yellow big"
+      },
+      "orb_slot": 5
+    },
+    "Screenshot (326).png": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "green small",
+        "1": "yellow small",
+        "2": "yellow big"
+      },
+      "orb_slot": 3
+    }
+  }
+}
