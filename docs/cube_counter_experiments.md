@@ -90,9 +90,18 @@ python -m experiments.experiment_scripts.run_counter_experiments \
   --ground-truth experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json \
   --crop-mode panel --color-normalization none \
   --output experiments/experiment_files/experiments/diff_res.json
+
+# Count each quantity-pill row separately (wrapped dialogs)
+python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/different_resolution/2048x921 \
+  --ground-truth experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json \
+  --crop-mode panel --row-aware --color-normalization none \
+  --output experiments/experiment_files/experiments/diff_res_rows.json
 ```
 
 The runner's ground truth is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs manually labelled slot crops and their ground-truth text. Adaptive crop detection is available as the experimental `--crop-mode panel` (`experiments/experiment_scripts/panel_detection.py`): it locates the dialog, keeps the dominant uniform-size quantity-pill cluster (ignoring text and currency pills), and derives the item-grid crop for any resolution. Review its overlays before trusting a run. The runner also has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. Both are disabled by default and need hand-labelled examples before their accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
+
+A panel crop can also wrap a dialog onto a second row: `phone_holodori_237.jpeg` holds 6 gems + 2 items, the second of which is the orb. `--row-aware` counts each quantity-pill row separately — one full-width strip per row, occupancy taken from that row's pills — and sums the per-row inventories by label. It requires `--crop-mode panel`, the colour detector and `--color-normalization none`. On the two phone captures both images are exact (`diff_res_rows.json`, 2/2, zero absolute error), while the single-row path still reads the 237 capture as `red small 100` / `red big 6258`.
 
 Run the automated tests with:
 
@@ -118,6 +127,7 @@ This tests the unit helpers and production regression suite. The experiment runn
 | Oct 22, 12:16 | Occupancy and size classification | Added pill-based occupied-slot detection and shape-solidity classification. A 7×7 elliptical closing bridges gaps in masks; solidity `>=0.92` means small, otherwise big. The last occupied slot can be skipped as the orb. | The code explicitly says raw pixel counts did not separate sizes reliably because color masks cover different amounts for different colors. This is the clearest documented reason for replacing area-based size classification. See [12:16](./colab-revisions/cube_counter_2026-10-22_1216_r001.ipynb). |
 | Oct 22, 12:16 onward | Alternative detector | Added an optional template-matching route using saved gem patches and a `0.85` match-score cutoff. | It remains an alternative; the latest config selects `DETECTOR="color"`. No reason or comparative result for preferring color over templates is recorded. |
 | Oct 22, 12:16–12:40 | OCR ROI/performance | Changed the text ROI start from 80% to 72% of strip height. The comment explicitly says 80% cut the digits in half. The final path uses 3× upscaling, trims 15% from each side, normalizes contrast, and first tries EasyOCR recognition without text detection, falling back to `readtext()`. | The ROI change has an explicit failure reason. The recognition shortcut is described as faster; the fallback remains for cases where `recognize()` fails. See [12:16](./colab-revisions/cube_counter_2026-10-22_1216_r001.ipynb) and [12:40](./colab-revisions/cube_counter_2026-10-22_1240_r001.ipynb). |
+| Dec 3 | Multi-row dialogs | Added `--row-aware` to the experiment runner and `experiments/experiment_scripts/row_counting.py`: locate the panel, cut one full-width strip per quantity-pill row, count each row separately, then sum the per-row inventories by label. | On `phone_holodori_237.jpeg` the two-row crop was read as one strip: `find_occupied_slots` returned `[0, 1]`, so `--crop-mode panel` predicted `red small 100` / `red big 6258` and scored 1/2. Row-aware counting scores 2/2 exact (`diff_res_rows.json`); the orb is still dropped by the colour-dominance check. |
 
 ## HSV color-bound states
 

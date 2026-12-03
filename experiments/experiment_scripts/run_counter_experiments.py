@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 import cube_counter as cc
-from experiments.experiment_scripts import panel_detection
+from experiments.experiment_scripts import panel_detection, row_counting
 from experiments.experiment_scripts.color_normalization import (
     apply_color_gains,
     normalize_from_pill_band,
@@ -389,6 +389,9 @@ def build_parser():
     parser.add_argument("--crop-mode",
                         choices=("fixed", "scaled", "none", "panel"),
                         default="fixed")
+    parser.add_argument("--row-aware", action="store_true",
+                        help="Count each quantity-pill row separately for "
+                             "multi-row dialogs; requires --crop-mode panel")
     parser.add_argument("--crop-box", nargs=4, type=int, default=cc.CROP_BOX,
                         metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--reference-size", nargs=2, type=int, default=(1920, 1080),
@@ -439,23 +442,35 @@ def run_experiment(options):
     started = time.perf_counter()
     recognizer = build_recognizer(options)
     preprocessor = build_preprocessor(options)
+    row_aware = getattr(options, "row_aware", False)
     results = []
     for name, ground_truth_inventory in ground_truth_by_image.items():
         image_path = by_name[name]
-        crop_box = resolve_crop_box(
-            image_path,
-            options.crop_mode,
-            tuple(options.crop_box),
-            tuple(options.reference_size),
-        )
-        with apply_counter_options(options, image_name=name) as normalization_report:
-            _slots, prediction_inventory = cc.count_gems(
+        if row_aware:
+            crop_box = None
+        else:
+            crop_box = resolve_crop_box(
                 image_path,
-                crop_box=crop_box,
-                min_pct_threshold=options.min_slot_pct,
-                ocr_recognizer=recognizer,
-                ocr_preprocessor=preprocessor,
+                options.crop_mode,
+                tuple(options.crop_box),
+                tuple(options.reference_size),
             )
+        with apply_counter_options(options, image_name=name) as normalization_report:
+            if row_aware:
+                _slots, prediction_inventory = row_counting.count_gems_row_aware(
+                    image_path,
+                    min_pct_threshold=options.min_slot_pct,
+                    ocr_recognizer=recognizer,
+                    ocr_preprocessor=preprocessor,
+                )
+            else:
+                _slots, prediction_inventory = cc.count_gems(
+                    image_path,
+                    crop_box=crop_box,
+                    min_pct_threshold=options.min_slot_pct,
+                    ocr_recognizer=recognizer,
+                    ocr_preprocessor=preprocessor,
+                )
         result = {
             "image": name,
             "prediction": prediction_inventory,
@@ -512,6 +527,12 @@ def main(argv=None):
         parser.error("--reader-mode only applies to EasyOCR")
     if options.color_normalization != "none" and options.detector != "color":
         parser.error("--color-normalization requires --detector color")
+    if options.row_aware and options.crop_mode != "panel":
+        parser.error("--row-aware requires --crop-mode panel")
+    if options.row_aware and options.detector != "color":
+        parser.error("--row-aware supports only --detector color")
+    if options.row_aware and options.color_normalization != "none":
+        parser.error("--row-aware requires --color-normalization none")
 
     try:
         report = run_experiment(options)
