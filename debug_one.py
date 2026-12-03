@@ -12,8 +12,10 @@ Usage:
     python debug_one.py ~/Downloads/holocube            # every image in a folder
     python debug_one.py shot.png --no-ocr               # skip EasyOCR (fast)
     python debug_one.py strip.png --no-crop --zoom 1.4
+    python debug_one.py dialog.jpeg --row-aware          # multi-row dialog
 
 Output, in debug_one/<image name>/:
+    00_normalization.png  optional: original vs corrected, clipped pixels in red
     01_strip.png        crop + slot grid + zone boundaries
     02_masks.png        the four colour masks
     03_occupancy.png    colour % and pill-light % per slot, heat coloured
@@ -21,6 +23,9 @@ Output, in debug_one/<image name>/:
     05_ocr_crops.png    exactly what EasyOCR is given, per slot
     06_ocr.png          raw OCR text -> parsed quantity
     07_contact_sheet.png  everything above, stacked
+
+With --row-aware the panel is located automatically and every quantity-pill row
+is debugged separately, into debug_one/<image name>/row0/, row1/, ...
 """
 
 from __future__ import annotations
@@ -35,6 +40,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import cube_counter as cc
+from experiments.experiment_scripts import panel_detection, row_counting
+from experiments.experiment_scripts.color_normalization import normalize_from_pill_band
 
 
 FONT_CANDIDATES = (
@@ -135,19 +142,59 @@ def pill_percentages(img_bgr):
     return out
 
 
-def scan_image(path, crop=True):
-    """Runs the detection half of count_gems() and keeps every intermediate."""
-    strip = load_strip(path, crop)
+def scan_strip(strip, color_normalization="none", columns=None):
+    """Runs the detection half of count_gems() and keeps every intermediate.
+
+    ``columns`` overrides the occupied slots. Row-aware mode passes the columns
+    of one quantity-pill row, instead of letting the pill-band fractions of the
+    whole strip decide which slots are occupied.
+    """
+    normalization_report = None
+    clipped_mask = None
+    if color_normalization == "pill-neutral":
+        original_strip = strip.copy()
+        strip, normalization_report = normalize_from_pill_band(strip)
+        scaled = original_strip.astype(np.float32) * np.asarray(
+            normalization_report["gains"], dtype=np.float32
+        )
+        clipped_mask = np.any(scaled > 255, axis=2)
+    elif color_normalization != "none":
+        raise ValueError(f"Unknown color normalization: {color_normalization}")
+
     h = strip.shape[0]
-    occupied = cc.find_occupied_slots(strip)
-    orb = occupied[-1] if (cc.ORB_IS_LAST_ITEM and occupied) else None
-    gem_indices = occupied[:-1] if orb is not None else list(occupied)
+    if columns is None:
+        occupied = cc.find_occupied_slots(strip)
+    else:
+        occupied = [int(column) for column in columns]
+    gem_indices = list(occupied)
     gem_zone = strip[:int(h * cc.GEM_ZONE_BOTTOM_FRAC)]
     masks = cc.apply_color_thresholds(gem_zone)
     slots = cc.detect_gems_by_grid(masks, gem_indices)
-    return {"strip": strip, "occupied": occupied, "orb": orb,
+    scan = {"strip": strip, "occupied": occupied,
             "gem_indices": gem_indices, "masks": masks, "slots": slots,
             "pill_pcts": pill_percentages(strip)}
+    if normalization_report is not None:
+        scan.update({
+            "original_strip": original_strip,
+            "normalization_report": normalization_report,
+            "clipped_mask": clipped_mask,
+        })
+    return scan
+
+
+def scan_image(path, crop=True, color_normalization="none"):
+    """Runs the detection half of count_gems() and keeps every intermediate."""
+    return scan_strip(load_strip(path, crop),
+                      color_normalization=color_normalization)
+
+
+def load_row_strips(path):
+    """Locate the dialog panel and cut one strip per quantity-pill row."""
+    img = cv2.imread(str(path))
+    if img is None:
+        raise FileNotFoundError(f"Could not read {path}")
+    analysis = panel_detection.locate_items(img)
+    return analysis, row_counting.build_row_strips(img, analysis)
 
 
 def stage_strip(scan, zoom=1.0):
@@ -179,8 +226,6 @@ def stage_strip(scan, zoom=1.0):
         info = scan["slots"].get(i)
         if info:
             text = f"{i}: {info['label']}"
-        elif i == scan["orb"]:
-            text = f"{i}: orb (skipped)"
         elif i in scan["occupied"]:
             text = f"{i}: occupied, no colour match"
         else:
@@ -188,6 +233,24 @@ def stage_strip(scan, zoom=1.0):
         draw.text((i * slot_w + 5, H - 18), text, font=small, fill=(255, 255, 255),
                   stroke_width=2, stroke_fill=(30, 30, 40))
     return border(pil)
+
+
+def stage_normalization(scan):
+    original = to_pil(scan["original_strip"])
+    corrected = to_pil(scan["strip"])
+    clipped = Image.fromarray(scan["clipped_mask"].astype(np.uint8) * 160)
+    corrected.paste(Image.new("RGB", corrected.size, (255, 0, 0)), mask=clipped)
+    panels = [
+        stack([bar("original crop", original.width, 24), original], gap=0),
+        stack([bar("pill-neutral (clipped pixels in red)", corrected.width, 24),
+               corrected], gap=0),
+    ]
+    out = Image.new("RGB", (sum(panel.width for panel in panels) + 8,
+                            max(panel.height for panel in panels)),
+                    (246, 246, 250))
+    out.paste(panels[0], (0, 0))
+    out.paste(panels[1], (panels[0].width + 8, 0))
+    return out
 
 
 def stage_masks(scan, scale=0.5):
@@ -256,12 +319,13 @@ def stage_occupancy(scan):
     y += cell_h
 
     draw.text((8, y + 4),
-              f"MIN_SLOT_PCT {cc.MIN_SLOT_PCT}%   PILL_MIN_FRAC {cc.PILL_MIN_FRAC:.0%}   "
-              "green box = colour chosen",
+              f"MIN_SLOT_PCT {cc.MIN_SLOT_PCT}%   "
+              f"MIN_COLOR_DOMINANCE {cc.MIN_COLOR_DOMINANCE}:1   "
+              f"PILL_MIN_FRAC {cc.PILL_MIN_FRAC:.0%}   green box = colour chosen",
               font=font(12), fill=(70, 70, 82))
     draw.text((8, y + 22),
               f"SIZE_SOLIDITY_THRESHOLD {cc.SIZE_SOLIDITY_THRESHOLD}   "
-              f"ORB_IS_LAST_ITEM {cc.ORB_IS_LAST_ITEM}",
+              "all occupied slots are checked",
               font=font(12), fill=(70, 70, 82))
     return border(img)
 
@@ -297,9 +361,12 @@ def stage_tiles(scan, scale=2):
 
 def grid(images, cols=2, gap=8, bg=(246, 246, 250)):
     rows = [images[i:i + cols] for i in range(0, len(images), cols)]
-    col_w = [max(img.width for img in row) for row in rows]
+    col_w = [
+        max((row[c].width for row in rows if len(row) > c), default=0)
+        for c in range(cols)
+    ]
     row_h = [max(img.height for img in row) for row in rows]
-    out = Image.new("RGB", (sum(col_w) + gap * (cols - 1),
+    out = Image.new("RGB", (sum(col_w) + gap * (max(len(row) for row in rows) - 1),
                             sum(row_h) + gap * (len(rows) - 1)), bg)
     y = 0
     for row, height in zip(rows, row_h):
@@ -381,30 +448,20 @@ def print_table(scan, ocr):
             print(f"{i:>4}  {info['label']:<14} {info['signal_pct']:>8} "
                   f"{info['solidity']:>9} {pill:>6}  {raw[:10]:<10} {qty:>9}")
         else:
-            if i == scan["orb"]:
-                what = "orb"
-            elif i in scan["occupied"]:
-                what = "occupied, no colour"
+            if i in scan["occupied"]:
+                what = "occupied, no confident colour"
             else:
                 what = "empty"
             print(f"{i:>4}  {what:<14} {'':>8} {'':>9} {pill:>6}")
-    print(f"\noccupied {scan['occupied']}   orb {scan['orb']}   "
-          f"gem slots {scan['gem_indices']}")
+    print(f"\noccupied {scan['occupied']}   gem slots {scan['gem_indices']}")
 
 # =============================================================================
 # DRIVER
 # =============================================================================
 
-def debug_image(path, out_root="debug_one", crop=True, zoom=1.0, run_ocr=True):
-    scan = scan_image(path, crop=crop)
-
-    ocr = {}
-    if run_ocr:
-        for i in sorted(scan["slots"]):
-            ocr[i] = cc.ocr_slot_quantity(scan["strip"], i)
-
-    out = Path(out_root) / Path(path).stem
-    stages = [
+def standard_stages(scan, ocr, zoom=1.0):
+    """The 01..06 stage images for one strip, in publication order."""
+    return [
         ("01_strip.png", "1. crop + slot grid + zone cuts", stage_strip(scan, zoom)),
         ("02_masks.png", "2. colour masks (gem zone only)", stage_masks(scan)),
         ("03_occupancy.png", "3. per-slot signal (threshold check)", stage_occupancy(scan)),
@@ -413,12 +470,73 @@ def debug_image(path, out_root="debug_one", crop=True, zoom=1.0, run_ocr=True):
         ("06_ocr.png", "6. raw OCR -> quantity", stage_ocr_table(scan, ocr)),
     ]
 
+
+def write_stages(out, stages):
+    """Save every stage under ``out`` and stack them into the contact sheet."""
     panels = []
     for filename, title, image in stages:
-        save(image, out / filename)
+        save(image, Path(out) / filename)
         panels.append(stack([bar(title, image.width, 24, size=14), image], gap=0))
-    save(stack(panels, gap=10), out / "07_contact_sheet.png")
+    save(stack(panels, gap=10), Path(out) / "07_contact_sheet.png")
+
+
+def read_quantities(scan, enabled=True):
+    """OCR the detected gems of one strip; ``enabled=False`` skips EasyOCR."""
+    if not enabled:
+        return {}
+    return {i: cc.ocr_slot_quantity(scan["strip"], i) for i in sorted(scan["slots"])}
+
+
+def inventory_from(scan, ocr):
+    """Inventory for one strip, from the quantities already read."""
+    inventory = {}
+    for i, info in scan["slots"].items():
+        count = ocr.get(i, (0, "", None))[0]
+        inventory[info["label"]] = inventory.get(info["label"], 0) + count
+    return inventory
+
+
+def debug_image(path, out_root="debug_one", crop=True, zoom=1.0, run_ocr=True,
+                color_normalization="none"):
+    scan = scan_image(path, crop=crop, color_normalization=color_normalization)
+    ocr = read_quantities(scan, run_ocr)
+
+    out = Path(out_root) / Path(path).stem
+    stages = []
+    normalization_report = scan.get("normalization_report")
+    if normalization_report is not None:
+        print(
+            f"pill-neutral: reference BGR {normalization_report['reference_bgr']}; "
+            f"gains {normalization_report['gains']}; "
+            f"clipped pixels {normalization_report['clipped_pixel_pct']}% "
+            "(highlighted in red)"
+        )
+        stages.append((
+            "00_normalization.png",
+            f"0. pill-neutral: {normalization_report['clipped_pixel_pct']}% clipped",
+            stage_normalization(scan),
+        ))
+    stages.extend(standard_stages(scan, ocr, zoom))
+    write_stages(out, stages)
     return scan, ocr, out
+
+
+def debug_row_aware_image(path, out_root="debug_one", zoom=1.0, run_ocr=True):
+    """Debug a dialog row by row, writing one folder per quantity-pill row.
+
+    Returns ``{"analysis", "out", "rows"}``, where each row holds its strip
+    entry, scan, OCR results and output folder.
+    """
+    analysis, strips = load_row_strips(path)
+    out = Path(out_root) / Path(path).stem
+    rows = []
+    for entry in strips:
+        scan = scan_strip(entry["strip"], columns=entry["columns"])
+        ocr = read_quantities(scan, run_ocr)
+        row_out = out / f"row{entry['row']}"
+        write_stages(row_out, standard_stages(scan, ocr, zoom))
+        rows.append({"entry": entry, "scan": scan, "ocr": ocr, "out": row_out})
+    return {"analysis": analysis, "out": out, "rows": rows}
 
 
 def main(argv=None):
@@ -430,9 +548,16 @@ def main(argv=None):
     ap.add_argument("--zoom", type=float, default=1.0,
                     help="scale of 01_strip.png (default 1.0)")
     ap.add_argument("--no-crop", action="store_true",
-                    help="inputs are already cropped strips")
+                    help="inputs are already cropped strips (ignored with "
+                         "--row-aware)")
+    ap.add_argument("--row-aware", action="store_true",
+                    help="locate the dialog panel and debug every quantity-pill "
+                         "row separately (multi-row dialogs)")
     ap.add_argument("--no-ocr", action="store_true",
                     help="skip EasyOCR (fast, detection only)")
+    ap.add_argument("--color-normalization", choices=("none", "pill-neutral"),
+                    default="none",
+                    help="optionally visualize the experimental pill-neutral correction")
     args = ap.parse_args(argv)
 
     paths = []
@@ -449,15 +574,41 @@ def main(argv=None):
 
     for n, path in enumerate(paths, 1):
         print(f"\n=== [{n}/{len(paths)}] {path} ===")
+        if args.row_aware:
+            report = debug_row_aware_image(
+                path, args.out, zoom=args.zoom, run_ocr=not args.no_ocr
+            )
+            analysis = report["analysis"]
+            print(f"panel {analysis['panel']}  crop {analysis['crop_box']}  "
+                  f"rows {[len(row) for row in analysis['rows']]}  "
+                  f"pitch {analysis['geometry']['pitch']}")
+            combined = {}
+            for row in report["rows"]:
+                entry = row["entry"]
+                print(f"\n-- row {entry['row']}: columns {entry['columns']} "
+                      f"strip {entry['box']} --")
+                print_table(row["scan"], row["ocr"])
+                if row["ocr"]:
+                    inventory = inventory_from(row["scan"], row["ocr"])
+                    for label, quantity in inventory.items():
+                        combined[label] = combined.get(label, 0) + quantity
+                print(f"wrote {row['out']}/01_strip.png ... 07_contact_sheet.png")
+            if combined:
+                cc.print_totals(combined, "This image (all rows):")
+            continue
+
         scan, ocr, out = debug_image(path, args.out, crop=not args.no_crop,
-                                     zoom=args.zoom, run_ocr=not args.no_ocr)
+                                     zoom=args.zoom, run_ocr=not args.no_ocr,
+                                     color_normalization=args.color_normalization)
         print_table(scan, ocr)
         if ocr:
-            inventory = {}
-            for i, info in scan["slots"].items():
-                inventory[info["label"]] = inventory.get(info["label"], 0) + ocr[i][0]
-            cc.print_totals(inventory, "This image:")
-        print(f"wrote {out}/01_strip.png ... 07_contact_sheet.png")
+            cc.print_totals(inventory_from(scan, ocr), "This image:")
+        first_stage = (
+            "00_normalization.png"
+            if "normalization_report" in scan
+            else "01_strip.png"
+        )
+        print(f"wrote {out}/{first_stage} ... 07_contact_sheet.png")
 
 
 if __name__ == "__main__":
