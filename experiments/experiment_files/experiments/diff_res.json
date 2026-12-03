@@ -1,0 +1,117 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/different_resolution/2048x921",
+    "ground_truth": "experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json",
+    "engine": "easyocr",
+    "reader_mode": "production",
+    "preprocess": "current",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "panel",
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/diff_res.json",
+    "verbose": true
+  },
+  "summary": {
+    "images": 2,
+    "exact_images": 1,
+    "image_accuracy_pct": 50.0,
+    "mismatched_labels": 7,
+    "absolute_error": 12478,
+    "elapsed_seconds": 4.397
+  },
+  "results": [
+    {
+      "image": "phone_holodori_237.jpeg",
+      "prediction": {
+        "red small": 100,
+        "red big": 6258
+      },
+      "ground_truth": {
+        "red small": 4100,
+        "red big": 325,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 7,
+        "absolute_error": 12478,
+        "mismatches": {
+          "blue big": {
+            "prediction": 0,
+            "ground_truth": 85
+          },
+          "blue small": {
+            "prediction": 0,
+            "ground_truth": 1300
+          },
+          "green small": {
+            "prediction": 0,
+            "ground_truth": 100
+          },
+          "red big": {
+            "prediction": 6258,
+            "ground_truth": 325
+          },
+          "red small": {
+            "prediction": 100,
+            "ground_truth": 4100
+          },
+          "yellow big": {
+            "prediction": 0,
+            "ground_truth": 60
+          },
+          "yellow small": {
+            "prediction": 0,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "phone_holodori_257.jpeg",
+      "prediction": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 540,
+        "green big": 50
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 540,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      }
+    }
+  ]
+}

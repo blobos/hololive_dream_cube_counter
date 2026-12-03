@@ -15,7 +15,7 @@ Usage:
     python label_gems.py ~/Downloads/holocube
     python label_gems.py ~/Downloads/holocube --prefill ocr
     python label_gems.py --build-prefill ~/Downloads/holocube
-    python label_gems.py --export tests/fixtures/holocube_expected.json
+    python label_gems.py --export tests/fixtures/holocube_ground_truth.json
 
 Keys:
     Tab / Shift+Tab   next / previous field
@@ -168,8 +168,7 @@ def analyse(strip):
     """Detection only (no OCR): which slots are occupied and what they look like."""
     with contextlib.redirect_stdout(io.StringIO()):
         occupied = cc.find_occupied_slots(strip)
-        orb = occupied[-1] if (cc.ORB_IS_LAST_ITEM and occupied) else None
-        gems = occupied[:-1] if orb is not None else occupied
+        gems = occupied
         zone = strip[:int(strip.shape[0] * cc.GEM_ZONE_BOTTOM_FRAC)]
         masks = cc.apply_color_thresholds(zone)
         slots = cc.detect_gems_by_grid(masks, gems)
@@ -178,7 +177,7 @@ def analyse(strip):
     for i, info in sorted(slots.items()):
         by_label.setdefault(info["label"], []).append(i)
 
-    return {"strip": strip, "occupied": occupied, "orb": orb, "slots": slots,
+    return {"strip": strip, "occupied": occupied, "orb": None, "slots": slots,
             "by_label": by_label, "masks": masks, "gems": gems}
 
 
@@ -197,12 +196,6 @@ def render_strip(strip, detection, zoom=DEFAULT_ZOOM, show_pipeline=False,
     draw = ImageDraw.Draw(pil)
     W, H = pil.size
 
-    orb = detection["orb"]
-    if orb is not None:
-        x0 = int(orb * slot_w * zoom)
-        draw.rectangle([x0 + 2, 2, x0 + int(slot_w * zoom) - 3, H - 3],
-                       outline=(130, 130, 145), width=2)
-
     for i in range(1, cc.NUM_SLOTS):
         x = int(i * slot_w * zoom)
         draw.line([(x, 0), (x, H)], fill=(90, 90, 105), width=1)
@@ -212,8 +205,6 @@ def render_strip(strip, detection, zoom=DEFAULT_ZOOM, show_pipeline=False,
         info = detection["slots"].get(i)
         if info is not None and show_pipeline:
             text = f"{i} {info['label']}"
-        elif i == orb and show_pipeline:
-            text = f"{i} orb"
         else:
             text = str(i)
         draw.text((int(i * slot_w * zoom) + int(4 * zoom), H - int(20 * zoom)),
@@ -832,7 +823,7 @@ def main(argv=None):
     if flagged:
         print(f"Flagged ({len(flagged)}): " + ", ".join(flagged))
     print("Export: python " + Path(__file__).name
-          + " --export tests/fixtures/holocube_expected.json")
+          + " --export tests/fixtures/holocube_ground_truth.json")
 
 
 if __name__ == "__main__":

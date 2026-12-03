@@ -25,15 +25,15 @@ The notebook developed through four main stages:
 The experiment runner imports the production pipeline rather than copying it:
 
 ```bash
-python -m experiments.run_counter_experiments \
+python -m experiments.experiment_scripts.run_counter_experiments \
   --images ~/Downloads/holocube \
   --engine easyocr \
   --reader-mode production \
   --preprocess current \
-  --output temp/experiments/easyocr-current.json
+  --output experiments/experiment_files/experiments/easyocr-current.json
 ```
 
-The JSON report records each image's expected and actual inventories, exact-image count, mismatched labels, total absolute quantity error, elapsed time, and selected options. Run another variant with a different set of flags and compare its report. The runner requires the hand-labelled `tests/fixtures/holocube_expected.json` and a directory containing those screenshots.
+The JSON report records each image's ground-truth and prediction inventories, exact-image count, mismatched labels, total absolute quantity error, elapsed time, and selected options. Run another variant with a different set of flags and compare its report. The runner uses `tests/fixtures/holocube_ground_truth.json` by default and requires a directory containing those screenshots.
 
 For a fair comparison, change one setting at a time and keep the rest at their defaults. The report stores every option so combined experiments remain reproducible. Tesseract is optional: install the Python wrapper with `pip install pytesseract` and install the native Tesseract executable separately so it is on `PATH`.
 
@@ -56,25 +56,43 @@ Examples:
 
 ```bash
 # Compare the earlier Tesseract preprocessing trials
-python -m experiments.run_counter_experiments \
+python -m experiments.experiment_scripts.run_counter_experiments \
   --images ~/Downloads/holocube --engine tesseract \
   --preprocess otsu-inverted --upscale 4 --psm 7 \
   --allowlist 0123456789Il.kK \
-  --output temp/experiments/tesseract-inverted-4x.json
+  --output experiments/experiment_files/experiments/tesseract-inverted-4x.json
 
 # Test resolution-scaled cropping with the historical colour bounds
-python -m experiments.run_counter_experiments \
+python -m experiments.experiment_scripts.run_counter_experiments \
   --images ~/Downloads/holocube --crop-mode scaled \
-  --color-bounds oct9-2019 --output temp/experiments/scaled-old-hsv.json
+  --color-bounds oct9-2019 --output experiments/experiment_files/experiments/scaled-old-hsv.json
 
 # Try the alternative occupancy and area-size heuristics
-python -m experiments.run_counter_experiments \
+python -m experiments.experiment_scripts.run_counter_experiments \
   --images ~/Downloads/holocube --occupancy color \
   --size-method area --area-threshold 400 --morphology open-5 \
-  --output temp/experiments/color-occupancy-area.json
+  --output experiments/experiment_files/experiments/color-occupancy-area.json
+
+# Locate the dialog panel and per-item quantity pills; writes review overlays
+python -m experiments.experiment_scripts.panel_detection \
+  --images experiments/experiment_files/different_resolution/2048x921 \
+  --out experiments/experiment_files/experiments/panel_overlays --save-crops
+
+# Label those crops to build the ground truth (keys keep the original filenames)
+python label_gems.py --no-crop \
+  experiments/experiment_files/experiments/panel_overlays/crops \
+  --state experiments/experiment_files/different_resolution/2048x921/labels.state.json \
+  --export experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json
+
+# Use the derived item-grid crop instead of a fixed rectangle
+python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/different_resolution/2048x921 \
+  --ground-truth experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json \
+  --crop-mode panel --color-normalization none \
+  --output experiments/experiment_files/experiments/diff_res.json
 ```
 
-The runner's answer key is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs manually labelled slot crops and their expected text. Adaptive crop detection remains a follow-up; the runner now has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. It is disabled by default and needs hand-labelled examples before its accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
+The runner's ground truth is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs manually labelled slot crops and their ground-truth text. Adaptive crop detection is available as the experimental `--crop-mode panel` (`experiments/experiment_scripts/panel_detection.py`): it locates the dialog, keeps the dominant uniform-size quantity-pill cluster (ignoring text and currency pills), and derives the item-grid crop for any resolution. Review its overlays before trusting a run. The runner also has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. Both are disabled by default and need hand-labelled examples before their accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
 
 Run the automated tests with:
 
@@ -121,8 +139,8 @@ At 19:49, `threshold_percent` could expand or narrow every bound; its default wa
 | Component | Experiments/states | Latest selected setting |
 |---|---|---|
 | Contour filtering | Early `area > 50`, then an area split around `400`; later explicit `MIN_GEM_AREA=100` and `BIG_GEM_AREA=1200`. | Area is no longer the size classifier. |
-| Grid color occupancy | `min_pct_threshold=5.0` was introduced for the percentage of mask pixels in a slot. | `MIN_SLOT_PCT=5.0`; best matching color is selected for each candidate slot. |
-| Occupied-slot detection | Added later using the light quantity pill: inspect 73–89% of strip height, require at least 50% light/low-saturation pixels; ignore the last occupied slot when it is the orb. | `PILL_ZONE_FRAC=(0.73,0.89)`, `PILL_MIN_FRAC=0.5`, `ORB_IS_LAST_ITEM=True`; light pixels use `S<50`, `V>190`. |
+| Grid color occupancy | `min_pct_threshold=5.0` was introduced for the percentage of mask pixels in a slot. | `MIN_SLOT_PCT=5.0`; the strongest mask must cover at least 2.1 times as many pixels as the runner-up (`MIN_COLOR_DOMINANCE=2.1`). |
+| Occupied-slot detection | Added using the light quantity pill: inspect 73–89% of strip height and require at least 50% light/low-saturation pixels. The previous last-slot orb assumption dropped real gems in the final slot. | All occupied slots are checked; mixed-color tiles such as the orb are ignored. `PILL_ZONE_FRAC=(0.73,0.89)`, `PILL_MIN_FRAC=0.5`; light pixels use `S<50`, `V>190`. |
 | Small/big classification | Area thresholds were replaced because area was inconsistent across color masks. | Morphological close with a 7×7 ellipse; `SIZE_SOLIDITY_THRESHOLD=0.92` means small. |
 | Template matching | Added as another possible detector. | `TEMPLATE_MIN_SCORE=0.85`, but `DETECTOR="color"` remains selected. |
 | OCR detector | EasyOCR `readtext()` with `text_threshold=0.5`, `low_text=0.3`; later a recognition-only path was attempted. | The current `cube_counter.py` uses `readtext()` first and calls `recognize()` only if it finds no text. The experiment runner can compare that production behavior with either call alone. |
@@ -149,7 +167,7 @@ The latest main OCR configuration is in [the final revision](./colab-revisions/c
 
 ### Limits of the reconstruction
 
-- There are no formal assertions, `pytest`/`unittest` cases, or explicit expected-versus-actual comparisons in the 105 snapshots.
+- There are no formal assertions, `pytest`/`unittest` cases, or explicit ground-truth-versus-prediction comparisons in the 105 snapshots.
 - Outputs were omitted when the notebooks were exported. Consequently, the actual masks, OCR strings, printed totals, and success/failure of the final settings are unavailable for this analysis.
 - The crop changed from 897×700, through smaller strips, to 1194×225. This supports your recollection that the input framing/size changed, but the notebook does not record the original image dimensions or explain the reason for each crop edit.
 - The many HSV edits show color-tuning experiments, but except for the general pale-background comment, the snapshots do not state which colors were being missed or falsely detected at each state. It would be inaccurate to label every changed bound a proven failure or to claim the final values were quantitatively validated.

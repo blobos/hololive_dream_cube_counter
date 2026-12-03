@@ -26,30 +26,31 @@ key. Human-verified labels keep the comparison reproducible.
 
 ## Local datasets
 
-Both archives are extracted into ignored temporary folders and can be
-re-created from `temp/test_input/`:
+The archives are extracted under `experiments/experiment_files/` and can be
+re-created from the ignored `experiments/experiment_files/test_input/`:
 
 | Dataset | Images | Resolution |
 |---|---:|---:|
 | `Screenshots.7z` (filter-off control) | 54 | 1920×1080 |
 | `Screenshot_yellow_filter.7z` | 55 | 1920×1080 |
 
-Each dataset has its own label state and exported answer key. These files are
-kept in `temp/` so they are not shipped with the counter. Do not remove them
-until the labels have been exported or are no longer needed.
+Each dataset has its own label state and exported ground-truth file. The image
+and archive directories are ignored; the compact labels and experiment reports
+are tracked separately. If you edit an exported ground-truth value directly,
+make the same correction in its label-state file so a later export won't undo it.
 
 ```bash
 .venv/bin/python label_gems.py \
-  temp/color_experiment_inputs/unfiltered \
-  --state temp/color_experiment_labels/unfiltered.json
+  experiments/experiment_files/color_experiment_inputs/unfiltered \
+  --state experiments/experiment_files/color_experiment_labels/unfiltered.json
 .venv/bin/python label_gems.py \
-  temp/color_experiment_inputs/yellow_filter \
-  --state temp/color_experiment_labels/yellow_filter.json
+  experiments/experiment_files/color_experiment_inputs/yellow_filter \
+  --state experiments/experiment_files/color_experiment_labels/yellow_filter.json
 
-.venv/bin/python label_gems.py --state temp/color_experiment_labels/unfiltered.json \
-  --export temp/color_experiment_labels/unfiltered_expected.json
-.venv/bin/python label_gems.py --state temp/color_experiment_labels/yellow_filter.json \
-  --export temp/color_experiment_labels/yellow_filter_expected.json
+.venv/bin/python label_gems.py --state experiments/experiment_files/color_experiment_labels/unfiltered.json \
+  --export experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json
+.venv/bin/python label_gems.py --state experiments/experiment_files/color_experiment_labels/yellow_filter.json \
+  --export experiments/experiment_files/color_experiment_labels/yellow_filter_ground_truth.json
 ```
 
 ## Paired runs
@@ -64,48 +65,92 @@ found, the run fails for that image instead of silently falling back.
 
 ```bash
 # Filter-off control
-.venv/bin/python -m experiments.run_counter_experiments \
-  --images temp/color_experiment_inputs/unfiltered \
-  --expected temp/color_experiment_labels/unfiltered_expected.json \
+.venv/bin/python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/color_experiment_inputs/unfiltered \
+  --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json \
   --color-normalization none \
-  --output temp/experiments/unfiltered-before.json
-.venv/bin/python -m experiments.run_counter_experiments \
-  --images temp/color_experiment_inputs/unfiltered \
-  --expected temp/color_experiment_labels/unfiltered_expected.json \
+  --output experiments/experiment_files/experiments/unfiltered-before.json
+.venv/bin/python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/color_experiment_inputs/unfiltered \
+  --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json \
   --color-normalization pill-neutral \
-  --output temp/experiments/unfiltered-pill-neutral.json
+  --output experiments/experiment_files/experiments/unfiltered-pill-neutral.json
 
 # Yellow-filter set
-.venv/bin/python -m experiments.run_counter_experiments \
-  --images temp/color_experiment_inputs/yellow_filter \
-  --expected temp/color_experiment_labels/yellow_filter_expected.json \
+.venv/bin/python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/color_experiment_inputs/yellow_filter \
+  --ground-truth experiments/experiment_files/color_experiment_labels/yellow_filter_ground_truth.json \
   --color-normalization none \
-  --output temp/experiments/yellow-before.json
-.venv/bin/python -m experiments.run_counter_experiments \
-  --images temp/color_experiment_inputs/yellow_filter \
-  --expected temp/color_experiment_labels/yellow_filter_expected.json \
+  --output experiments/experiment_files/experiments/yellow-before.json
+.venv/bin/python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/color_experiment_inputs/yellow_filter \
+  --ground-truth experiments/experiment_files/color_experiment_labels/yellow_filter_ground_truth.json \
   --color-normalization pill-neutral \
-  --output temp/experiments/yellow-pill-neutral.json
+  --output experiments/experiment_files/experiments/yellow-pill-neutral.json
 ```
 
-Each JSON report contains the exact options and per-image expected/actual
-inventories, scores, and normalization diagnostics. Keep these full reports in
-`temp/experiments/`; record the conclusions below in this Markdown file.
+Each JSON report contains the exact options and per-image `ground_truth` and
+`prediction` inventories, scores, and normalization diagnostics. Keep the full
+reports in `experiments/experiment_files/experiments/`; record the conclusions
+below in this Markdown file.
+
+## Debugging individual screenshots
+
+`debug_one.py` creates stage images and a contact sheet under `debug_one/`.
+Use it to trace a mismatch from the crop through color masks, slot detection,
+and OCR:
+
+```bash
+# Inspect the unfiltered prediction for Screenshot 243
+.venv/bin/python debug_one.py \
+  "experiments/experiment_files/color_experiment_inputs/unfiltered/Screenshot (243).png" \
+  --out debug_one/unfiltered-243
+
+# Inspect Screenshot 133 after pill-neutral correction
+.venv/bin/python debug_one.py \
+  "experiments/experiment_files/color_experiment_inputs/yellow_filter/Screenshot (133).png" \
+  --color-normalization pill-neutral \
+  --out debug_one/yellow-pill-neutral-133
+```
+
+The second command applies the same experimental pill-band normalization as
+the runner. Its `00_normalization.png` compares the original and corrected crop
+with clipped pixels highlighted red; the remaining stages show detection and
+OCR on the corrected crop. The terminal output includes the sampled reference,
+gains, and clipped-pixel percentage. `debug_one/` is git-ignored.
 
 ## Results
 
+The first four runs below predate the orb-detection fix. In particular,
+`Screenshot (133).png` was not losing its green-big quantity to OCR: the old
+counter discarded the final occupied slot as the orb before OCR ran. The
+post-fix runs below include every occupied slot and reject mixed-color orb
+tiles by color-mask dominance.
+
 | Date | Dataset | Variant | Exact images | Mismatched labels | Absolute quantity error | Notes |
 |---|---|---|---:|---:|---:|---|
-| 2026-11-30 | Filter-off, 54 images | No correction | 51/54 (94.4%) | 5 | 1,650 | Baseline. |
-| 2026-11-30 | Filter-off, 54 images | Pill-neutral | 51/54 (94.4%) | 5 | 1,650 | Inventories were identical to the no-correction run. |
-| 2026-11-30 | Yellow filter, 55 images | No correction | 0/55 (0.0%) | 128 | 47,125 | Baseline. |
-| 2026-11-30 | Yellow filter, 55 images | Pill-neutral | 54/55 (98.2%) | 1 | 50 | Missed 50 green-big gems in `Screenshot (133).png`; mean clipped pixels 6.98%, maximum 19.16%. |
+| 2026-11-30 | Filter-off, 54 images | No correction, pre-fix | 53/54 (98.1%) | 1 | 100 | Screenshot 243's final red-big slot was discarded by the last-occupied-is-orb assumption. |
+| 2026-11-30 | Filter-off, 54 images | Pill-neutral, pre-fix | 53/54 (98.1%) | 1 | 100 | Inventories were identical to the no-correction run. |
+| 2026-11-30 | Yellow filter, 55 images | No correction, pre-fix | 0/55 (0.0%) | 128 | 47,125 | Baseline before orb handling changed. |
+| 2026-11-30 | Yellow filter, 55 images | Pill-neutral, pre-fix | 54/55 (98.2%) | 1 | 50 | The only mismatch, Screenshot 133, was its final green-big slot being discarded before OCR. |
+| 2026-11-30 | Filter-off, 54 images | No correction, after orb fix | 54/54 (100.0%) | 0 | 0 | All inventories match ground truth, including Screenshot 243's final red-big quantity of 100. |
+| 2026-11-30 | Yellow filter, 55 images | Pill-neutral, after orb fix | 55/55 (100.0%) | 0 | 0 | Screenshot 133 now predicts green big = 50; OCR reads `50`. |
 
-On the filter-off controls, pill-neutral changed no inventories. On the
-yellow-filter set, it improved exact-image accuracy from 0/55 to 54/55 and
-reduced absolute quantity error from 47,125 to 50. All 55 images yielded a
-reference sample, with reference BGR values ranging from `[126, 178, 232]` to
-`[127, 179, 233]`. This is promising for this archive, but it contains only one
-similar cast level and does not establish robustness across other filter
-strengths or layouts. The remaining mismatch and clipped pixels still warrant
-review before any production change.
+The post-fix reports are
+[`unfiltered-after-orb-fix.json`](../experiments/experiment_files/experiments/unfiltered-after-orb-fix.json)
+and
+[`yellow-pill-neutral-orb-fix.json`](../experiments/experiment_files/experiments/yellow-pill-neutral-orb-fix.json).
+
+For Screenshot 133, pill-neutral sampled BGR `[127, 179, 232]` and used gains
+`[1.874, 1.302, 1.004]`. The reported 8.389% is the share of pixels where at
+least one scaled channel exceeded 255 before it was clamped to 255. In
+`00_normalization.png`, those pixels are overlaid in red to visualize clipping;
+the correction does not turn blue pixels red. Per-channel clipping can still
+distort some pixel colors by changing channel ratios, so it remains relevant
+to assess separately. It did not cause Screenshot 133's old missing quantity:
+the post-fix debug run detects the final green-big tile and OCRs `50`.
+
+All 55 yellow-filter images supplied a reference sample, with BGR values
+ranging from `[126, 178, 232]` to `[127, 179, 233]`. The updated results match
+both provided 1080p datasets, but they do not establish robustness across other
+filter strengths or responsive layouts.

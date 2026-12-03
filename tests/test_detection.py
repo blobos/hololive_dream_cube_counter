@@ -107,20 +107,31 @@ def test_occupied_slot_without_a_colour_is_reported(capsys):
     masks = cc.apply_color_thresholds(img[:GEM_H])
     slots = cc.detect_gems_by_grid(masks, [0, 1])
     assert slots == {}
-    assert "no colour matched" in capsys.readouterr().out
+    assert "no confident gem colour" in capsys.readouterr().out
 
 
-def test_count_gems_skips_the_orb(tmp_path, monkeypatch):
+def test_count_gems_keeps_a_gem_after_an_unmatched_orb(tmp_path, monkeypatch):
     img = blank_strip()
     add_diamond(img, 0, bgr_for_hue(170))
     add_star(img, 1, bgr_for_hue(80))
+    add_star(img, 5, bgr_for_hue(170))
+    # The orb's blue icon covers about twice as much as its green background.
+    for x, width, hue in ((18, 45, 80), (99, 90, 110)):
+        cv2.rectangle(
+            img,
+            (3 * SLOT_W + x, 20),
+            (3 * SLOT_W + x + width - 1, 89),
+            bgr_for_hue(hue),
+            -1,
+        )
     add_pill(img, 0)
     add_pill(img, 1)
-    add_pill(img, 3)                      # the orb: last occupied slot
+    add_pill(img, 3)
+    add_pill(img, 5)                      # the final occupied slot is a real gem
     path = tmp_path / "strip.png"
     assert cv2.imwrite(str(path), img)
 
-    quantities = {0: 4_100, 1: 325}
+    quantities = {0: 4_100, 1: 325, 3: 161, 5: 200}
 
     def fake_ocr_all_slots(img_bgr, slots, debug_dir=None, tag=""):
         return {i: {**info, "count": quantities[i]} for i, info in slots.items()}
@@ -128,8 +139,12 @@ def test_count_gems_skips_the_orb(tmp_path, monkeypatch):
     monkeypatch.setattr(cc, "ocr_all_slots", fake_ocr_all_slots)
     slots, inventory = cc.count_gems(str(path))
 
-    assert sorted(slots) == [0, 1]        # orb at slot 3 never reaches the inventory
-    assert inventory == {"red small": 4_100, "green big": 325}
+    assert sorted(slots) == [0, 1, 5]
+    assert inventory == {
+        "red small": 4_100,
+        "green big": 325,
+        "red big": 200,
+    }
 
 
 def test_auto_crop_box_tells_full_screenshots_from_strips(tmp_path):

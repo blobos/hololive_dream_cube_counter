@@ -122,7 +122,7 @@ Each stage is its own function, so you can edit or replace one without touching 
 
 - The cropped strip is split into **6 equal-width slots**.
 - The quantity pill sits under each gem, at roughly **72–90%** of the strip height.
-- Gems fill slots from the left with no gaps, and **the last item is always the orb**, which is skipped (`ORB_IS_LAST_ITEM`). Slots can shift when a gem type is missing, e.g. blue small, blue big, green small, yellow small, yellow big, orb.
+- Gems fill slots from the left with no gaps. Every occupied slot is checked against the gem colour masks, so an orb is omitted without assuming it is the last occupied slot. A tile must have one clearly dominant gem colour; an orb with a strong match to a single gem colour can still be misclassified.
 - A slot counts as occupied if its light quantity pill is present.
 - **Small vs big comes from shape, not position or pixel count.** Small gems are diamonds (solidity ~0.98), big gems are 4-point stars (~0.7–0.85). Raw pixel counts overlap too much between sizes to be reliable.
 
@@ -139,12 +139,12 @@ Everything you're likely to tweak is in the `CONFIG` block at the top of the scr
 | `DETECTOR` | `"color"` (default) or `"template"` |
 | `GEM_ZONE_BOTTOM_FRAC` | Colour masks only look at the top part of the strip (the gem tile), so the blue digits can't read as a blue gem |
 | `PILL_ZONE_FRAC`, `PILL_MIN_FRAC` | Where to look for the quantity pill, and how much of it must be present, to call a slot occupied |
-| `ORB_IS_LAST_ITEM` | Skip the last occupied slot (the orb) |
 | `SIZE_SOLIDITY_THRESHOLD` | Shape cutoff: at or above = small diamond, below = big star |
 | `TEMPLATE_DIR` | Folder of saved gem icons |
 | `TEMPLATE_MIN_SCORE` | Match score (0–1) a slot needs to count as a gem |
 | `SLOT_TEMPLATE_BOX` | Which patch of the gem tile is saved as a template |
 | `MIN_SLOT_PCT` | `"color"` mode: % of a slot's pixels that must match a colour |
+| `MIN_COLOR_DOMINANCE` | `"color"` mode: how many times stronger the top colour mask must be than the runner-up |
 | `TEXT_ROI_TOP_FRAC` | Where the quantity text starts vertically (0.72 = 72% down the strip) |
 | `TEXT_ROI_TRIM_X_FRAC` | Side margin trimmed off each slot before OCR (drops the capsule border) |
 | `OCR_UPSCALE` | How much the text crop is enlarged before OCR |
@@ -211,7 +211,7 @@ With `--debug`, each OCR read prints like `slot 2: OCR '1K' -> 1000`, and the ex
 python label_gems.py                                  # opens on the first unlabelled screenshot
 python label_gems.py --build-prefill ~/Downloads/holocube   # cache what the pipeline reads, then exit
 python label_gems.py --prefill ocr                    # start with the pipeline's values filled in
-python label_gems.py --export tests/fixtures/holocube_expected.json
+python label_gems.py --export tests/fixtures/holocube_ground_truth.json
 ```
 
 The image is shown at the top with the six slots numbered underneath; below it are the eight gem fields (red/blue/yellow/green × small/big), each with a thumbnail of the tile the pipeline assigned to that label. Type the number you see — `4100`, `4.1K` and `1,800` all work — and leave a field blank when that gem isn't there.
@@ -230,7 +230,7 @@ The image is shown at the top with the six slots numbered underneath; below it a
 | `Ctrl+=` / `Ctrl+-` | zoom the image |
 | `Esc` | save and quit |
 
-Progress goes to `labels.json` on every keystroke, so quitting loses nothing, and `Enter` refuses to advance while a field is unreadable or the image is empty (that's what `Ctrl+E` is for). `--export` writes the answer key and prints where the pipeline and you disagree, value by value.
+Progress goes to `labels.json` on every keystroke, so quitting loses nothing, and `Enter` refuses to advance while a field is unreadable or the image is empty (that's what `Ctrl+E` is for). `--export` writes the ground truth and prints where the pipeline prediction and your labels disagree, value by value.
 
 ## Tests
 
@@ -239,7 +239,7 @@ pip install pytest
 python -m pytest tests -q
 ```
 
-The fast tests cover quantity parsing, the colour/size decision (on strips drawn in code, so they need no screenshots), archive extraction (`tests/test_archive.py` builds its own tiny `.zip` / `.7z`, so it needs no 7-Zip program) and the answer-key export. Once `tests/fixtures/holocube_expected.json` exists — that is what `label_gems.py --export` writes — `tests/test_pipeline_fixture.py` runs the real pipeline over the hand-labelled screenshots and fails on any value that disagrees. Set `HOLOCUBE_DIR` if those screenshots aren't in `~/Downloads/holocube`.
+The fast tests cover quantity parsing, the colour/size decision (on strips drawn in code, so they need no screenshots), archive extraction (`tests/test_archive.py` builds its own tiny `.zip` / `.7z`, so it needs no 7-Zip program) and the ground-truth export. Once `tests/fixtures/holocube_ground_truth.json` exists — that is what `label_gems.py --export` writes — `tests/test_pipeline_fixture.py` runs the real pipeline over the hand-labelled screenshots and compares predictions against the ground truth. Set `HOLOCUBE_DIR` if those screenshots aren't in `~/Downloads/holocube`.
 
 ## Use from Python
 

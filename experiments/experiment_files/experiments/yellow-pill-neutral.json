@@ -1,7 +1,7 @@
 {
   "options": {
-    "images": "temp/color_experiment_inputs/yellow_filter",
-    "expected": "temp/color_experiment_labels/yellow_filter_expected.json",
+    "images": "experiments/experiment_files/color_experiment_inputs/yellow_filter",
+    "ground_truth": "experiments/experiment_files/color_experiment_labels/yellow_filter_ground_truth.json",
     "engine": "easyocr",
     "reader_mode": "production",
     "preprocess": "current",
@@ -29,7 +29,7 @@
     "size_method": "solidity",
     "area_threshold": 400,
     "morphology": "current",
-    "output": "temp/experiments/yellow-pill-neutral.json",
+    "output": "experiments/experiment_files/experiments/yellow-pill-neutral.json",
     "verbose": false
   },
   "summary": {
@@ -38,19 +38,19 @@
     "image_accuracy_pct": 98.2,
     "mismatched_labels": 1,
     "absolute_error": 50,
-    "elapsed_seconds": 14.018
+    "elapsed_seconds": 12.984
   },
   "results": [
     {
       "image": "Screenshot (124).png",
-      "actual": {
+      "prediction": {
         "red small": 4100,
         "red big": 325,
         "green small": 40,
         "yellow small": 1000,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "red small": 4100,
         "red big": 325,
         "yellow small": 1000,
@@ -80,13 +80,13 @@
     },
     {
       "image": "Screenshot (125).png",
-      "actual": {
+      "prediction": {
         "red small": 4100,
         "red big": 325,
         "green small": 820,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "red small": 4100,
         "red big": 325,
         "green small": 820,
@@ -115,14 +115,14 @@
     },
     {
       "image": "Screenshot (126).png",
-      "actual": {
+      "prediction": {
         "blue small": 1800,
         "blue big": 160,
         "green small": 260,
         "yellow small": 230,
         "yellow big": 10
       },
-      "expected": {
+      "ground_truth": {
         "blue small": 1800,
         "blue big": 160,
         "yellow small": 230,
@@ -152,12 +152,12 @@
     },
     {
       "image": "Screenshot (127).png",
-      "actual": {
+      "prediction": {
         "red small": 4100,
         "red big": 325,
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "red small": 4100,
         "red big": 325,
         "green small": 20
@@ -185,13 +185,13 @@
     },
     {
       "image": "Screenshot (128).png",
-      "actual": {
+      "prediction": {
         "blue small": 1700,
         "blue big": 135,
         "green small": 820,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "blue small": 1700,
         "blue big": 135,
         "green small": 820,
@@ -220,14 +220,14 @@
     },
     {
       "image": "Screenshot (129).png",
-      "actual": {
+      "prediction": {
         "blue small": 1600,
         "blue big": 110,
         "green small": 500,
         "green big": 50,
         "yellow small": 40
       },
-      "expected": {
+      "ground_truth": {
         "blue small": 1600,
         "blue big": 110,
         "yellow small": 40,
@@ -257,13 +257,13 @@
     },
     {
       "image": "Screenshot (130).png",
-      "actual": {
+      "prediction": {
         "blue small": 1500,
         "blue big": 85,
         "green small": 820,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "blue small": 1500,
         "blue big": 85,
         "green small": 820,
@@ -292,13 +292,13 @@
     },
     {
       "image": "Screenshot (131).png",
-      "actual": {
+      "prediction": {
         "blue small": 1500,
         "blue big": 85,
         "green small": 820,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "blue small": 1500,
         "blue big": 85,
         "green small": 820,
@@ -327,14 +327,14 @@
     },
     {
       "image": "Screenshot (132).png",
-      "actual": {
+      "prediction": {
         "blue small": 510,
         "blue big": 10,
         "green small": 20,
         "yellow small": 690,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "blue small": 510,
         "blue big": 10,
         "yellow small": 690,
@@ -364,14 +364,14 @@
     },
     {
       "image": "Screenshot (133).png",
-      "actual": {
+      "prediction": {
         "blue small": 210,
         "blue big": 10,
         "green small": 820,
         "yellow small": 610,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "blue small": 210,
         "blue big": 10,
         "yellow small": 610,
@@ -385,8 +385,8 @@
         "absolute_error": 50,
         "mismatches": {
           "green big": {
-            "actual": 0,
-            "expected": 50
+            "prediction": 0,
+            "ground_truth": 50
           }
         }
       },
@@ -407,13 +407,13 @@
     },
     {
       "image": "Screenshot (134).png",
-      "actual": {
+      "prediction": {
         "green small": 820,
         "yellow small": 1000,
         "yellow big": 35,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 1000,
         "yellow big": 35,
         "green small": 820,
@@ -442,13 +442,13 @@
     },
     {
       "image": "Screenshot (135).png",
-      "actual": {
+      "prediction": {
         "green small": 820,
         "green big": 50,
         "yellow small": 570,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 570,
         "yellow big": 35,
         "green small": 820,
@@ -477,11 +477,11 @@
     },
     {
       "image": "Screenshot (136).png",
-      "actual": {
+      "prediction": {
         "yellow small": 1000,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 1000,
         "yellow big": 35
       },
@@ -508,12 +508,12 @@
     },
     {
       "image": "Screenshot (137).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 1000,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 1000,
         "yellow big": 35,
         "green small": 20
@@ -541,12 +541,12 @@
     },
     {
       "image": "Screenshot (138).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 1000,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 1000,
         "yellow big": 35,
         "green small": 20
@@ -574,13 +574,13 @@
     },
     {
       "image": "Screenshot (139).png",
-      "actual": {
+      "prediction": {
         "green small": 820,
         "green big": 50,
         "yellow small": 430,
         "yellow big": 10
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 430,
         "yellow big": 10,
         "green small": 820,
@@ -609,11 +609,11 @@
     },
     {
       "image": "Screenshot (140).png",
-      "actual": {
+      "prediction": {
         "yellow small": 950,
         "yellow big": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 950,
         "yellow big": 60
       },
@@ -640,12 +640,12 @@
     },
     {
       "image": "Screenshot (141).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 770,
         "yellow big": 35
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 770,
         "yellow big": 35,
         "green small": 20
@@ -673,12 +673,12 @@
     },
     {
       "image": "Screenshot (142).png",
-      "actual": {
+      "prediction": {
         "green small": 860,
         "green big": 50,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 860,
         "green big": 50
@@ -706,12 +706,12 @@
     },
     {
       "image": "Screenshot (143).png",
-      "actual": {
+      "prediction": {
         "green small": 840,
         "yellow small": 60,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 840,
         "green big": 50
@@ -739,12 +739,12 @@
     },
     {
       "image": "Screenshot (144).png",
-      "actual": {
+      "prediction": {
         "green small": 820,
         "yellow small": 60,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 820,
         "green big": 50
@@ -772,11 +772,11 @@
     },
     {
       "image": "Screenshot (145).png",
-      "actual": {
+      "prediction": {
         "green small": 860,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "green small": 860,
         "green big": 50
       },
@@ -803,11 +803,11 @@
     },
     {
       "image": "Screenshot (146).png",
-      "actual": {
+      "prediction": {
         "green small": 820,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "green small": 820,
         "green big": 50
       },
@@ -834,11 +834,11 @@
     },
     {
       "image": "Screenshot (147).png",
-      "actual": {
+      "prediction": {
         "green small": 820,
         "green big": 50
       },
-      "expected": {
+      "ground_truth": {
         "green small": 820,
         "green big": 50
       },
@@ -865,11 +865,11 @@
     },
     {
       "image": "Screenshot (148).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -896,11 +896,11 @@
     },
     {
       "image": "Screenshot (149).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -927,11 +927,11 @@
     },
     {
       "image": "Screenshot (150).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -958,11 +958,11 @@
     },
     {
       "image": "Screenshot (151).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -989,11 +989,11 @@
     },
     {
       "image": "Screenshot (152).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1020,11 +1020,11 @@
     },
     {
       "image": "Screenshot (153).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1051,11 +1051,11 @@
     },
     {
       "image": "Screenshot (154).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1082,11 +1082,11 @@
     },
     {
       "image": "Screenshot (155).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1113,11 +1113,11 @@
     },
     {
       "image": "Screenshot (156).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1144,11 +1144,11 @@
     },
     {
       "image": "Screenshot (157).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1175,11 +1175,11 @@
     },
     {
       "image": "Screenshot (158).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1206,11 +1206,11 @@
     },
     {
       "image": "Screenshot (159).png",
-      "actual": {
+      "prediction": {
         "green small": 20,
         "yellow small": 60
       },
-      "expected": {
+      "ground_truth": {
         "yellow small": 60,
         "green small": 20
       },
@@ -1237,10 +1237,10 @@
     },
     {
       "image": "Screenshot (160).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1266,10 +1266,10 @@
     },
     {
       "image": "Screenshot (161).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1295,10 +1295,10 @@
     },
     {
       "image": "Screenshot (162).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1324,10 +1324,10 @@
     },
     {
       "image": "Screenshot (163).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1353,10 +1353,10 @@
     },
     {
       "image": "Screenshot (164).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1382,10 +1382,10 @@
     },
     {
       "image": "Screenshot (165).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1411,10 +1411,10 @@
     },
     {
       "image": "Screenshot (166).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1440,10 +1440,10 @@
     },
     {
       "image": "Screenshot (167).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1469,10 +1469,10 @@
     },
     {
       "image": "Screenshot (168).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1498,10 +1498,10 @@
     },
     {
       "image": "Screenshot (169).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1527,10 +1527,10 @@
     },
     {
       "image": "Screenshot (170).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1556,10 +1556,10 @@
     },
     {
       "image": "Screenshot (171).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1585,10 +1585,10 @@
     },
     {
       "image": "Screenshot (172).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1614,10 +1614,10 @@
     },
     {
       "image": "Screenshot (173).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1643,10 +1643,10 @@
     },
     {
       "image": "Screenshot (174).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1672,10 +1672,10 @@
     },
     {
       "image": "Screenshot (175).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1701,10 +1701,10 @@
     },
     {
       "image": "Screenshot (176).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1730,10 +1730,10 @@
     },
     {
       "image": "Screenshot (177).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {
@@ -1759,10 +1759,10 @@
     },
     {
       "image": "Screenshot (178).png",
-      "actual": {
+      "prediction": {
         "green small": 20
       },
-      "expected": {
+      "ground_truth": {
         "green small": 20
       },
       "score": {

@@ -4,37 +4,37 @@
 
 ### Create hand-verified color-experiment labels
 
-The current inputs are extracted under `temp/color_experiment_inputs/` (not
-`temp/test_images/`). Label each set separately. Leave the labeler blank and
-enter the quantities visible in each screenshot; keep the two state files
+The current inputs are under `experiments/experiment_files/color_experiment_inputs/`
+(not `temp/test_images/`). Label each set separately. Leave the labeler blank
+and enter the quantities visible in each screenshot; keep the two state files
 separate so they do not overwrite existing labels.
 
 ```bash
 .venv/bin/python label_gems.py \
-  temp/color_experiment_inputs/unfiltered \
-  --state temp/color_experiment_labels/unfiltered.json \
+  experiments/experiment_files/color_experiment_inputs/unfiltered \
+  --state experiments/experiment_files/color_experiment_labels/unfiltered.json \
   --prefill blank
 .venv/bin/python label_gems.py \
-  temp/color_experiment_inputs/yellow_filter \
-  --state temp/color_experiment_labels/yellow_filter.json \
+  experiments/experiment_files/color_experiment_inputs/yellow_filter \
+  --state experiments/experiment_files/color_experiment_labels/yellow_filter.json \
   --prefill blank
 ```
 
-After reviewing both sets, export their answer keys:
+After reviewing both sets, export their ground-truth files:
 
 ```bash
 .venv/bin/python label_gems.py \
-  --state temp/color_experiment_labels/unfiltered.json \
-  --export temp/color_experiment_labels/unfiltered_expected.json
+  --state experiments/experiment_files/color_experiment_labels/unfiltered.json \
+  --export experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json
 .venv/bin/python label_gems.py \
-  --state temp/color_experiment_labels/yellow_filter.json \
-  --export temp/color_experiment_labels/yellow_filter_expected.json
+  --state experiments/experiment_files/color_experiment_labels/yellow_filter.json \
+  --export experiments/experiment_files/color_experiment_labels/yellow_filter_ground_truth.json
 ```
 
-These answer keys are inputs to the paired `none` versus `pill-neutral`
+These ground-truth files are inputs to the paired `none` versus `pill-neutral`
 experiments documented in
 [`docs/color_normalization_experiments.md`](docs/color_normalization_experiments.md).
-Keep the label states until the keys have been exported and checked.
+Keep the label states until the ground-truth files have been exported and checked.
 
 ## Goal
 
@@ -252,7 +252,7 @@ is excluded; do not rely on a crop boundary to solve that rule.
 - [ ] Existing 1080p inventory results remain unchanged.
 
 **Verification:** Focused layout tests and end-to-end comparisons against
-hand-checked expected inventories, followed by the existing regression suite.
+hand-checked ground-truth inventories, followed by the existing regression suite.
 
 **Dependencies:** Task 3.
 
@@ -283,7 +283,7 @@ cannot be verified as one focused change.
 | Responsive wrapping changes the grid shape | A single rectangle may crop the grid but still fail the six-slot counter | Treat grid cropping and row-aware tile counting as separate tasks |
 | Brightest pixels are colored or clipped | White-point estimate can produce a wrong correction | Prefer a robust, known UI-neutral patch; use whole-image bright pixels only as a comparison |
 | The available samples are not representative or matched | A detector or color transform may overfit them | Review whether more layouts and matched filtered/unfiltered captures are needed at the Phase 1 checkpoint |
-| Samples are stored under disposable `temp/` paths | Tests may become unreproducible | Use approved stable fixtures or a documented external test path before adding automated image tests |
+| Sample images are ignored under `experiments/experiment_files/` | Image-based tests may become unreproducible | Keep tracked ground-truth labels and reports separate from the ignored image and archive directories |
 
 ## Change process
 

@@ -4,6 +4,12 @@ __pycache__/
 debug_output/
 debug_one/
 temp/
+experiments/experiment_files/color_experiment_inputs/
+experiments/experiment_files/cropped_output/
+experiments/experiment_files/different_color/
+experiments/experiment_files/different_resolution/
+experiments/experiment_files/extracted_images/
+experiments/experiment_files/test_input/
 labels.json
 labels.ocr_prefill.json
 *.7z

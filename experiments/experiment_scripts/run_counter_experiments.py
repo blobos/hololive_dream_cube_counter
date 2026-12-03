@@ -11,7 +11,8 @@ import cv2
 import numpy as np
 
 import cube_counter as cc
-from experiments.color_normalization import (
+from experiments.experiment_scripts import panel_detection
+from experiments.experiment_scripts.color_normalization import (
     apply_color_gains,
     normalize_from_pill_band,
 )
@@ -35,17 +36,20 @@ COLOR_BOUNDS = {
 }
 
 
-def score_inventory(actual, expected):
+def score_inventory(prediction, ground_truth):
     mismatches = {
-        label: {"actual": actual.get(label, 0), "expected": expected.get(label, 0)}
-        for label in sorted(actual.keys() | expected.keys())
-        if actual.get(label, 0) != expected.get(label, 0)
+        label: {
+            "prediction": prediction.get(label, 0),
+            "ground_truth": ground_truth.get(label, 0),
+        }
+        for label in sorted(prediction.keys() | ground_truth.keys())
+        if prediction.get(label, 0) != ground_truth.get(label, 0)
     }
     return {
         "exact": not mismatches,
         "mismatched_labels": len(mismatches),
         "absolute_error": sum(
-            abs(values["actual"] - values["expected"])
+            abs(values["prediction"] - values["ground_truth"])
             for values in mismatches.values()
         ),
         "mismatches": mismatches,
@@ -142,6 +146,17 @@ def preprocess_quantity_crop(img_bgr, slot_index, num_slots, mode="current",
 def resolve_crop_box(image_path, mode, crop_box, reference_size=(1920, 1080)):
     if mode == "none":
         return None
+    if mode == "panel":
+        image = cv2.imread(str(image_path))
+        if image is None:
+            raise FileNotFoundError(f"Could not read image: {image_path}")
+        try:
+            analysis = panel_detection.locate_items(image)
+        except ValueError as exc:
+            raise ValueError(
+                f"Panel localization failed for {Path(image_path).name}: {exc}"
+            ) from exc
+        return analysis["crop_box"]
     left, top, right, bottom = crop_box
     if left < 0 or top < 0 or right <= left or bottom <= top:
         raise ValueError("Crop box must have non-negative, increasing coordinates")
@@ -347,10 +362,10 @@ def build_parser():
     parser.add_argument("--images", type=Path, required=True,
                         help="Folder of screenshots or already-cropped strips")
     parser.add_argument(
-        "--expected",
+        "--ground-truth",
         type=Path,
-        default=Path("tests/fixtures/holocube_expected.json"),
-        help="Hand-labelled answer key JSON",
+        default=Path("tests/fixtures/holocube_ground_truth.json"),
+        help="Human-labelled ground-truth JSON",
     )
     parser.add_argument("--engine", choices=("easyocr", "tesseract"), default="easyocr")
     parser.add_argument(
@@ -371,7 +386,9 @@ def build_parser():
                         help="Tesseract page segmentation mode")
     parser.add_argument("--allowlist", default=cc.OCR_ALLOWLIST,
                         help="OCR characters to allow; use I/l candidates if testing Tesseract")
-    parser.add_argument("--crop-mode", choices=("fixed", "scaled", "none"), default="fixed")
+    parser.add_argument("--crop-mode",
+                        choices=("fixed", "scaled", "none", "panel"),
+                        default="fixed")
     parser.add_argument("--crop-box", nargs=4, type=int, default=cc.CROP_BOX,
                         metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--reference-size", nargs=2, type=int, default=(1920, 1080),
@@ -402,7 +419,7 @@ def build_parser():
 
 
 def run_experiment(options):
-    expected_data = json.loads(options.expected.read_text(encoding="utf-8"))
+    ground_truth_data = json.loads(options.ground_truth.read_text(encoding="utf-8"))
     image_paths = cc.find_images(str(options.images))
     by_name = {}
     for image_path in image_paths:
@@ -411,11 +428,11 @@ def run_experiment(options):
             raise ValueError(f"Duplicate image filename in --images: {name}")
         by_name[name] = image_path
 
-    expected = expected_data["per_image"]
-    missing = sorted(set(expected) - by_name.keys())
+    ground_truth_by_image = ground_truth_data["per_image"]
+    missing = sorted(set(ground_truth_by_image) - by_name.keys())
     if missing:
         raise FileNotFoundError(
-            f"{len(missing)} labelled image(s) are missing from {options.images}: "
+            f"{len(missing)} ground-truth image(s) are missing from {options.images}: "
             + ", ".join(missing[:5])
         )
 
@@ -423,7 +440,7 @@ def run_experiment(options):
     recognizer = build_recognizer(options)
     preprocessor = build_preprocessor(options)
     results = []
-    for name, human_inventory in expected.items():
+    for name, ground_truth_inventory in ground_truth_by_image.items():
         image_path = by_name[name]
         crop_box = resolve_crop_box(
             image_path,
@@ -432,7 +449,7 @@ def run_experiment(options):
             tuple(options.reference_size),
         )
         with apply_counter_options(options, image_name=name) as normalization_report:
-            _slots, actual_inventory = cc.count_gems(
+            _slots, prediction_inventory = cc.count_gems(
                 image_path,
                 crop_box=crop_box,
                 min_pct_threshold=options.min_slot_pct,
@@ -441,9 +458,9 @@ def run_experiment(options):
             )
         result = {
             "image": name,
-            "actual": actual_inventory,
-            "expected": human_inventory,
-            "score": score_inventory(actual_inventory, human_inventory),
+            "prediction": prediction_inventory,
+            "ground_truth": ground_truth_inventory,
+            "score": score_inventory(prediction_inventory, ground_truth_inventory),
         }
         if normalization_report:
             result["color_normalization"] = dict(normalization_report)

@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 
 import cube_counter as cc
-from experiments.color_normalization import estimate_pill_reference, normalize_from_pill_band
-from experiments.run_counter_experiments import apply_counter_options
+from experiments.experiment_scripts.color_normalization import estimate_pill_reference, normalize_from_pill_band
+from experiments.experiment_scripts.run_counter_experiments import apply_counter_options
 
 
 def warm_strip(pill_color=(127, 179, 233)):

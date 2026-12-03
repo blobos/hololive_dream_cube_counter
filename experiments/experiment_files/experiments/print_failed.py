@@ -19,4 +19,7 @@ for path in sorted(glob.glob("*.json")):
     for r in wrong:
         print(f"  {r['image']}:")
         for label, diff in r["score"]["mismatches"].items():
-            print(f"    - {label}: actual={diff['actual']} vs expected={diff['expected']}")
+            print(
+                f"    - {label}: prediction={diff['prediction']} "
+                f"vs ground_truth={diff['ground_truth']}"
+            )

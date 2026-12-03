@@ -42,7 +42,7 @@ def test_export_separates_reviewed_flagged_skipped_unreviewed(tmp_path, capsys):
         "c.png": {"skipped": True},
         "d.png": {"values": {}, "reviewed": False},
     })
-    out = tmp_path / "expected.json"
+    out = tmp_path / "ground_truth.json"
     payload = lg.export_labels(state, out)
     written = json.loads(out.read_text())
 
@@ -61,7 +61,7 @@ def test_export_separates_reviewed_flagged_skipped_unreviewed(tmp_path, capsys):
 def test_export_points_at_values_the_pipeline_got_wrong(tmp_path, capsys):
     state = state_with({"a.png": {"values": {"red small": 4_100}, "reviewed": True}})
     prefill = {"images": {"a.png": {"red small": 4_000, "blue big": 7}}}
-    lg.export_labels(state, tmp_path / "expected.json", prefill=prefill)
+    lg.export_labels(state, tmp_path / "ground_truth.json", prefill=prefill)
 
     printed = capsys.readouterr().out
     assert "pipeline" in printed
