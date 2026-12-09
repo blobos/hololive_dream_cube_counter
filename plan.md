@@ -2,6 +2,33 @@
 
 ## Tasks for human
 
+### Capture a wrapped 1920x1080 dialog
+
+Wrapping at 1080p is confirmed by one image (`Screenshot (243).png`: six gems,
+then the orb alone on a second row), so this is now a nice-to-have: a 1080p
+dialog whose *second row holds real gems* (or an eighth tile) would test the
+wrapped branch with more than just the orb. One screenshot is enough; add the
+yellow-filtered twin if it is cheap, since the filtered path is where the pill
+selection picks up a stray capsule. Put the image in an ignored folder such as
+`experiments/experiment_files/different_resolution/pc_wrapped/`, then:
+
+```bash
+.venv/bin/python -m experiments.experiment_scripts.panel_detection \
+  --images experiments/experiment_files/different_resolution/pc_wrapped --save-crops
+.venv/bin/python label_gems.py --no-crop \
+  experiments/experiment_files/experiments/panel_overlays/crops \
+  --state experiments/experiment_files/pc_wrapped.state.json \
+  --export experiments/experiment_files/pc_wrapped_ground_truth.json
+.venv/bin/python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/different_resolution/pc_wrapped \
+  --ground-truth experiments/experiment_files/pc_wrapped_ground_truth.json \
+  --crop-mode fixed --row-aware
+```
+
+The result decides whether the fixed provider keeps `pitch = (right - left) / 6`
+or has to measure the pitch too, if the dialog shrinks its tiles instead of
+growing.
+
 ### Create hand-verified color-experiment labels
 
 The current inputs are under `experiments/experiment_files/color_experiment_inputs/`
@@ -60,6 +87,25 @@ colors reliably, and exclude the Holomem/orb tile.
 - `cube_counter.py` currently divides the crop into six equal-width slots and
   assumes the last occupied slot is the orb. A correct larger crop alone will
   not make a wrapped, variable-length grid count correctly.
+- The orb is always the **last item in row-major order**, so in a wrapped dialog
+  it is the final tile of the second row (confirmed by the maintainer, visible
+  in `phone_holodori_237.jpeg`). `experiment_scripts/row_counting.py` therefore
+  still rejects it by colour dominance rather than by position: a dialog
+  without an orb would otherwise lose a real gem, and `ORB_IS_LAST_TILE` only
+  decides whether an unclassified tile is reported as the expected orb or as a
+  likely lost gem.
+- Row-aware counting now has two geometry providers behind one counter:
+  `panel_detection.locate_items` (dialog overlay) and
+  `row_counting.geometry_from_crop` (hard-coded `CROP_BOX` horizontal grid,
+  rows measured from pills). The fixed provider scores 54/54 exact on the
+  hand-labelled 1080p set, identical to the shipped counter, and the phone pair
+  stays 2/2, so the hard-coded path no longer needs a crop tall enough to hold
+  a wrapped row.
+- No single-row 1080p capture wraps beyond seven tiles, and only
+  `Screenshot (243).png` wraps at all (six gems, then the orb on a second row
+  232 px lower), so PC wrapping is confirmed but represented by one image. The
+  fixed provider's wrapped branch counts that image exactly; a capture with a
+  wrapped row holding more than just the orb would still be worth having.
 - Do not change production cropping or HSV classification until diagnostic
   experiments produce reviewable results. Keep 1080p geometry and unfiltered
   labeled-image counts as regression baselines; do not assume 1080p means
@@ -272,8 +318,11 @@ cannot be verified as one focused change.
   but are not evidence of real-filter accuracy.
 - Should Task 1 stop at producing a crop of the full grid, or is mobile counting
   (including multi-row tile detection and orb exclusion) the required outcome?
-- Is the orb always the final tile in visual row-major order, including wrapped
-  layouts?
+- ~~Is the orb always the final tile in visual row-major order, including
+  wrapped layouts?~~ Answered: yes. The orb is the last item in row-major order
+  and can be the final tile of a wrapped row, as seen in
+  `phone_holodori_237.jpeg`. Row-aware counting still rejects it by colour
+  dominance so a dialog without an orb cannot lose a real gem.
 
 ## Risks
 

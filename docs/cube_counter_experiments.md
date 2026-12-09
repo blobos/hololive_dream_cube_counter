@@ -91,17 +91,35 @@ python -m experiments.experiment_scripts.run_counter_experiments \
   --crop-mode panel --color-normalization none \
   --output experiments/experiment_files/experiments/diff_res.json
 
-# Count each quantity-pill row separately (wrapped dialogs)
+# Count each quantity-pill row separately (wrapped dialogs, phone capture)
 python -m experiments.experiment_scripts.run_counter_experiments \
   --images experiments/experiment_files/different_resolution/2048x921 \
   --ground-truth experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json \
   --crop-mode panel --row-aware --color-normalization none \
   --output experiments/experiment_files/experiments/diff_res_rows.json
+
+# Same row-aware counter on the hard-coded 1080p crop box (no panel detection)
+python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/color_experiment_inputs/unfiltered \
+  --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json \
+  --crop-mode fixed --row-aware \
+  --output experiments/experiment_files/experiments/unfiltered-rows-fixed.json
 ```
 
 The runner's ground truth is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs manually labelled slot crops and their ground-truth text. Adaptive crop detection is available as the experimental `--crop-mode panel` (`experiments/experiment_scripts/panel_detection.py`): it locates the dialog, keeps the dominant uniform-size quantity-pill cluster (ignoring text and currency pills), and derives the item-grid crop for any resolution. Review its overlays before trusting a run. The runner also has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. Both are disabled by default and need hand-labelled examples before their accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
 
-A panel crop can also wrap a dialog onto a second row: `phone_holodori_237.jpeg` holds 6 gems + 2 items, the second of which is the orb. `--row-aware` counts each quantity-pill row separately — one full-width strip per row, occupancy taken from that row's pills — and sums the per-row inventories by label. It requires `--crop-mode panel`, the colour detector and `--color-normalization none`. On the two phone captures both images are exact (`diff_res_rows.json`, 2/2, zero absolute error), while the single-row path still reads the 237 capture as `red small 100` / `red big 6258`.
+A panel crop can also wrap a dialog onto a second row: `phone_holodori_237.jpeg` holds 6 gems + 2 items, the second of which is the orb. (`phone_holodori_257.jpeg` is single-row: 4 gems and the orb.) `--row-aware` counts each quantity-pill row separately — one full-width strip per row, occupancy taken from that row's pills — and sums the per-row inventories by label. The orb is always the last item in row-major order, so in a wrapped dialog it is the final tile of the *second* row.
+
+Row-aware counting takes its horizontal grid from a geometry provider, so it serves both segmentations. `--crop-mode panel` uses the dialog detection above; `--crop-mode fixed` keeps the hard-coded `CROP_BOX`'s left/right/pitch and measures only the rows, by scanning for quantity pills down the whole image height inside that span. The fixed crop therefore never has to be tall enough to contain a wrapped second row, and no dialog detection runs. `--crop-mode none` treats an already-cropped strip as the grid. Row 0 keeps the production gem window (`GEM_ZONE_BOTTOM_FRAC` of the crop box), so a single-row 1080p dialog is unchanged by construction; later rows reuse that height above their own pills. Row-aware still requires the colour detector and `--color-normalization none`, and the fixed provider white-balances only for pill detection, so a filtered 1080p capture still needs the experimental pill-neutral path rather than row-aware.
+
+On the two phone captures both images are exact under the panel provider (`diff_res_rows.json`, 2/2, zero absolute error), while the single-row path still reads the 237 capture as `red small 100` / `red big 6258`. On the 54 hand-labelled 1080p screenshots the fixed provider is exact as well (`unfiltered-rows-fixed.json`, 54/54, zero absolute error), which is the same result the shipped fixed crop produces — the hard-coded path is a drop-in replacement, not a new behaviour. A re-run of the phone pair after the geometry split is `diff_res_rows-recheck.json` (still 2/2).
+
+The 1080p set is not entirely single-row: `Screenshot (243).png` holds six gems in one row and the orb on a second row 232 px lower, i.e. a wrapped 1920x1080 dialog, and it is the image the old "last occupied slot is the orb" rule used to break. Under `--crop-mode fixed --row-aware` it counts exactly (`red small 1000`, `red big 100`, `blue small 1800`, `blue big 160`, `green small 860`, `green big 50`): the second-row strip is cut, the orb is dropped for having no dominant gem colour, and nothing is lost. That is the wrapped branch of the hard-coded provider verified against a real 1080p capture, not only against drawn dialogs.
+
+Two limits found while checking that set:
+
+- Pill selection is size-based, so a bright capsule that happens to match the item-pill size joins the cluster. In 7 of the 55 yellow-filtered images the 99th-percentile white balance and the cast push one extra capsule (about 125x36 px, sitting above the item row) into the cluster, which the fixed provider would read as an extra one-pill row. Filtered 1080p therefore stays on the pill-neutral path; row-aware is verified unfiltered only.
+- `geometry_from_crop` sizes the tile from the crop box when it sees one row, and from the column pitch when it sees several. The pitch path is what makes 243 work; the single-row path is what keeps the other 53 identical to production.
 
 Run the automated tests with:
 
@@ -128,6 +146,7 @@ This tests the unit helpers and production regression suite. The experiment runn
 | Oct 22, 12:16 onward | Alternative detector | Added an optional template-matching route using saved gem patches and a `0.85` match-score cutoff. | It remains an alternative; the latest config selects `DETECTOR="color"`. No reason or comparative result for preferring color over templates is recorded. |
 | Oct 22, 12:16–12:40 | OCR ROI/performance | Changed the text ROI start from 80% to 72% of strip height. The comment explicitly says 80% cut the digits in half. The final path uses 3× upscaling, trims 15% from each side, normalizes contrast, and first tries EasyOCR recognition without text detection, falling back to `readtext()`. | The ROI change has an explicit failure reason. The recognition shortcut is described as faster; the fallback remains for cases where `recognize()` fails. See [12:16](./colab-revisions/cube_counter_2026-10-22_1216_r001.ipynb) and [12:40](./colab-revisions/cube_counter_2026-10-22_1240_r001.ipynb). |
 | Dec 3 | Multi-row dialogs | Added `--row-aware` to the experiment runner and `experiments/experiment_scripts/row_counting.py`: locate the panel, cut one full-width strip per quantity-pill row, count each row separately, then sum the per-row inventories by label. | On `phone_holodori_237.jpeg` the two-row crop was read as one strip: `find_occupied_slots` returned `[0, 1]`, so `--crop-mode panel` predicted `red small 100` / `red big 6258` and scored 1/2. Row-aware counting scores 2/2 exact (`diff_res_rows.json`); the orb is still dropped by the colour-dominance check. |
+| Dec 3 | Row-aware geometry provider | Split row-aware counting from dialog detection: `row_counting.geometry_from_crop` keeps the hard-coded `CROP_BOX`'s left/right/pitch and measures only the pills/rows down the whole image height, so the fixed 1080p path can count wrapped dialogs without a taller crop or any panel detection. `build_row_strips` now carries an explicit per-row gem window (row 0 = the production `GEM_ZONE_BOTTOM_FRAC` window of the crop box), and a pill that maps outside the six-column grid prints a warning instead of being dropped silently. | The 54-image unfiltered 1080p set is 54/54 exact under `--crop-mode fixed --row-aware` (`unfiltered-rows-fixed.json`, zero absolute error), matching the shipped counter, and the phone pair stays 2/2 (`diff_res_rows-recheck.json`). That set does contain one wrapped 1080p dialog — `Screenshot (243).png`, six gems then the orb on a second row 232 px lower — so the wrapped branch is verified on a real capture, not only on drawn dialogs. On the yellow-filtered set, 7 of 55 images add a stray same-size capsule to the pill cluster, so row-aware stays unfiltered-only. |
 
 ## HSV color-bound states
 

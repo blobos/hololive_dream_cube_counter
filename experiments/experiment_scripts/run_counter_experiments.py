@@ -391,7 +391,8 @@ def build_parser():
                         default="fixed")
     parser.add_argument("--row-aware", action="store_true",
                         help="Count each quantity-pill row separately for "
-                             "multi-row dialogs; requires --crop-mode panel")
+                             "multi-row dialogs; works with --crop-mode "
+                             "panel, fixed or none")
     parser.add_argument("--crop-box", nargs=4, type=int, default=cc.CROP_BOX,
                         metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--reference-size", nargs=2, type=int, default=(1920, 1080),
@@ -462,6 +463,8 @@ def run_experiment(options):
                     min_pct_threshold=options.min_slot_pct,
                     ocr_recognizer=recognizer,
                     ocr_preprocessor=preprocessor,
+                    crop_mode=options.crop_mode,
+                    crop_box=tuple(options.crop_box),
                 )
             else:
                 _slots, prediction_inventory = cc.count_gems(
@@ -527,8 +530,8 @@ def main(argv=None):
         parser.error("--reader-mode only applies to EasyOCR")
     if options.color_normalization != "none" and options.detector != "color":
         parser.error("--color-normalization requires --detector color")
-    if options.row_aware and options.crop_mode != "panel":
-        parser.error("--row-aware requires --crop-mode panel")
+    if options.row_aware and options.crop_mode not in {"panel", "fixed", "none"}:
+        parser.error("--row-aware requires --crop-mode panel, fixed or none")
     if options.row_aware and options.detector != "color":
         parser.error("--row-aware supports only --detector color")
     if options.row_aware and options.color_normalization != "none":
