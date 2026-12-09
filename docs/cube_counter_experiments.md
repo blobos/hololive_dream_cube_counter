@@ -40,9 +40,9 @@ For a fair comparison, change one setting at a time and keep the rest at their d
 | Area | Production baseline | Candidate to compare | Runner controls |
 |---|---|---|---|
 | Screenshot crop | Fixed `(363, 335, 1557, 560)` for 1920×1080 | Scale the box to the screenshot resolution, provide a custom box, or skip cropping | `--crop-mode fixed|scaled|none`, `--crop-box`, `--reference-size` |
-| OCR engine | EasyOCR | Tesseract | `--engine easyocr|tesseract`; Tesseract also needs the `pytesseract` package and the Tesseract executable installed |
+| OCR engine | EasyOCR | Tesseract, RapidOCR, OnnxTR, SmolDocling-256M | `--engine easyocr|tesseract|rapidocr|onnxtr|smoldocling`; Tesseract also needs the `pytesseract` package and the Tesseract executable installed, the other engines have optional extras |
 | EasyOCR call | `readtext()` then `recognize()` if no text is found | Compare either call alone | `--reader-mode production|readtext|recognize` |
-| OCR preprocessing | Current trimmed, 3× upscaled, normalized grayscale returned as RGB | Grayscale, Otsu, inverted Otsu, red-channel Otsu | `--preprocess`, `--roi-top`, `--trim-x`, `--upscale` |
+| OCR preprocessing | Current trimmed, 3× upscaled, normalized grayscale returned as RGB | Grayscale, Otsu, inverted Otsu, red-channel Otsu, or a tight ink crop of the quantity digits | `--preprocess`, `--roi-top`, `--trim-x`, `--upscale` |
 | Tesseract segmentation | Not used in production | Try another page segmentation mode | `--psm` |
 | OCR character whitelist | Digits, decimal point, and `K` | Add `I`/`l` candidates when testing whether OCR confuses them with `1` | `--allowlist` |
 | Gem detector | HSV colour masks | Template matching | `--detector color|template`; template mode needs `gem_templates/` |
@@ -105,6 +105,41 @@ python -m experiments.experiment_scripts.run_counter_experiments \
   --crop-mode fixed --row-aware \
   --output experiments/experiment_files/experiments/unfiltered-rows-fixed.json
 ```
+
+## Alternative OCR engines
+
+`--engine` accepts three more readers besides EasyOCR and Tesseract. Each lives behind an adapter in `experiments/experiment_scripts/ocr_engines.py` and returns a plain `recognize(image) -> str` callable, so it plugs into the same `ocr_recognizer` hook the production pipeline exposes.
+
+| Engine | Adapter behavior | Notes |
+|---|---|---|
+| `rapidocr` | Full detect + recognize, falling back to recognition-only when the detector finds nothing | PP-OCRv6 small ONNX models ship inside the package; the detector needs context so the fallback does the real work on tight crops |
+| `onnxtr` | Recognition-only (`crnn_mobilenet_v3_small`) | Its DB detectors return junk boxes on quantity crops: one box spanning several slots on wide crops, `-`/`C C` on tight ones |
+| `smoldocling` | `SmolDocling-256M-preview`, prompt "What number is written here?", greedy decode | Chat markup is stripped from the output; CPU only, ~3 s per crop |
+
+`--preprocess tight` is the second addition. It finds the bright low-saturation quantity pill inside the slot band, thresholds the ink, crops to that ink plus a 2 px pad and resizes to 40 px tall. The default `current` preprocessing is unchanged.
+
+Measured on the 54 cropped strips in `experiments/experiment_files/cropped_output` against `unfiltered_ground_truth.json`, `--crop-mode none`, CPU only:
+
+| Engine | `--preprocess current` | `--preprocess tight` |
+|---|---|---|
+| `easyocr` (production baseline) | 54/54, 17.8 s | 54/54, 85.0 s |
+| `rapidocr` | 54/54, 124.7 s | **54/54, 1.9 s** |
+| `onnxtr` | 37/54, 1.1 s | **53/54, 1.0 s** |
+| `smoldocling` | 54/54, 853 s | **54/54, 402 s** |
+
+Scores are exact images, then elapsed seconds for the whole 54-image set. Tight crops with a recognition-only reader are both the most accurate and by far the cheapest combination here; the production preprocessor's wide 189x423 slot image is what makes RapidOCR's detector slow and OnnxTR's detector wrong. OnnxTR's single miss is a genuine misread, `1100` → `11K`, on `Screenshot (286).png`. SmolDocling is exact on both preprocessing modes but costs about 3 s per crop — 23x the whole EasyOCR run on tight crops and 48x on the wide ones, which tokenize into more image patches.
+
+Reproduce any cell with:
+
+```bash
+python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/cropped_output \
+  --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json \
+  --crop-mode none --engine rapidocr --preprocess tight \
+  --output experiments/experiment_files/experiments/ocr_engines/rapidocr-tight.json
+```
+
+The reports behind the table above are committed under `experiments/experiment_files/experiments/ocr_engines/` (`easyocr-current.json`, `easyocr-tight.json`, `rapidocr-current.json`, `rapidocr-tight.json`, `onnxtr-current.json`, `onnxtr-tight.json`, `smoldocling-current.json`, `smoldocling-tight.json`).
 
 The runner's ground truth is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs manually labelled slot crops and their ground-truth text. Adaptive crop detection is available as the experimental `--crop-mode panel` (`experiments/experiment_scripts/panel_detection.py`): it locates the dialog, keeps the dominant uniform-size quantity-pill cluster (ignoring text and currency pills), and derives the item-grid crop for any resolution. Review its overlays before trusting a run. The runner also has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. Both are disabled by default and need hand-labelled examples before their accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
 

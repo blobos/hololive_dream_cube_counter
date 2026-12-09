@@ -20,6 +20,18 @@ pip install py7zr              # only if you have .7z files (zip needs nothing e
 
 `.7z` files are read with [py7zr](https://pypi.org/project/py7zr/), which is pure Python, so no 7-Zip program has to be installed. If py7zr is not available the script falls back to `pyunpack` / `patool`, and those do need an external unpacker (`7z`, `7zz` or `unar`) on your `PATH` — without one they fail with `patool can not unpack`.
 
+### Optional OCR engines for the comparison runner
+
+The counter itself only needs EasyOCR. The [experiment runner](./docs/cube_counter_experiments.md) can also score alternative engines; each one is optional and imported lazily:
+
+```bash
+pip install rapidocr                      # RapidOCR (PP-OCRv6 ONNX models, bundled)
+pip install onnxtr                        # OnnxTR (ONNX text recognition)
+pip install transformers torch            # SmolDocling-256M-preview
+```
+
+All three download their weights on first use, so they need internet the first time. They run on CPU here: these measurements came from a machine whose NVIDIA driver is older than its CUDA build, so `torch.cuda.is_available()` is `False` and ONNX Runtime falls back to CPU.
+
 - EasyOCR downloads its models the first time it runs, so you need internet for the first run.
 - It uses the GPU if one is available and falls back to CPU otherwise (set `USE_GPU = False` to force CPU; in the notebook the **CPU or GPU** cell shows the device you got and lets you flip it). CPU works but is slower.
 

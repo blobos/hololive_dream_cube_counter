@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 import cube_counter as cc
-from experiments.experiment_scripts import panel_detection, row_counting
+from experiments.experiment_scripts import ocr_engines, panel_detection, row_counting
 from experiments.experiment_scripts.color_normalization import (
     apply_color_gains,
     normalize_from_pill_band,
@@ -99,6 +99,16 @@ def preprocess_quantity_crop(img_bgr, slot_index, num_slots, mode="current",
         and upscale == cc.OCR_UPSCALE
     ):
         return cc.preprocess_slot_text(img_bgr, slot_index, num_slots)
+    if mode == "tight":
+        # The tight crop normalises the digit height itself, so --upscale does
+        # not apply to it.
+        return ocr_engines.tight_text_crop(
+            img_bgr,
+            slot_index,
+            num_slots,
+            top_frac=top_frac,
+            trim_x_frac=trim_x_frac,
+        )
     if mode not in {"current", "gray", "otsu", "otsu-inverted", "red-otsu"}:
         raise ValueError(f"Unknown OCR preprocessing mode: {mode}")
 
@@ -313,7 +323,8 @@ def build_preprocessor(options):
 
 
 def build_recognizer(options):
-    if options.engine == "tesseract":
+    engine = getattr(options, "engine", "easyocr")
+    if engine == "tesseract":
         try:
             import pytesseract
         except ImportError as exc:
@@ -331,6 +342,16 @@ def build_recognizer(options):
             f"-c tessedit_char_whitelist={options.allowlist}"
         )
         return lambda image: pytesseract.image_to_string(image, config=config)
+
+    if engine in ocr_engines.ENGINE_FACTORIES:
+        factory = ocr_engines.ENGINE_FACTORIES[engine]
+        try:
+            return factory()
+        except ImportError as exc:
+            raise RuntimeError(
+                f"The {engine} engine needs its optional dependencies "
+                f"installed; see the experiment docs. ({exc})"
+            ) from exc
 
     if options.reader_mode == "production":
         return None
@@ -367,7 +388,11 @@ def build_parser():
         default=Path("tests/fixtures/holocube_ground_truth.json"),
         help="Human-labelled ground-truth JSON",
     )
-    parser.add_argument("--engine", choices=("easyocr", "tesseract"), default="easyocr")
+    parser.add_argument(
+        "--engine",
+        choices=("easyocr", "tesseract", *ocr_engines.ENGINE_FACTORIES),
+        default="easyocr",
+    )
     parser.add_argument(
         "--reader-mode",
         choices=("production", "readtext", "recognize"),
@@ -376,7 +401,9 @@ def build_parser():
     )
     parser.add_argument(
         "--preprocess",
-        choices=("current", "gray", "otsu", "otsu-inverted", "red-otsu"),
+        choices=(
+            "current", "gray", "otsu", "otsu-inverted", "red-otsu", "tight",
+        ),
         default="current",
     )
     parser.add_argument("--roi-top", type=float, default=cc.TEXT_ROI_TOP_FRAC)
@@ -526,7 +553,7 @@ def main(argv=None):
         parser.error("--allowlist must be non-empty and contain no spaces")
     if min(options.reference_size) <= 0:
         parser.error("--reference-size values must be positive")
-    if options.engine == "tesseract" and options.reader_mode != "production":
+    if options.engine != "easyocr" and options.reader_mode != "production":
         parser.error("--reader-mode only applies to EasyOCR")
     if options.color_normalization != "none" and options.detector != "color":
         parser.error("--color-normalization requires --detector color")
