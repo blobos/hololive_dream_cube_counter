@@ -32,6 +32,8 @@ pip install transformers torch            # SmolDocling-256M-preview
 
 All three download their weights on first use, so they need internet the first time. They run on CPU here: these measurements came from a machine whose NVIDIA driver is older than its CUDA build, so `torch.cuda.is_available()` is `False` and ONNX Runtime falls back to CPU.
 
+The [matrix runner](./docs/cube_counter_experiments.md#the-matrix-runner) crosses every engine with every preprocessing mode and writes one correctness-and-cost report. It reuses loaded models across cells, resumes from any cell JSON that already matches its options, and reports per-slot OCR accuracy (not just end-to-end totals) so a misread cannot hide behind correct detection.
+
 - EasyOCR downloads its models the first time it runs, so you need internet for the first run.
 - It uses the GPU if one is available and falls back to CPU otherwise (set `USE_GPU = False` to force CPU; in the notebook the **CPU or GPU** cell shows the device you got and lets you flip it). CPU works but is slower.
 

@@ -473,6 +473,12 @@ def build_parser():
     )
     parser.add_argument("--verbose", action="store_true",
                         help="Print each image's quantity mismatches")
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="Only score the first N ground-truth images (0 = all); for smoke tests",
+    )
     return parser
 
 
@@ -498,8 +504,12 @@ def run_experiment(options):
     recognizer = build_recognizer(options)
     preprocessor = build_preprocessor(options)
     row_aware = getattr(options, "row_aware", False)
+    limit = getattr(options, "limit", 0) or 0
     results = []
-    for name, ground_truth_inventory in ground_truth_by_image.items():
+    for position, (name, ground_truth_inventory) in enumerate(
+            ground_truth_by_image.items()):
+        if limit and position >= limit:
+            break
         image_path = by_name[name]
         if row_aware:
             crop_box = None
@@ -592,12 +602,15 @@ def run_ocr_only(options):
             f"{options.images}: " + ", ".join(missing[:5])
         )
 
+    limit = getattr(options, "limit", 0) or 0
     started = time.perf_counter()
     recognizer = build_recognizer(options, with_confidence=True)
     preprocessor = build_preprocessor(options)
     results = []
     skipped_unreviewed = []
-    for name, truth in slot_ground_truth.items():
+    for position, (name, truth) in enumerate(slot_ground_truth.items()):
+        if limit and position >= limit:
+            break
         if not truth.get("reviewed", False):
             # A draft entry's quantities are unverified; scoring against them
             # would invent failures, so it is reported rather than scored.
@@ -695,6 +708,8 @@ def main(argv=None):
         parser.error("--min-slot-pct must be between 0 and 100")
     if options.area_threshold < 0:
         parser.error("--area-threshold must be non-negative")
+    if options.limit < 0:
+        parser.error("--limit must be non-negative")
     if not options.allowlist or any(char.isspace() for char in options.allowlist):
         parser.error("--allowlist must be non-empty and contain no spaces")
     if min(options.reference_size) <= 0:

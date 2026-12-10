@@ -187,6 +187,20 @@ python -m experiments.experiment_scripts.run_counter_experiments \
 
 OnnxTR tight reports 135/136 exact slot texts, and the single failure is the same `1100` → `11K` misread that costs it its one end-to-end image — now visible at the slot that caused it. Engines expose confidence differently (RapidOCR and OnnxTR per line, SmolDocling via the greedy token scores); EasyOCR has none and reports `—`.
 
+## The matrix runner
+
+`experiments/experiment_scripts/ocr_engine_matrix.py` crosses every engine with every preprocessing mode and writes one report:
+
+```bash
+python -m experiments.experiment_scripts.ocr_engine_matrix \
+  --engines onnxtr,rapidocr,easyocr,smoldocling \
+  --preprocess current,tight --crop-mode none
+```
+
+It reuses `run_experiment()`/`run_ocr_only()` rather than shelling out, so each cell is exactly the JSON a hand-run command writes and stays reproducible from its recorded `options`. Models load once for the whole matrix (the engine caches in `ocr_engines` are reset a single time), so SmolDocling is not reloaded per cell. It is resumable: a cell whose output JSON exists and whose recorded options match the request is loaded instead of recomputed, unless `--force` is given — a crash mid-SmolDocling never costs the earlier cells. `--limit N` scores only the first N images for a cheap smoke test; Tesseract is probed and skipped with a reason instead of failing the run.
+
+The report is written to `experiments/experiment_files/experiments/ocr_engine_matrix.md` with a matching `.json` index, and per-cell JSONs live under `experiments/experiment_files/experiments/matrix/`. It leads with a correctness-and-cost table, then the OCR-level slot table, then a per-failure listing (image, slot, label, expected text, raw text) so a lost point can be traced to the exact digits. Every timing is labelled CPU-only: this machine has no usable CUDA device (`torch.cuda.is_available()` is `False` — a CUDA 13 torch build against a 12.4 driver).
+
 Run the automated tests with:
 
 ```bash
