@@ -1,4 +1,5 @@
 from contextlib import nullcontext
+import json
 from types import SimpleNamespace
 
 import cv2
@@ -140,3 +141,86 @@ def test_area_experiment_can_apply_historical_morphology():
         _size, area = cc.classify_size(mask)
 
     assert area == 0
+
+
+def test_run_ocr_only_scores_slots_with_confidence(tmp_path, monkeypatch):
+    slot_truth = {
+        "per_image": {
+            "sample.png": {
+                "reviewed": True,
+                "slots": {
+                    "0": {"label": "red small", "quantity": 4100, "text": "4.1K"},
+                    "1": {"label": "yellow small", "quantity": 1100, "text": "1.1K"},
+                },
+            },
+            "draft.png": {
+                "reviewed": False,
+                "slots": {"0": {"label": "red small", "quantity": None, "text": None}},
+            },
+        }
+    }
+    truth_path = tmp_path / "slot_truth.json"
+    truth_path.write_text(json.dumps(slot_truth), encoding="utf-8")
+
+    monkeypatch.setattr(
+        runner.cc, "find_images",
+        lambda _path: ["sample.png", "draft.png"],
+    )
+    monkeypatch.setattr(runner.cv2, "imread",
+                        lambda _path: np.zeros((225, 1194, 3), dtype=np.uint8))
+    monkeypatch.setattr(
+        runner.ocr_scoring, "detect_slot_labels",
+        lambda *_args, **_kwargs: ({0: "red small", 1: "yellow small"}, [0, 1], []),
+    )
+
+    readings = {"0": ("4.1K", 0.95), "1": ("11K", 0.7)}
+
+    def fake_recognizer(_options, with_confidence=False):
+        assert with_confidence is True
+
+        def recognize(image):
+            return readings[recognize.slot]
+
+        return recognize
+
+    def fake_read_slot(_img, slot_index, _recognizer, _preprocessor):
+        return readings[str(slot_index)]
+
+    monkeypatch.setattr(runner, "build_recognizer", fake_recognizer)
+    monkeypatch.setattr(runner, "build_preprocessor", lambda _options: None)
+    monkeypatch.setattr(runner, "resolve_crop_box", lambda *_args: None)
+    monkeypatch.setattr(runner, "_read_slot", fake_read_slot)
+    monkeypatch.setattr(
+        runner, "apply_counter_options", lambda *a, **k: nullcontext({})
+    )
+
+    options = runner.build_parser().parse_args([
+        "--images", str(tmp_path),
+        "--ground-truth", str(tmp_path / "gt.json"),
+        "--engine", "onnxtr",
+        "--preprocess", "tight",
+        "--ocr-only",
+        "--slot-ground-truth", str(truth_path),
+    ])
+
+    report = runner.run_ocr_only(options)
+    summary = report["summary"]
+
+    assert report["mode"] == "ocr-only"
+    assert summary["scored_slots"] == 2
+    assert summary["text_exact"] == 1
+    assert summary["quantity_exact"] == 1
+    assert summary["skipped_unreviewed"] == ["draft.png"]
+    assert summary["mean_confidence"] == pytest.approx((0.95 + 0.7) / 2)
+    assert report["failures"][0]["raw_text"] == "11K"
+    assert report["failures"][0]["expected_text"] == "1.1K"
+
+
+def test_ocr_only_rejects_tesseract(tmp_path):
+    with pytest.raises(SystemExit):
+        runner.main([
+            "--images", str(tmp_path),
+            "--ground-truth", str(tmp_path / "gt.json"),
+            "--engine", "tesseract",
+            "--ocr-only",
+        ])

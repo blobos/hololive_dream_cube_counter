@@ -151,6 +151,11 @@ def _rapidocr_text(output):
     return clean_engine_text("".join(texts))
 
 
+def _mean_confidence(scores):
+    values = [float(score) for score in (scores or []) if score is not None]
+    return sum(values) / len(values) if values else None
+
+
 def get_rapidocr_engine():
     if "rapidocr" not in _engines:
         from rapidocr import RapidOCR
@@ -162,15 +167,21 @@ def get_rapidocr_engine():
     return _engines["rapidocr"]
 
 
-def build_rapidocr_recognizer():
-    def recognize(image):
+def build_rapidocr_recognizer(with_confidence=False):
+    def read(image):
         engine = get_rapidocr_engine()
-        text = _rapidocr_text(engine(image))
+        output = engine(image)
+        text = _rapidocr_text(output)
         if text:
-            return text
-        return _rapidocr_text(
-            engine(image, use_det=False, use_cls=False, use_rec=True)
-        )
+            return text, _mean_confidence(getattr(output, "scores", None))
+        output = engine(image, use_det=False, use_cls=False, use_rec=True)
+        return _rapidocr_text(output), _mean_confidence(getattr(output, "scores", None))
+
+    if not with_confidence:
+        return lambda image: read(image)[0]
+
+    def recognize(image):
+        return read(image)
 
     return recognize
 
@@ -184,7 +195,7 @@ def get_onnxtr_recognition_predictor(arch=ONNXTR_REC_ARCH):
     return _engines[key]
 
 
-def build_onnxtr_recognizer(rec_arch=ONNXTR_REC_ARCH):
+def build_onnxtr_recognizer(rec_arch=ONNXTR_REC_ARCH, with_confidence=False):
     """Recognition-only OnnxTR reader.
 
     The DB text detectors in OnnxTR need surrounding context: on the wide
@@ -194,10 +205,17 @@ def build_onnxtr_recognizer(rec_arch=ONNXTR_REC_ARCH):
     accurate and cheaper.
     """
 
-    def recognize(image):
+    def read(image):
         rgb = np.ascontiguousarray(ensure_rgb(image))
         results = get_onnxtr_recognition_predictor(rec_arch)([rgb])
-        return clean_engine_text("".join(text for text, _confidence in results))
+        text = clean_engine_text("".join(text for text, _confidence in results))
+        return text, _mean_confidence(confidence for _text, confidence in results)
+
+    if not with_confidence:
+        return lambda image: read(image)[0]
+
+    def recognize(image):
+        return read(image)
 
     return recognize
 
@@ -217,8 +235,9 @@ def get_smoldocling():
 
 
 def build_smoldocling_recognizer(prompt=SMOLDOCLING_PROMPT,
-                                 max_new_tokens=SMOLDOCLING_MAX_NEW_TOKENS):
-    def recognize(image):
+                                 max_new_tokens=SMOLDOCLING_MAX_NEW_TOKENS,
+                                 with_confidence=False):
+    def generate(image, collect_scores):
         import torch
         from PIL import Image
 
@@ -238,15 +257,38 @@ def build_smoldocling_recognizer(prompt=SMOLDOCLING_PROMPT,
             images=[Image.fromarray(ensure_rgb(image))],
             return_tensors="pt",
         )
-        with torch.no_grad():
-            generated = model.generate(
-                **inputs, max_new_tokens=max_new_tokens, do_sample=False
+        generation_kwargs = {
+            "max_new_tokens": max_new_tokens,
+            "do_sample": False,
+        }
+        if collect_scores:
+            generation_kwargs.update(
+                return_dict_in_generate=True, output_scores=True
             )
-        completion = generated[0, inputs["input_ids"].shape[1]:]
+        with torch.no_grad():
+            generated = model.generate(**inputs, **generation_kwargs)
+        if collect_scores:
+            completion = generated.sequences[0, inputs["input_ids"].shape[1]:]
+        else:
+            completion = generated[0, inputs["input_ids"].shape[1]:]
         text = processor.tokenizer.decode(
             completion.tolist(), skip_special_tokens=False
         )
-        return clean_engine_text(text)
+        confidence = None
+        if collect_scores:
+            # Greedy decoding makes the per-step max softmax a usable
+            # confidence: the score attached to each emitted token.
+            confidence = _mean_confidence(
+                float(torch.softmax(step, dim=-1).max())
+                for step in getattr(generated, "scores", ())
+            )
+        return clean_engine_text(text), confidence
+
+    if not with_confidence:
+        return lambda image: generate(image, collect_scores=False)[0]
+
+    def recognize(image):
+        return generate(image, collect_scores=True)
 
     return recognize
 
@@ -256,3 +298,13 @@ ENGINE_FACTORIES = {
     "onnxtr": build_onnxtr_recognizer,
     "smoldocling": build_smoldocling_recognizer,
 }
+
+
+def build_engine_recognizer(engine, with_confidence=False):
+    """Builds an engine recognizer, optionally returning ``(text, confidence)``.
+
+    Every adapter exposes ``read(image) -> (text, confidence)`` internally; the
+    factory's ``with_confidence`` switch decides which one is returned, so the
+    default recognizers stay plain ``recognize(image) -> str`` callables.
+    """
+    return ENGINE_FACTORIES[engine](with_confidence=with_confidence)

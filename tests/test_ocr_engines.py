@@ -319,3 +319,51 @@ def test_alternative_engines_reach_the_counter_pipeline(monkeypatch):
 
         assert (count, text) == (100, "100")
         assert received["shape"][0] == ocr_engines.TIGHT_CROP_HEIGHT
+
+
+def test_rapidocr_with_confidence_returns_text_and_mean_score(monkeypatch):
+    class FakeEngine:
+        def __call__(self, img, **kwargs):
+            return SimpleNamespace(txts=("4.1K",), scores=(0.8, 0.6))
+
+    monkeypatch.setattr(ocr_engines, "get_rapidocr_engine", lambda: FakeEngine())
+
+    recognize = ocr_engines.build_engine_recognizer("rapidocr", with_confidence=True)
+    text, confidence = recognize(np.zeros((8, 20), np.uint8))
+
+    assert text == "4.1K"
+    assert confidence == pytest.approx(0.7)
+
+
+def test_onnxtr_with_confidence_averages_line_scores(monkeypatch):
+    monkeypatch.setattr(
+        ocr_engines,
+        "get_onnxtr_recognition_predictor",
+        lambda *args, **kwargs: lambda images: [("1.1K", 0.9)],
+    )
+
+    recognize = ocr_engines.build_engine_recognizer("onnxtr", with_confidence=True)
+    text, confidence = recognize(np.zeros((8, 20), np.uint8))
+
+    assert text == "1.1K"
+    assert confidence == pytest.approx(0.9)
+
+
+def test_default_engine_recognizers_still_return_plain_text(monkeypatch):
+    monkeypatch.setattr(
+        ocr_engines,
+        "get_onnxtr_recognition_predictor",
+        lambda *args, **kwargs: lambda images: [("260", 0.95)],
+    )
+
+    recognize = ocr_engines.build_onnxtr_recognizer()
+    result = recognize(np.zeros((8, 20), np.uint8))
+
+    assert result == "260"
+    assert isinstance(result, str)
+
+
+def test_mean_confidence_handles_missing_scores():
+    assert ocr_engines._mean_confidence(None) is None
+    assert ocr_engines._mean_confidence([]) is None
+    assert ocr_engines._mean_confidence([0.5, None, 0.7]) == pytest.approx(0.6)

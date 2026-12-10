@@ -1,0 +1,2372 @@
+{
+  "version": 1,
+  "derivation": {
+    "source": "per-image gem totals + production colour detection",
+    "images": "experiments/experiment_files/cropped_output",
+    "gem_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json",
+    "display_text_rule": "quantities < 1000 print in full; larger ones print with a K suffix, one decimal maximum and no trailing '.0'",
+    "uniqueness_requirement": "a label must appear once per image; duplicate labels share one total in the answer key and are marked for review",
+    "review_statuses": {
+      "derived": "slot labels matched the answer key exactly",
+      "detection_mismatch": "detection's label multiset differs; values left null"
+    }
+  },
+  "per_image": {
+    "Screenshot (237).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (238).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (239).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 260,
+          "text": "260"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      }
+    },
+    "Screenshot (240).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (241).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slots_without_confident_colour": [
+          4
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "green big"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1800,
+          "text": "1.8K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 160,
+          "text": "160"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (242).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "green big",
+          "2": "yellow small"
+        },
+        "detected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "2": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (243).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slots_without_confident_colour": [],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "red small",
+          "4": "green big",
+          "5": "red big"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "red big": 1,
+          "red small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "red big": 1,
+          "red small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1800,
+          "text": "1.8K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 160,
+          "text": "160"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "red small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "4": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "5": {
+          "label": "red big",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (244).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slots_without_confident_colour": [
+          5
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "green big",
+          "4": "yellow small"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1600,
+          "text": "1.6K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 135,
+          "text": "135"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "4": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (245).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      }
+    },
+    "Screenshot (246).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (247).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (248).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "green big"
+        },
+        "detected_label_counts": {
+          "green big": 1,
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green big": 1,
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (249).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slots_without_confident_colour": [
+          5
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "green big",
+          "4": "yellow small"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1500,
+          "text": "1.5K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 85,
+          "text": "85"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "4": {
+          "label": "yellow small",
+          "quantity": 40,
+          "text": "40"
+        }
+      }
+    },
+    "Screenshot (250).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "green big"
+        },
+        "detected_label_counts": {
+          "green big": 1,
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green big": 1,
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (251).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "red small",
+          "1": "red big",
+          "2": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "red small",
+          "quantity": 4400,
+          "text": "4.4K"
+        },
+        "1": {
+          "label": "red big",
+          "quantity": 325,
+          "text": "325"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (252).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (253).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (254).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (255).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (256).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (257).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slots_without_confident_colour": [
+          5
+        ],
+        "detected_labels": {
+          "0": "red small",
+          "1": "red big",
+          "2": "green small",
+          "3": "yellow small",
+          "4": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "red small",
+          "quantity": 4100,
+          "text": "4.1K"
+        },
+        "1": {
+          "label": "red big",
+          "quantity": 325,
+          "text": "325"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 1100,
+          "text": "1.1K"
+        },
+        "4": {
+          "label": "yellow big",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (258).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 210,
+          "text": "210"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 10,
+          "text": "10"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (259).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (260).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slots_without_confident_colour": [
+          5
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "yellow small",
+          "4": "yellow big"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 190,
+          "text": "190"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 10,
+          "text": "10"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 1100,
+          "text": "1.1K"
+        },
+        "4": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      }
+    },
+    "Screenshot (261).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slots_without_confident_colour": [
+          4
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big",
+          "3": "green big"
+        },
+        "detected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 540,
+          "text": "540"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 550,
+          "text": "550"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (262).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (263).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (264).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (265).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (266).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (267).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (268).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (269).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (270).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (271).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (272).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slots_without_confident_colour": [
+          4
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "red small",
+          "2": "red big",
+          "3": "yellow small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "red small",
+          "quantity": 225,
+          "text": "225"
+        },
+        "2": {
+          "label": "red big",
+          "quantity": 5,
+          "text": "5"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 160,
+          "text": "160"
+        }
+      }
+    },
+    "Screenshot (273).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2
+        ],
+        "slots_without_confident_colour": [
+          2
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 140,
+          "text": "140"
+        }
+      }
+    },
+    "Screenshot (274).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (275).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (276).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      }
+    },
+    "Screenshot (277).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (278).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      }
+    },
+    "Screenshot (279).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1
+        ],
+        "slots_without_confident_colour": [
+          1
+        ],
+        "detected_labels": {
+          "0": "green small"
+        },
+        "detected_label_counts": {
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (280).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 270,
+          "text": "270"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 10,
+          "text": "10"
+        }
+      }
+    },
+    "Screenshot (281).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slots_without_confident_colour": [
+          4
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "green big"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1500,
+          "text": "1.5K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 85,
+          "text": "85"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (282).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "green big"
+        },
+        "detected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 140,
+          "text": "140"
+        },
+        "2": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (283).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slots_without_confident_colour": [
+          5
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "yellow small",
+          "4": "green big"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green big": 1,
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1200,
+          "text": "1.2K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 85,
+          "text": "85"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 40,
+          "text": "40"
+        },
+        "4": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (284).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slots_without_confident_colour": [
+          4
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big",
+          "3": "green big"
+        },
+        "detected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (285).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slots_without_confident_colour": [
+          4
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big",
+          "3": "green big"
+        },
+        "detected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green big": 1,
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      }
+    },
+    "Screenshot (286).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1100,
+          "text": "1.1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 60,
+          "text": "60"
+        }
+      }
+    },
+    "Screenshot (287).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 510,
+          "text": "510"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 10,
+          "text": "10"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 20,
+          "text": "20"
+        }
+      }
+    },
+    "Screenshot (288).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slots_without_confident_colour": [
+          4
+        ],
+        "detected_labels": {
+          "0": "blue small",
+          "1": "blue big",
+          "2": "green small",
+          "3": "yellow small"
+        },
+        "detected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "blue big": 1,
+          "blue small": 1,
+          "green small": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "quantity": 730,
+          "text": "730"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 100,
+          "text": "100"
+        }
+      }
+    },
+    "Screenshot (289).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "slots_without_confident_colour": [
+          5
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "red small",
+          "2": "red big",
+          "3": "yellow small",
+          "4": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "red big": 1,
+          "red small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "red small",
+          "quantity": 315,
+          "text": "315"
+        },
+        "2": {
+          "label": "red big",
+          "quantity": 15,
+          "text": "15"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 250,
+          "text": "250"
+        },
+        "4": {
+          "label": "yellow big",
+          "quantity": 10,
+          "text": "10"
+        }
+      }
+    },
+    "Screenshot (326).png": {
+      "derivation": {
+        "method": "detect_gems_by_grid",
+        "occupied_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "slots_without_confident_colour": [
+          3
+        ],
+        "detected_labels": {
+          "0": "green small",
+          "1": "yellow small",
+          "2": "yellow big"
+        },
+        "detected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        },
+        "expected_label_counts": {
+          "green small": 1,
+          "yellow big": 1,
+          "yellow small": 1
+        }
+      },
+      "reviewed": true,
+      "status": "derived",
+      "slots": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      }
+    }
+  },
+  "review": []
+}

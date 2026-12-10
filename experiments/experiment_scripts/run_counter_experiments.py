@@ -11,7 +11,12 @@ import cv2
 import numpy as np
 
 import cube_counter as cc
-from experiments.experiment_scripts import ocr_engines, panel_detection, row_counting
+from experiments.experiment_scripts import (
+    ocr_engines,
+    ocr_scoring,
+    panel_detection,
+    row_counting,
+)
 from experiments.experiment_scripts.color_normalization import (
     apply_color_gains,
     normalize_from_pill_band,
@@ -322,7 +327,7 @@ def build_preprocessor(options):
     return preprocess
 
 
-def build_recognizer(options):
+def build_recognizer(options, with_confidence=False):
     engine = getattr(options, "engine", "easyocr")
     if engine == "tesseract":
         try:
@@ -345,6 +350,16 @@ def build_recognizer(options):
 
     if engine in ocr_engines.ENGINE_FACTORIES:
         factory = ocr_engines.ENGINE_FACTORIES[engine]
+        if with_confidence:
+            try:
+                return ocr_engines.build_engine_recognizer(
+                    engine, with_confidence=True
+                )
+            except ImportError as exc:
+                raise RuntimeError(
+                    f"The {engine} engine needs its optional dependencies "
+                    f"installed; see the experiment docs. ({exc})"
+                ) from exc
         try:
             return factory()
         except ImportError as exc:
@@ -353,7 +368,7 @@ def build_recognizer(options):
                 f"installed; see the experiment docs. ({exc})"
             ) from exc
 
-    if options.reader_mode == "production":
+    if options.reader_mode == "production" and not with_confidence:
         return None
 
     reader = cc.get_reader()
@@ -444,6 +459,18 @@ def build_parser():
     )
     parser.add_argument("--output", type=Path,
                         help="Optional path to save the complete results as JSON")
+    parser.add_argument(
+        "--ocr-only",
+        action="store_true",
+        help="Score the OCR stage per slot instead of the gem inventory; "
+             "works with easyocr, rapidocr, onnxtr and smoldocling (not Tesseract)",
+    )
+    parser.add_argument(
+        "--slot-ground-truth",
+        type=Path,
+        default=ocr_scoring.DEFAULT_SLOT_GROUND_TRUTH,
+        help="Per-slot text ground truth JSON used by --ocr-only",
+    )
     parser.add_argument("--verbose", action="store_true",
                         help="Print each image's quantity mismatches")
     return parser
@@ -536,6 +563,125 @@ def run_experiment(options):
     }
 
 
+def run_ocr_only(options):
+    """Scores the OCR stage per slot against per-slot text ground truth.
+
+    Unlike :func:`run_experiment` this never builds a gem inventory. It walks
+    each image, runs production detection to find the occupied slots, reads
+    every slot's quantity crop and records the raw text, the parsed quantity and
+    the engine's confidence. Detection is only used to locate slots; its result
+    is not scored here, so an OCR mistake cannot hide behind a detection win.
+    """
+    slot_truth_data = json.loads(
+        options.slot_ground_truth.read_text(encoding="utf-8")
+    )
+    slot_ground_truth = slot_truth_data["per_image"]
+
+    image_paths = cc.find_images(str(options.images))
+    by_name = {}
+    for image_path in image_paths:
+        name = Path(image_path).name
+        if name in by_name:
+            raise ValueError(f"Duplicate image filename in --images: {name}")
+        by_name[name] = image_path
+
+    missing = sorted(set(slot_ground_truth) - by_name.keys())
+    if missing:
+        raise FileNotFoundError(
+            f"{len(missing)} slot-ground-truth image(s) are missing from "
+            f"{options.images}: " + ", ".join(missing[:5])
+        )
+
+    started = time.perf_counter()
+    recognizer = build_recognizer(options, with_confidence=True)
+    preprocessor = build_preprocessor(options)
+    results = []
+    skipped_unreviewed = []
+    for name, truth in slot_ground_truth.items():
+        if not truth.get("reviewed", False):
+            # A draft entry's quantities are unverified; scoring against them
+            # would invent failures, so it is reported rather than scored.
+            skipped_unreviewed.append(name)
+            continue
+        image_path = by_name[name]
+        crop_box = resolve_crop_box(
+            image_path,
+            options.crop_mode,
+            tuple(options.crop_box),
+            tuple(options.reference_size),
+        )
+        img = cv2.imread(str(image_path))
+        if img is None:
+            raise FileNotFoundError(f"Could not read image: {image_path}")
+        if crop_box is not None:
+            left, top, right, bottom = crop_box
+            img = img[top:bottom, left:right]
+
+        expected_slots = truth.get("slots", {})
+        with apply_counter_options(options, image_name=name):
+            labels, _occupied, _dropped = ocr_scoring.detect_slot_labels(
+                img, min_slot_pct=options.min_slot_pct
+            )
+            slots = {}
+            for slot_index, label in sorted(labels.items()):
+                text, confidence = _read_slot(
+                    img, slot_index, recognizer, preprocessor
+                )
+                slots[str(slot_index)] = {
+                    "label": label,
+                    "text": text,
+                    "quantity": cc.parse_quantity(text),
+                    "confidence": confidence,
+                }
+
+        results.append({
+            "image": name,
+            "ground_truth": expected_slots,
+            "slots": slots,
+        })
+
+    ocr_summary, failures = ocr_scoring.score_ocr_slots(results, slot_ground_truth)
+    elapsed = round(time.perf_counter() - started, 3)
+    summary = {
+        "images": len(results),
+        "skipped_unreviewed": skipped_unreviewed,
+        **ocr_summary,
+        "elapsed_seconds": elapsed,
+        "seconds_per_slot": (
+            round(elapsed / ocr_summary["scored_slots"], 4)
+            if ocr_summary["scored_slots"] else None
+        ),
+    }
+    return {
+        "options": {
+            key: str(value) if isinstance(value, Path) else value
+            for key, value in vars(options).items()
+        },
+        "mode": "ocr-only",
+        "summary": summary,
+        "failures": failures,
+        "results": results,
+    }
+
+
+def _read_slot(img, slot_index, recognizer, preprocessor):
+    """Reads one slot with the confidence-returning recognizer.
+
+    Returns ``(text, confidence)``. The recognizer built for OCR-only mode
+    returns a ``(text, confidence)`` tuple; a plain recognizer that returns only
+    text is accepted for tests' injected stubs.
+    """
+    processed = (
+        cc.preprocess_slot_text(img, slot_index, cc.NUM_SLOTS)
+        if preprocessor is None
+        else preprocessor(img, slot_index, cc.NUM_SLOTS)
+    )
+    output = recognizer(processed)
+    if isinstance(output, tuple):
+        return output[0], output[1]
+    return output, None
+
+
 def main(argv=None):
     parser = build_parser()
     options = parser.parse_args(argv)
@@ -563,6 +709,40 @@ def main(argv=None):
         parser.error("--row-aware supports only --detector color")
     if options.row_aware and options.color_normalization != "none":
         parser.error("--row-aware requires --color-normalization none")
+    if options.ocr_only:
+        if options.engine == "tesseract":
+            parser.error("--ocr-only does not support Tesseract")
+        if options.row_aware:
+            parser.error("--ocr-only scores single-row crop(s)")
+
+    if options.ocr_only:
+        try:
+            report = run_ocr_only(options)
+        except RuntimeError as exc:
+            parser.error(str(exc))
+        summary = report["summary"]
+        print(
+            f"{summary['text_exact']}/{summary['scored_slots']} exact slot texts "
+            f"({summary['text_accuracy_pct']}%); "
+            f"{summary['quantity_exact']}/{summary['scored_slots']} exact slot "
+            f"quantities ({summary['quantity_accuracy_pct']}%); "
+            f"{summary['parse_ok']}/{summary['scored_slots']} parseable; "
+            f"{summary['elapsed_seconds']}s"
+        )
+        if options.verbose:
+            for failure in report["failures"]:
+                print(
+                    f"  {failure['image']} slot {failure['slot']} "
+                    f"({failure['label']}): expected {failure['expected_text']!r}, "
+                    f"read {failure['raw_text']!r}"
+                )
+        if options.output:
+            options.output.parent.mkdir(parents=True, exist_ok=True)
+            options.output.write_text(
+                json.dumps(report, indent=2), encoding="utf-8"
+            )
+            print(f"Results saved to {options.output}")
+        return report
 
     try:
         report = run_experiment(options)

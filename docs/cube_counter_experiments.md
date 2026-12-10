@@ -141,7 +141,7 @@ python -m experiments.experiment_scripts.run_counter_experiments \
 
 The reports behind the table above are committed under `experiments/experiment_files/experiments/ocr_engines/` (`easyocr-current.json`, `easyocr-tight.json`, `rapidocr-current.json`, `rapidocr-tight.json`, `onnxtr-current.json`, `onnxtr-tight.json`, `smoldocling-current.json`, `smoldocling-tight.json`).
 
-The runner's ground truth is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs manually labelled slot crops and their ground-truth text. Adaptive crop detection is available as the experimental `--crop-mode panel` (`experiments/experiment_scripts/panel_detection.py`): it locates the dialog, keeps the dominant uniform-size quantity-pill cluster (ignoring text and currency pills), and derives the item-grid crop for any resolution. Review its overlays before trusting a run. The runner also has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. Both are disabled by default and need hand-labelled examples before their accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
+The runner's ground truth is per-image gem totals. It can compare end-to-end accuracy, but cannot distinguish an OCR error from a detection error. Isolated OCR accuracy needs per-slot ground-truth text — see [Per-slot OCR scoring](#per-slot-ocr-scoring) below. Adaptive crop detection is available as the experimental `--crop-mode panel` (`experiments/experiment_scripts/panel_detection.py`): it locates the dialog, keeps the dominant uniform-size quantity-pill cluster (ignoring text and currency pills), and derives the item-grid crop for any resolution. Review its overlays before trusting a run. The runner also has an experimental `--color-normalization pill-neutral` option for the current cropped 1080p layout. Both are disabled by default and need hand-labelled examples before their accuracy can be scored; see the [color-normalization experiment log](./color_normalization_experiments.md).
 
 A panel crop can also wrap a dialog onto a second row: `phone_holodori_237.jpeg` holds 6 gems + 2 items, the second of which is the orb. (`phone_holodori_257.jpeg` is single-row: 4 gems and the orb.) `--row-aware` counts each quantity-pill row separately — one full-width strip per row, occupancy taken from that row's pills — and sums the per-row inventories by label. The orb is always the last item in row-major order, so in a wrapped dialog it is the final tile of the *second* row.
 
@@ -155,6 +155,37 @@ Two limits found while checking that set:
 
 - Pill selection is size-based, so a bright capsule that happens to match the item-pill size joins the cluster. In 7 of the 55 yellow-filtered images the 99th-percentile white balance and the cast push one extra capsule (about 125x36 px, sitting above the item row) into the cluster, which the fixed provider would read as an extra one-pill row. Filtered 1080p therefore stays on the pill-neutral path; row-aware is verified unfiltered only.
 - `geometry_from_crop` sizes the tile from the crop box when it sees one row, and from the column pitch when it sees several. The pitch path is what makes 243 work; the single-row path is what keeps the other 53 identical to production.
+
+## Per-slot OCR scoring
+
+End-to-end scores hide OCR mistakes: a slot whose digits were misread but whose total still matches can leave an image "exact". `--ocr-only` scores the OCR stage directly. It runs production detection only to find the occupied slots, reads each slot's quantity crop, and records the raw text, the parsed quantity and the engine confidence — never a gem inventory. Each reading is compared on three independent axes:
+
+| Axis | Compares | Catches |
+|---|---|---|
+| Slot text | raw text vs the pill's printed text (`1K`, `1.1K`, `4.1K`) | a reader that returns the right number in the wrong form (`1000` for `1K`) or the wrong digits |
+| Slot quantity | `parse_quantity(raw)` vs the true number | a misread that changes the value (`1100` → `11K`) |
+| Parseable | whether `parse_quantity` yielded anything | a reader that produced no usable number at all |
+
+The per-slot text ground truth is derived, not hand-typed. `experiments/experiment_scripts/ocr_scoring.py` reads the gem-level answer key (`unfiltered_ground_truth.json`), runs the production colour detector to learn which label sits in which slot, and assigns each slot its label's quantity. Slot order is deterministic (equal-width columns) and detection reproduces every image's label multiset exactly, so the mapping is unambiguous. It is only valid when a label appears once per image — duplicate labels share one total in the answer key, so those images are emitted as a draft with `"reviewed": false` for a human to correct instead of guessed at. Every image records its `derivation` block (occupied slots, dropped slots, detected vs expected label counts) so the mapping stays auditable.
+
+Regenerate the ground truth with:
+
+```bash
+python -m experiments.experiment_scripts.ocr_scoring
+```
+
+That writes `experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json` (all 54 images, 136 slots derived, no manual review needed). Score one engine cell with:
+
+```bash
+python -m experiments.experiment_scripts.run_counter_experiments \
+  --images experiments/experiment_files/cropped_output \
+  --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json \
+  --crop-mode none --engine onnxtr --preprocess tight \
+  --ocr-only --verbose \
+  --output experiments/experiment_files/experiments/ocr_engines/onnxtr-tight-ocr.json
+```
+
+OnnxTR tight reports 135/136 exact slot texts, and the single failure is the same `1100` → `11K` misread that costs it its one end-to-end image — now visible at the slot that caused it. Engines expose confidence differently (RapidOCR and OnnxTR per line, SmolDocling via the greedy token scores); EasyOCR has none and reports `—`.
 
 Run the automated tests with:
 
