@@ -203,6 +203,18 @@ Red is the tricky one. Its hue sits at both ends of the scale (roughly 0–10 an
 3. Check the printed `Slot %` lines. A slot needs at least `MIN_SLOT_PCT` to count as a gem.
 4. Adjust the bounds and repeat.
 
+### Measuring the bounds instead of guessing
+
+The shipped bounds are hand-tuned, and the saturation floor of `120` is much higher than the gems actually need — it keeps only 51–88% of each class's own pixels (measured, see [the framework notes](./docs/framework_families.md#does-the-shipped-bound-contain-its-class)). The counter still works because `MIN_SLOT_PCT` and `MIN_COLOR_DOMINANCE` are tuned to that reduced signal, so **the three constants are coupled**: changing the colour bounds without re-checking the two thresholds will break detection.
+
+To see the measured distribution per colour, and the bounds the labels actually support:
+
+```bash
+python -m experiments.experiment_scripts.hsv_sampling
+```
+
+It reports each class's hue centre, its 0.5th/99.5th percentile hue span, and what fraction of that class's gem pixels the current bound captures. Use it before editing bounds rather than eyeballing mask PNGs.
+
 ## Debugging detection
 
 With `--debug` in colour mode, each detected slot prints its colour match % and shape solidity, e.g. `slot 1: red big (colour 15.8%, solidity 0.81)`. If a size is wrong, compare its solidity to `SIZE_SOLIDITY_THRESHOLD`.
@@ -254,6 +266,34 @@ python -m pytest tests -q
 ```
 
 The fast tests cover quantity parsing, the colour/size decision (on strips drawn in code, so they need no screenshots), archive extraction (`tests/test_archive.py` builds its own tiny `.zip` / `.7z`, so it needs no 7-Zip program) and the ground-truth export. Once `tests/fixtures/holocube_ground_truth.json` exists — that is what `label_gems.py --export` writes — `tests/test_pipeline_fixture.py` runs the real pipeline over the hand-labelled screenshots and compares predictions against the ground truth. Set `HOLOCUBE_DIR` if those screenshots aren't in `~/Downloads/holocube`.
+
+Tests that load a pretrained model are marked `slow` (registered in `pytest.ini`) and skip themselves when the weights are unavailable. To skip them explicitly:
+
+```bash
+python -m pytest tests -q -m "not slow"
+```
+
+## Comparing detectors and framework families
+
+The [framework notes](./docs/framework_families.md) record the measured comparison across deep-learning families: the three CNN+CTC OCR engines, the SmolDocling document VLM, zero-shot CLIP as a gem classifier, and pretrained semantic segmentation used as a replacement for the HSV masks.
+
+Two new experiment runners support it:
+
+```bash
+# CLIP as the gem detector instead of HSV colour masks (72.2% exact vs 100% for HSV)
+python -m experiments.experiment_scripts.run_counter_experiments \
+    --detector clip --clip-min-score 0.5 \
+    --images experiments/experiment_files/cropped_output \
+    --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json
+
+# Pretrained segmentation masks vs the HSV masks, same downstream sizing
+python -m experiments.experiment_scripts.run_segmentation_matrix
+
+# Per-class HSV bound provenance
+python -m experiments.experiment_scripts.hsv_sampling
+```
+
+`--detector` now accepts `color`, `template`, or `clip`. CLIP needs `torch` and `transformers`; the segmentation runner needs `torchvision`.
 
 ## Use from Python
 

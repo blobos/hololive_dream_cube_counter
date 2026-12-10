@@ -214,6 +214,23 @@ def apply_counter_options(options, image_name=None):
     cc.DETECTOR = options.detector
     cc.OCR_ALLOWLIST = options.allowlist
 
+    if options.detector == "clip":
+        from experiments.experiment_scripts import clip_gems
+
+        def detect_gems_by_clip(img_bgr, min_score=cc.TEMPLATE_MIN_SCORE,
+                                num_slots=cc.NUM_SLOTS, verbose=False):
+            return clip_gems.detect_gems_by_clip(
+                img_bgr,
+                min_score=getattr(options, "clip_min_score", clip_gems.DEFAULT_MIN_SCORE),
+                num_slots=num_slots,
+                verbose=verbose,
+            )
+
+        cc.detect_gems_by_template = detect_gems_by_clip
+        # count_gems dispatches on DETECTOR == "template"; route CLIP through the
+        # same branch so no production code path changes.
+        cc.DETECTOR = "template"
+
     if options.color_bounds != "current":
         cc.get_tuned_gem_bounds = lambda: COLOR_BOUNDS[options.color_bounds]
 
@@ -439,7 +456,13 @@ def build_parser():
                         metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--reference-size", nargs=2, type=int, default=(1920, 1080),
                         metavar=("WIDTH", "HEIGHT"))
-    parser.add_argument("--detector", choices=("color", "template"), default="color")
+    parser.add_argument("--detector", choices=("color", "template", "clip"), default="color")
+    parser.add_argument(
+        "--clip-min-score",
+        type=float,
+        default=0.0,
+        help="Minimum CLIP label probability to accept a slot (0 keeps every slot)",
+    )
     parser.add_argument(
         "--color-normalization",
         choices=("none", "pill-neutral"),
