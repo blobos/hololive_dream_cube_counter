@@ -1,0 +1,44 @@
+{
+ "source_images": 8,
+ "per_image": {
+  "Screenshot (243).png": {
+   "red small": 1000,
+   "red big": 100,
+   "blue small": 1800,
+   "blue big": 160,
+   "green small": 860,
+   "green big": 50
+  },
+  "Screenshot (241).png": {
+   "blue small": 1800,
+   "blue big": 160,
+   "green small": 860,
+   "green big": 50
+  },
+  "Screenshot (239).png": {
+   "yellow small": 1000,
+   "yellow big": 35,
+   "green small": 260
+  },
+  "Screenshot (240).png": {
+   "yellow small": 60,
+   "green small": 100
+  },
+  "Screenshot (237).png": {
+   "green small": 100
+  },
+  "Screenshot (238).png": {
+   "green small": 100
+  },
+  "Screenshot (250).png": {
+   "green small": 860,
+   "green big": 50
+  },
+  "Screenshot (276).png": {
+   "yellow small": 1000,
+   "yellow big": 35,
+   "green small": 100
+  }
+ },
+ "note": "Ground truth for the committed samples/ subset."
+}

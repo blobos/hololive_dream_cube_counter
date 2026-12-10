@@ -1,0 +1,76 @@
+{
+ "source": "cropped_output (1920x1080 screenshots, cropped to CROP_BOX)",
+ "note": "A representative subset committed so the pipeline can be run from a fresh clone. The full 54-image evaluation set is the author's own captures and is not redistributed.",
+ "images": [
+  {
+   "file": "Screenshot (243).png",
+   "inventory": {
+    "red small": 1000,
+    "red big": 100,
+    "blue small": 1800,
+    "blue big": 160,
+    "green small": 860,
+    "green big": 50
+   },
+   "note": "wrapped two-row dialog, six gems plus the orb on row 2"
+  },
+  {
+   "file": "Screenshot (241).png",
+   "inventory": {
+    "blue small": 1800,
+    "blue big": 160,
+    "green small": 860,
+    "green big": 50
+   },
+   "note": "four labels, both sizes"
+  },
+  {
+   "file": "Screenshot (239).png",
+   "inventory": {
+    "yellow small": 1000,
+    "yellow big": 35,
+    "green small": 260
+   },
+   "note": "three labels, both sizes"
+  },
+  {
+   "file": "Screenshot (240).png",
+   "inventory": {
+    "yellow small": 60,
+    "green small": 100
+   },
+   "note": "two labels, single row"
+  },
+  {
+   "file": "Screenshot (237).png",
+   "inventory": {
+    "green small": 100
+   },
+   "note": "one label, single row"
+  },
+  {
+   "file": "Screenshot (238).png",
+   "inventory": {
+    "green small": 100
+   },
+   "note": "one label, single row"
+  },
+  {
+   "file": "Screenshot (250).png",
+   "inventory": {
+    "green small": 860,
+    "green big": 50
+   },
+   "note": "one green big gem"
+  },
+  {
+   "file": "Screenshot (276).png",
+   "inventory": {
+    "yellow small": 1000,
+    "yellow big": 35,
+    "green small": 100
+   },
+   "note": "small single-label dialog"
+  }
+ ]
+}

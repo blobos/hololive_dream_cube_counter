@@ -10,6 +10,9 @@ experiments/experiment_files/different_color/
 experiments/experiment_files/different_resolution/
 experiments/experiment_files/extracted_images/
 experiments/experiment_files/test_input/
+# The 54-image evaluation set is not redistributed, but a small representative
+# subset is committed so the pipeline can be run from a fresh clone.
+!experiments/experiment_files/samples/
 labels.json
 labels.ocr_prefill.json
 *.7z
