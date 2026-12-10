@@ -9,6 +9,15 @@ data now shows what the measured values actually are.
 is a CUDA 13 build and the installed driver reports 12.4. All timings are wall-clock on CPU and
 are load-dependent, so compare accuracy across rows and treat seconds as rough cost.
 
+Companion documents:
+
+- [Cube counter experiments](./cube_counter_experiments.md) — the chronological experiment log,
+  HSV bound history, and the OCR chain.
+- [Colour normalization experiments](./color_normalization_experiments.md) — the pill-referenced
+  white balance that takes the colour-cast set from 0/55 to 55/55.
+- [OCR engine matrix](../experiments/experiment_files/experiments/ocr_engine_matrix.md) — the
+  engine x preprocessing accuracy and cost tables this document summarises.
+
 ## Summary
 
 | Family | Instance | Gem colour+size | Quantity text | Verdict |
@@ -229,7 +238,8 @@ The trade the measurement supports:
 Reproduce with:
 
 ```
-.venv/bin/python -m experiments.experiment_scripts.run_segmentation_matrix
+.venv/bin/python -m experiments.experiment_scripts.run_segmentation_matrix \
+    --output experiments/experiment_files/experiments/segmentation_matrix.json
 ```
 
 ## 4. Class-balance caveat
@@ -258,17 +268,26 @@ This applies to the CLIP confusion result above: `red big` 5/5 is reported as a 
 # HSV bound provenance
 .venv/bin/python -m experiments.experiment_scripts.hsv_sampling
 
-# CLIP zero-shot gem classification
+# CLIP zero-shot gem classification (writes clip-none.json)
 .venv/bin/python -m experiments.experiment_scripts.run_counter_experiments \
-    --detector clip --clip-min-score 0.5 --images experiments/experiment_files/cropped_output \
-    --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json
+    --detector clip --clip-min-score 0.5 \
+    --images experiments/experiment_files/cropped_output \
+    --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json \
+    --output experiments/experiment_files/experiments/clip-none.json
 
-# Pretrained segmentation vs HSV masks
-.venv/bin/python -m experiments.experiment_scripts.run_segmentation_matrix
+# Pretrained segmentation vs HSV masks (writes segmentation_matrix.json)
+.venv/bin/python -m experiments.experiment_scripts.run_segmentation_matrix \
+    --output experiments/experiment_files/experiments/segmentation_matrix.json
 
-# The existing OCR engine matrix (EasyOCR, RapidOCR, OnnxTR, SmolDocling)
+# The OCR engine matrix (EasyOCR, RapidOCR, OnnxTR, SmolDocling)
+.venv/bin/python -m experiments.experiment_scripts.ocr_engine_matrix
+
+# Fast test suite (add -m "not slow" to skip the pretrained-model tests)
 .venv/bin/python -m pytest tests -q
 ```
 
-OnnxTR is retained in `experiments/experiment_files/experiments/ocr_engine_matrix.md` as recorded
-history but is not part of the current comparison set.
+Recorded artifacts: `experiments/experiment_files/experiments/clip-none.json`,
+`segmentation_matrix.json`, and the existing `ocr_engine_matrix.{json,md}`.
+
+OnnxTR is retained in `ocr_engine_matrix.md` as recorded history but is not part of the current
+comparison set. Its result files stay tracked so the earlier numbers remain checkable.

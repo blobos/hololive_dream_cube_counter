@@ -265,6 +265,19 @@ At 19:49, `threshold_percent` could expand or narrow every bound; its default wa
 
 The latest main OCR configuration is in [the final revision](./colab-revisions/cube_counter_2026-10-22_1322_r001.ipynb). Older Tesseract code/comments remain in earlier or experimental notebook cells; their presence does not mean the latest main function uses Tesseract.
 
+## Gem-detection and framework-family experiments
+
+The experiments above all vary the *quantity OCR*. A later round varied the *gem detector* instead, and added the framework families that compete with the hand-written HSV masks rather than with the OCR engines. The full write-up is in [Framework families](./framework_families.md); the short version:
+
+| What was measured | Result |
+|---|---|
+| CLIP ViT-B/32 zero-shot gem classification | 128/136 slot labels, 39/54 exact inventories. Cannot reject the orb (no open-set mechanism), and gem/orb confidence overlap so no threshold separates them. |
+| `fcn_resnet50` as an HSV-mask replacement | A usable mask on 2/189 slots. COCO assigns 99.8% background to a gem tile. |
+| `deeplabv3_mobilenet_v3_large` as an HSV-mask replacement | A usable mask on 72/189 slots, but only 22% size agreement with HSV. |
+| HSV bound provenance from 136 labelled slots | The shipped saturation floor of 120 keeps only 51-88% of each class's own pixels, and red genuinely crosses the hue wrap. |
+
+The architectural detail that matters for the framework review: **EasyOCR and RapidOCR are different recogniser families**, not two packagings of one. EasyOCR's `english_g2.pth` contains bidirectional `SequenceModeling` LSTM weights; RapidOCR's `PP-OCRv6_rec_small.onnx` contains 57 Conv and 13 MatMul ops and **zero** LSTM or GRU. SmolDocling is a generative Idefics3 VLM. That gives three recogniser families before CLIP and segmentation are counted.
+
 ## What was actually verified, and what is missing
 
 ### Evidence of hands-on tests
