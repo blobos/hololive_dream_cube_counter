@@ -69,6 +69,8 @@ fresh clone could run the unit tests but could not reproduce a single experiment
       and also asserts the subset still covers the hard cases (many-label, single-label, 6+ labels).
 - [x] `!experiments/experiment_files/samples/` in `.gitignore` so the subset is not caught by the
       rule that excludes the full evaluation set.
+- [x] `tests/test_pipeline_fixture.py` falls back to the sample subset, so the end-to-end regression
+      test no longer silently skips on a fresh clone when the full capture set is absent.
 
 Verified: `8/8 exact images (100.0%); 0 mismatched labels; absolute quantity error 0`.
 

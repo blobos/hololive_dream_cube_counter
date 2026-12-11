@@ -25,7 +25,7 @@ Companion documents:
 | Hand-written HSV masks + solidity | production `cube_counter` | 136/136 slots | — | Baseline. 54/54 exact inventories. |
 | CNN + BiLSTM + CTC scene-text | EasyOCR (CRNN) | n/a (text only) | 136/136 | Ships in production. 0.045 s/img. |
 | Fully convolutional / attention CTC | RapidOCR (PP-OCRv6) | n/a (text only) | 136/136 | Fastest at 0.038 s/img. No recurrence. |
-| Generative document VLM | SmolDocling-256M (Idefics3) | n/a (text only) | 136/136 | 300× slower for zero accuracy gain. |
+| Generative document VLM | SmolDocling-256M (Idefics3) | n/a (text only) | 136/136 | 268× slower than EasyOCR for zero accuracy gain. |
 | Dual-encoder contrastive VLM | CLIP ViT-B/32, zero-shot | 128/136 slots, 39/54 images | n/a | Works, but loses to hand-tuned HSV. |
 | Pretrained semantic segmentation | FCN-ResNet50, DeepLabV3-MobileNetV3 | 2/189 and 72/189 masks | n/a | Wrong tool: COCO has no gem class. |
 

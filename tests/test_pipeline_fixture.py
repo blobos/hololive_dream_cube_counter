@@ -1,8 +1,10 @@
 """Regression test against the hand-labelled ground truth.
 
 The key is written by `python label_gems.py --export tests/fixtures/holocube_ground_truth.json`
-after the screenshots have been labelled by hand. Point HOLOCUBE_DIR at the
-folder holding those screenshots (default ~/Downloads/holocube).
+after the screenshots have been labelled by hand. The screenshots themselves are
+not redistributed, so this test falls back to the committed `samples/` subset when
+the full set is unavailable -- otherwise it would silently skip on every fresh
+clone and stop being a regression test at all.
 """
 
 import json
@@ -14,6 +16,7 @@ import pytest
 import cube_counter as cc
 
 GROUND_TRUTH = Path(__file__).parent / "fixtures" / "holocube_ground_truth.json"
+SAMPLES = Path(__file__).resolve().parents[1] / "experiments" / "experiment_files" / "samples"
 IMAGES = Path(os.environ.get("HOLOCUBE_DIR", str(Path.home() / "Downloads" / "holocube")))
 
 pytestmark = pytest.mark.skipif(
@@ -42,14 +45,22 @@ def test_ground_truth_is_self_consistent(ground_truth):
 def test_pipeline_matches_the_ground_truth(ground_truth):
     pytest.importorskip("easyocr")
 
-    missing = [name for name in ground_truth["per_image"] if not (IMAGES / name).exists()]
-    if missing:
-        pytest.skip(f"{len(missing)} labelled screenshots missing from {IMAGES}")
+    # Fall back to the committed sample subset when the full capture set is not
+    # present, so this stays a real regression test on a fresh clone.
+    if all((IMAGES / name).exists() for name in ground_truth["per_image"]):
+        images_dir, crop = IMAGES, cc.auto_crop_box
+        expected = ground_truth["per_image"]
+    elif (SAMPLES / "ground_truth.json").exists():
+        images_dir = SAMPLES
+        crop = lambda _path: None                 # samples are already cropped
+        expected = json.loads((SAMPLES / "ground_truth.json").read_text())["per_image"]
+    else:
+        pytest.skip(f"no labelled screenshots in {IMAGES} and no samples fixture")
 
     problems = []
-    for name, ground_truth_inventory in ground_truth["per_image"].items():
-        path = str(IMAGES / name)
-        _slots, prediction = cc.count_gems(path, crop_box=cc.auto_crop_box(path))
+    for name, ground_truth_inventory in expected.items():
+        path = str(images_dir / name)
+        _slots, prediction = cc.count_gems(path, crop_box=crop(path))
         for label in cc.LABEL_ORDER:
             predicted_value = prediction.get(label, 0)
             truth_value = ground_truth_inventory.get(label, 0)
