@@ -1,6 +1,19 @@
-# Prompt to send to a writing chat (attach docs 1–5)
+# Prompt to send to a writing chat
 
-Copy everything between the `---` markers below into the chat, and attach:
+A self-contained prompt for drafting the CIS606 course paper. Copy everything between the `---`
+markers into a fresh chat and attach the five documents listed below; the attachments are the
+project's complete experimental record, and the prompt tells the writer how to use them.
+
+Companion documents worth reading first:
+
+- [Framework families](./framework_families.md) — the measured five-family comparison.
+- [Colour normalization experiments](./color_normalization_experiments.md) — the 0/55 → 55/55 ablation.
+- [Cube counter experiments](./cube_counter_experiments.md) — the chronological log and HSV provenance.
+- [OCR engine matrix](../experiments/experiment_files/experiments/ocr_engine_matrix.md) — engine ×
+  preprocessing tables and per-failure detail.
+- [README](../README.md) — the baseline pipeline and its configuration.
+
+## Files to attach (in this order)
 
 1. `docs/framework_families.md`
 2. `docs/color_normalization_experiments.md`

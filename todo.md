@@ -102,6 +102,8 @@ These are not code tasks, but they constrain what the paper can claim.
 Outside the scope of the code work.
 
 - [ ] Course paper, 18-20 pages, 5,000-6,000 words excluding references and appendices.
+      A ready-to-use drafting prompt is in [docs/report_prompt.md](./docs/report_prompt.md) — it
+      carries the nine required components, the measured numbers, and the honesty constraints.
 - [ ] Reference list — the repository currently has **no citations at all**. At minimum: CRAFT,
       CRNN, PP-OCR, SmolDocling, CLIP, Idefics3, EasyOCR, OpenCV, and dataset provenance.
 - [ ] Academic integrity / generative-AI acknowledgement.

@@ -275,7 +275,7 @@ python -m pytest tests -q -m "not slow"
 
 ## Comparing detectors and framework families
 
-The [framework notes](./docs/framework_families.md) record the measured comparison across deep-learning families: the three CNN+CTC OCR engines, the SmolDocling document VLM, zero-shot CLIP as a gem classifier, and pretrained semantic segmentation used as a replacement for the HSV masks.
+The [framework notes](./docs/framework_families.md) record the measured comparison across deep-learning families: three OCR recogniser families (CNN+BiLSTM+CTC, fully-convolutional CTC, and a generative document VLM), zero-shot CLIP as a gem classifier, and pretrained semantic segmentation as a replacement for the HSV masks. The [report prompt](./docs/report_prompt.md) turns that record into a drafting brief for the course paper.
 
 Two new experiment runners support it:
 
