@@ -1,35 +1,53 @@
 # Prompt to send to a writing chat
 
 A self-contained prompt for drafting the CIS606 course paper. Copy everything between the `---`
-markers into a fresh chat and attach the five documents listed below; the attachments are the
-project's complete experimental record, and the prompt tells the writer how to use them.
+markers into a fresh chat and attach the documents listed below; together they cover the
+project's experiment summaries, cohort matrices, and per-slot segmentation records.
 
 Companion documents worth reading first:
 
-- [Framework families](./framework_families.md) — the measured five-family comparison.
-- [Colour normalization experiments](./color_normalization_experiments.md) — the 0/55 → 55/55 ablation.
+- [Framework families](./framework_families.md) — the cross-family summary.
+- [OCR experiments](./ocr_experiments.md) — the OCR engine and preprocessing comparison.
+- [Segmentation experiments](./segmentation_experiments.md) — pretrained masks versus HSV.
+- [Colour normalization experiments](./color_normalization_experiments.md) — the current 0/54 → 54/54
+  yellow-filter ablation, per-dataset results, and 54/108 aggregate.
 - [Cube counter experiments](./cube_counter_experiments.md) — the chronological log and HSV provenance.
 - [OCR engine matrix](../experiments/experiment_files/experiments/ocr_engine_matrix.md) — engine ×
   preprocessing tables and per-failure detail.
-- [README](../README.md) — the baseline pipeline and its configuration.
+- [Yellow-filter OCR matrix](../experiments/experiment_files/experiments/ocr_engine_matrix_yellow_filter_pill_neutral.md)
+- [Phone OCR matrix](../experiments/experiment_files/experiments/ocr_engine_matrix_phone_panel_rows.md)
+- [Dual-row OCR matrix](../experiments/experiment_files/experiments/ocr_engine_matrix_dual_rows.md)
+- Segmentation per-slot JSONs for unfiltered, yellow-filter, phone, and dual-row cohorts, linked
+  from [the segmentation report](./segmentation_experiments.md).
+- [Usage and configuration](./usage.md) — the baseline pipeline and its configuration.
+- [Development notes](./development.md) — tests, experiments, and the Python API.
 
 ## Files to attach (in this order)
 
 1. `docs/framework_families.md`
-2. `docs/color_normalization_experiments.md`
-3. `experiments/experiment_files/experiments/ocr_engine_matrix.md`
-4. `docs/cube_counter_experiments.md`
-5. `README.md`
+2. `docs/ocr_experiments.md`
+3. `docs/segmentation_experiments.md`
+4. `docs/color_normalization_experiments.md`
+5. `experiments/experiment_files/experiments/ocr_engine_matrix.md`
+6. `docs/cube_counter_experiments.md`
+7. `experiments/experiment_files/experiments/ocr_engine_matrix_yellow_filter_pill_neutral.md`
+8. `experiments/experiment_files/experiments/ocr_engine_matrix_phone_panel_rows.md`
+9. `experiments/experiment_files/experiments/ocr_engine_matrix_dual_rows.md`
+10. The four segmentation JSON reports linked from `docs/segmentation_experiments.md`
+11. `docs/usage.md` and `docs/development.md`
 
 ---
 
-You are helping me write a research-style course paper for **CIS606 Creative Technology**, worth 60% of the module grade. Write the paper from the five attached documents, which are the complete experimental record of my project. Do not invent evidence.
+You are helping me write a research-style course paper for **CIS606 Creative Technology**, worth 60% of the module grade. Write the paper from the attached documents, which together contain the experimental record of my project. Do not invent evidence.
 
 ## My project in one paragraph
 
 A screenshot-reading tool for the game *Hololive Dreams*. The game shows a dialog listing gem items, each with an icon (colour + size) and a quantity printed on a pale "pill" capsule underneath. Players trading gems need the total counts per gem type. I built an OpenCV + EasyOCR pipeline that crops the dialog, detects occupied slots by finding the quantity pills, classifies each gem by HSV colour masks plus contour solidity, reads each quantity with OCR, and sums per label. It reaches 54/54 exact inventories on my unfiltered 1080p evaluation set.
 
-The problem worth reporting is that **colour-cast captures break it completely**: 0/55 images exact, 128 mismatched labels, 47,125 absolute quantity error. My contribution is a self-calibrating pipeline that fixes this.
+The problem worth reporting is that **colour-cast captures break it completely**: on the
+deduplicated 54-image yellow-filter set, 0/54 images are exact, with 127 mismatched labels and
+47,105 absolute quantity error. Pill-neutral calibration raises this to 54/54 exact and removes
+the mismatches. My contribution is a self-calibrating pipeline that fixes this.
 
 ## What the paper must contain
 
@@ -60,6 +78,14 @@ Important architectural point, verified from the downloaded weights rather than 
 
 Families 4 and 5 are the most interesting because they compete with my **hand-written HSV detector**, not with the OCR engines. Frame them that way.
 
+For the cross-cohort ablation, report the four OCR cohorts separately and include
+the descriptive 113-image aggregate: the yellow-filter set uses pill-neutral
+normalization, the phone set uses panel crops, and the dual-row set uses fixed
+crops plus row-aware counting. Only the unfiltered set has slot-level OCR text
+labels; alternate-cohort scores are end-to-end inventory matches. Segmentation
+was compared against HSV on 408 slots across the same four cohorts, with
+per-cohort and aggregate mask-availability/size-agreement counts.
+
 ## The innovation — this is 40% of the mark, get it right
 
 Do **not** present the innovation as "I used EasyOCR with some preprocessing." The brief explicitly says that "simply calling a pretrained model or assembling existing tools without clear rationale is not, by itself, a strong innovation."
@@ -68,17 +94,20 @@ The innovation is a **self-calibrating, layout-invariant inventory reader**. Sta
 
 > All three components replace a hard-coded constant with a quantity measured from the input at inference time.
 
-1. **Pill-referenced white balance.** The quantity pill is a near-white capsule present in *every* dialog. The system uses it as an in-scene grey-card reference and derives per-channel gains from its median bright colour, then applies those gains before colour thresholding. This takes the colour-cast set from **0/55 to 55/55 exact**, collapsing 128 mismatched labels and 47,125 absolute quantity error to zero. This is the headline result — it demonstrates the insight that *the scene contains its own calibration target*.
+1. **Pill-referenced white balance.** The quantity pill is a near-white capsule present in *every* dialog. The system uses it as an in-scene grey-card reference and derives per-channel gains from its median bright colour, then applies those gains before colour thresholding. On the deduplicated yellow-filter set this takes results from **0/54 to 54/54 exact**, reducing 127 mismatched labels and 47,105 absolute quantity error to zero. This is the headline result — it demonstrates the insight that *the scene contains its own calibration target*.
 2. **Pill-row-derived geometry.** Rows are measured from detected pills instead of fixed vertical fractions, so dialogs that wrap onto a second row are counted correctly. 54/54 on the unfiltered set including one genuine wrapped dialog; works on 2048×921 phone captures that break the hard-coded crop.
 3. **Panel-relative auto-crop.** Dialog panel detection removes the hard-coded 1920×1080 crop box.
 
-Present the 0/55 → 55/55 comparison as a table. It is the strongest evidence in the paper.
+Present the per-dataset 0/54 → 54/54 result and the aggregate table from the experiment log. The
+aggregate combines the disjoint filter-off and yellow-filter sets (54/108 without correction,
+108/108 with pill-neutral); the old 55-image figures are historical runs before Screenshot 178
+was removed. This is the strongest evidence in the paper.
 
 ## Honesty constraints — the brief penalises fabrication
 
 These are non-negotiable:
 
-- **Do not invent citations.** The repository currently contains no references at all. You may cite only work I can verify: CRAFT, CRNN, PP-OCR, SmolDocling, Idefics3, CLIP, EasyOCR, OpenCV, PyTorch. For anything else, insert a clearly marked `[CITATION NEEDED — verify before submission]` placeholder rather than inventing a plausible-looking reference. A fabricated reference is worse than a missing one.
+- **Do not invent citations.** The Markdown references and source index are in `paper/references/` and `paper/references/repo_citations.md`. Cite only verifiable sources; for anything not represented there or otherwise verified, insert a clearly marked `[CITATION NEEDED — verify before submission]` placeholder rather than inventing a plausible-looking reference. A fabricated reference is worse than a missing one.
 - **Report support counts for per-class figures.** My 136 labelled slots are unevenly distributed: green small 54, yellow small 26, green big 13, yellow big 13, blue small 10, blue big 10, red big 5, red small 5. Aggregate figures (54/54, 136/136) are fine. But **never quote a per-class accuracy percentage** for the red classes — 5 samples cannot support a rate. Write "5/5" as a count, not "100%".
 - **State the CPU-only constraint plainly.** All timings are CPU. The installed GPU was unusable because the driver reported CUDA 12.4 while torch is a CUDA 13 build. Present this as a portability property (the pipeline runs on any device), not as an excuse.
 - **Separate my work from reused work.** Be explicit about which components are pretrained models I called versus modules I designed. The brief requires this.
