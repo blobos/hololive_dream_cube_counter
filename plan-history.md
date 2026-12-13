@@ -89,3 +89,21 @@
 - The row-aware counter is 3/3 exact on the new set under both the panel and
   fixed geometry providers (`dual_row_panel.json`, `dual_row_fixed.json`), so
   item 1 (production promotion) is unblocked.
+
+## 2026-12-13 — Promoted row-aware counting into the production CLI
+
+- Added `--row-aware`, `--auto-crop` and `--color-normalization none|pill-neutral`
+  to `cube_counter.py`. `--row-aware` uses the fixed 1080p geometry provider;
+  `--row-aware --auto-crop` uses panel detection; `--auto-crop` alone panel-crops
+  for the single-row counter. The default path is unchanged.
+- `count_gems` and `run_pipeline` take `row_aware`, `auto_crop` and
+  `color_normalization`. Row-aware and auto-crop skip the pre-crop so a wrapped
+  row is not clipped, and pill-neutral normalises only the colour detector's
+  input while OCR reads the original pixels.
+- The three validated modules are lazy-imported from
+  `experiments/experiment_scripts/`; moving them into the production tree is the
+  remaining packaging step.
+- Validation: 201 tests pass; the 54-image unfiltered archive matches its
+  ground-truth totals exactly under `--row-aware`; the 2048x921 phone pair is
+  2/2 (`--auto-crop` and `--row-aware --auto-crop`); the dual-row set is 3/3
+  under both providers.

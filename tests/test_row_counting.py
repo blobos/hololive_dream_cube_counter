@@ -6,6 +6,7 @@ EasyOCR. Diamonds are convex ("small"); 4-point stars are concave ("big").
 """
 
 from contextlib import nullcontext
+from types import SimpleNamespace
 
 import cv2
 import numpy as np
@@ -405,5 +406,210 @@ def test_runner_routes_row_aware_counting(tmp_path, monkeypatch):
 def test_runner_rejects_incompatible_row_aware_options(tmp_path, extra_args):
     with pytest.raises(SystemExit) as excinfo:
         runner.main(["--images", str(tmp_path), "--row-aware", *extra_args])
+    assert excinfo.value.code == 2
 
+
+# --- Production flags: cube_counter.count_gems / run_pipeline / CLI ---------
+
+def test_count_gems_row_aware_routes_to_the_panel_provider(tmp_path):
+    path = write_dialog(tmp_path)
+    recognizer = fake_recognizer()
+
+    expected_slots, expected_inventory = row_counting.count_gems_row_aware(
+        path, ocr_recognizer=recognizer
+    )
+    slots, inventory = cc.count_gems(
+        path, row_aware=True, auto_crop=True, ocr_recognizer=recognizer
+    )
+
+    assert slots.keys() == expected_slots.keys()
+    assert inventory == expected_inventory
+
+
+def test_count_gems_row_aware_routes_to_the_fixed_provider(tmp_path):
+    path = write_dialog(tmp_path)
+    recognizer = fake_recognizer()
+
+    expected_slots, expected_inventory = row_counting.count_gems_row_aware(
+        path, ocr_recognizer=recognizer, crop_mode="fixed", crop_box=FIXED_CROP
+    )
+    slots, inventory = cc.count_gems(
+        path, crop_box=FIXED_CROP, row_aware=True, ocr_recognizer=recognizer
+    )
+
+    assert slots.keys() == expected_slots.keys()
+    assert inventory == expected_inventory
+
+
+def test_count_gems_auto_crop_uses_the_panel_box(tmp_path, monkeypatch):
+    path = write_dialog(tmp_path, rows=(TOP_ROW,), name="single-row.png")
+    recognizer = fake_recognizer()
+    expected_slots, expected_inventory = cc.count_gems(
+        path, crop_box=FIXED_CROP, ocr_recognizer=recognizer
+    )
+
+    monkeypatch.setattr(panel, "locate_items",
+                        lambda _image: {"crop_box": FIXED_CROP})
+    slots, inventory = cc.count_gems(
+        path, auto_crop=True, ocr_recognizer=recognizer
+    )
+
+    assert slots.keys() == expected_slots.keys()
+    assert inventory == expected_inventory
+
+
+def test_count_gems_pill_neutral_matches_the_experiment_patch(tmp_path):
+    path = write_dialog(tmp_path, rows=(TOP_ROW,), name="cast.png")
+    image = cv2.imread(str(path))
+    cast = np.array([0.82, 1.0, 1.15], dtype=np.float32)
+    assert cv2.imwrite(
+        str(path), np.clip(image.astype(np.float32) * cast, 0, 255).astype(np.uint8)
+    )
+
+    options = SimpleNamespace(
+        detector="color",
+        allowlist=cc.OCR_ALLOWLIST,
+        color_bounds="current",
+        occupancy="pill",
+        size_method="solidity",
+        morphology="current",
+        min_slot_pct=cc.MIN_SLOT_PCT,
+        area_threshold=400,
+        color_normalization="pill-neutral",
+    )
+    with runner.apply_counter_options(options):
+        expected_slots, expected_inventory = cc.count_gems(
+            path, crop_box=FIXED_CROP, ocr_recognizer=fake_recognizer()
+        )
+
+    slots, inventory = cc.count_gems(
+        path,
+        crop_box=FIXED_CROP,
+        color_normalization="pill-neutral",
+        ocr_recognizer=fake_recognizer(),
+    )
+
+    assert slots.keys() == expected_slots.keys()
+    assert inventory == expected_inventory
+    assert inventory == {
+        "red small": 1_000,
+        "green small": 1_000,
+        "blue small": 1_000,
+        "red big": 1_000,
+        "blue big": 1_000,
+        "green big": 1_000,
+    }
+
+
+def test_count_gems_rejects_row_aware_with_pill_neutral(tmp_path):
+    path = write_dialog(tmp_path)
+
+    with pytest.raises(ValueError, match="Row-aware"):
+        cc.count_gems(
+            path, row_aware=True, auto_crop=True,
+            color_normalization="pill-neutral",
+        )
+
+
+def test_count_gems_rejects_pill_neutral_for_the_template_detector(
+        tmp_path, monkeypatch):
+    monkeypatch.setattr(cc, "DETECTOR", "template")
+
+    with pytest.raises(ValueError, match="color detector"):
+        cc.count_gems(tmp_path / "missing.png",
+                      color_normalization="pill-neutral")
+
+
+def test_count_gems_rejects_row_aware_for_the_template_detector(
+        tmp_path, monkeypatch):
+    monkeypatch.setattr(cc, "DETECTOR", "template")
+
+    with pytest.raises(ValueError, match="color detector"):
+        cc.count_gems(tmp_path / "missing.png", row_aware=True, auto_crop=True)
+
+
+def capture_run_pipeline(monkeypatch):
+    """Run ``run_pipeline`` without touching the filesystem or the counter."""
+    seen = {}
+    monkeypatch.setattr(cc, "reset_dir", lambda _path: None)
+    monkeypatch.setattr(cc, "expand_archives", lambda _sources, _dest: ["folder"])
+    monkeypatch.setattr(cc, "find_images", lambda _folder: ["full.png"])
+    monkeypatch.setattr(
+        cc, "crop_images", lambda *args, **kwargs: pytest.fail("must not pre-crop")
+    )
+    monkeypatch.setattr(
+        cc, "cumulative_gem_count",
+        lambda paths, **kwargs: seen.update(paths=paths, kwargs=kwargs) or ({}, {}),
+    )
+    return seen
+
+
+def test_run_pipeline_row_aware_keeps_the_full_image(monkeypatch):
+    seen = capture_run_pipeline(monkeypatch)
+
+    cc.run_pipeline(["input"], row_aware=True)
+
+    assert seen["paths"] == ["full.png"]
+    assert seen["kwargs"] == {
+        "debug": False,
+        "row_aware": True,
+        "auto_crop": False,
+        "color_normalization": "none",
+        "crop_box": cc.CROP_BOX,
+    }
+
+
+def test_run_pipeline_row_aware_auto_crop_drops_the_fixed_box(monkeypatch):
+    seen = capture_run_pipeline(monkeypatch)
+
+    cc.run_pipeline(["input"], row_aware=True, auto_crop=True)
+
+    assert seen["paths"] == ["full.png"]
+    assert "crop_box" not in seen["kwargs"]
+    assert seen["kwargs"]["auto_crop"] is True
+
+
+def test_run_pipeline_row_aware_no_crop_uses_the_strip_as_the_grid(monkeypatch):
+    seen = capture_run_pipeline(monkeypatch)
+
+    cc.run_pipeline(["input"], crop=False, row_aware=True)
+
+    assert seen["paths"] == ["full.png"]
+    assert "crop_box" not in seen["kwargs"]
+
+
+def test_main_passes_the_promotion_flags_to_run_pipeline(tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(
+        cc, "run_pipeline",
+        lambda sources, **kwargs: seen.update(sources=sources, **kwargs) or ({}, {}),
+    )
+    monkeypatch.setattr(cc, "print_totals", lambda *args, **kwargs: None)
+
+    cc.main([str(tmp_path), "--row-aware", "--auto-crop", "--no-extras"])
+
+    assert seen == {
+        "sources": [str(tmp_path)],
+        "crop": True,
+        "debug": False,
+        "row_aware": True,
+        "auto_crop": True,
+        "color_normalization": "none",
+    }
+
+
+@pytest.mark.parametrize("argv", [
+    ["--row-aware", "--color-normalization", "pill-neutral"],
+    ["--no-crop", "--auto-crop"],
+])
+def test_main_rejects_incompatible_promotion_flags(tmp_path, argv):
+    with pytest.raises(SystemExit):
+        cc.main([str(tmp_path), *argv])
+
+
+def test_main_rejects_row_aware_for_the_template_detector(tmp_path, monkeypatch):
+    monkeypatch.setattr(cc, "DETECTOR", "template")
+
+    with pytest.raises(SystemExit) as excinfo:
+        cc.main([str(tmp_path), "--row-aware"])
     assert excinfo.value.code == 2

@@ -88,6 +88,9 @@ Pass any mix of `.zip` and `.7z` files and folders. Nesting is handled: zips ins
 python cube_counter.py Screenshots.zip
 python cube_counter.py a.zip b.zip some_folder/
 python cube_counter.py temp/cropped_output/ --no-crop   # images are already cropped
+python cube_counter.py Screenshots.zip --row-aware      # dialogs that wrap onto two rows
+python cube_counter.py Screenshots.zip --auto-crop      # locate the dialog panel
+python cube_counter.py Screenshots.zip --color-normalization pill-neutral
 python cube_counter.py Screenshots.zip --debug     # save masks + OCR crops
 python cube_counter.py Screenshots.zip --no-extras # skip the manual-extras prompt
 ```
@@ -95,6 +98,9 @@ python cube_counter.py Screenshots.zip --no-extras # skip the manual-extras prom
 | Flag | What it does |
 |---|---|
 | `--no-crop` | Skip the crop step. Use when your images are already just the gem strip. |
+| `--row-aware` | Count each quantity-pill row separately, so a dialog that wraps onto a second row is not read as one strip. Needs the colour detector and `--color-normalization none`. |
+| `--auto-crop` | Locate the dialog panel instead of using the hard-coded 1080p crop box. With `--row-aware` it selects the panel geometry provider. Cannot be combined with `--no-crop`. |
+| `--color-normalization none\|pill-neutral` | White-balance each strip from its quantity-pill band before colour detection. `pill-neutral` needs the colour detector and is not available with `--row-aware`. |
 | `--debug` | Print the per-slot colour match and the OCR reads, and save masks and OCR crops to `debug_output/`. |
 | `--no-extras` | Do not ask for extra gems at the end. |
 
@@ -285,7 +291,7 @@ Two end-to-end tests run the real detector and OCR:
 
 ## Experiments
 
-`experiments/` holds the comparisons behind [the framework notes](./docs/framework_families.md) and is not part of the counter. Each script imports the production pipeline rather than copying it, so a variant cannot drift from what ships.
+`experiments/` holds the comparisons behind the [framework overview](./docs/framework_families.md), the [OCR report](./docs/ocr_experiments.md), and the [segmentation report](./docs/segmentation_experiments.md). Each script imports the production pipeline rather than copying it, so a variant cannot drift from what ships. The production counter also reaches the validated row-aware, panel-detection and pill-neutral helpers through lazy imports; moving those three modules out of `experiments/` is the remaining packaging step.
 
 | Script | What it measures |
 |---|---|
@@ -296,7 +302,7 @@ Two end-to-end tests run the real detector and OCR:
 | `panel_detection` | Locate the dialog panel and its rows instead of assuming `CROP_BOX` |
 | `run_segmentation_matrix` | Pretrained segmentation masks against the HSV masks, with the same downstream sizing |
 
-`clip_gems`, `row_counting` and `color_normalization` are libraries, reached through `--detector clip`, `--row-aware` and `--color-normalization`.
+`clip_gems`, `row_counting` and `color_normalization` are libraries. `clip_gems` is reached through the experiment runner's `--detector clip`; `row_counting` and `color_normalization` are also reachable from the production CLI through `--row-aware` and `--color-normalization`.
 
 ```bash
 # CLIP as the gem detector instead of HSV colour masks
@@ -331,7 +337,7 @@ All of them download their weights on first use. The recorded numbers are CPU wa
 
 The 54-image evaluation set is the author's own captures and is not redistributed, so most of these commands need your own screenshots. The 8-image subset in `samples/` runs from a fresh clone and is what `tests/test_samples_fixture.py` uses.
 
-Results live in `experiments/experiment_files/experiments/`. The reference documents are [the experiment log](./docs/cube_counter_experiments.md), [the framework comparison](./docs/framework_families.md), [the colour normalization results](./docs/color_normalization_experiments.md), and [the OCR engine matrix](./experiments/experiment_files/experiments/ocr_engine_matrix.md). [The report prompt](./docs/report_prompt.md) turns that record into a drafting brief for the course paper.
+Results live in `experiments/experiment_files/experiments/`. The reference documents are [the experiment log](./docs/cube_counter_experiments.md), [the framework overview](./docs/framework_families.md), [the OCR experiments](./docs/ocr_experiments.md), [the segmentation experiments](./docs/segmentation_experiments.md), and [the colour normalization results](./docs/color_normalization_experiments.md). The detailed [OCR engine matrix](./experiments/experiment_files/experiments/ocr_engine_matrix.md) records per-engine failures. [The report prompt](./docs/report_prompt.md) turns that record into a drafting brief for the course paper.
 
 ## Use from Python
 
@@ -356,7 +362,7 @@ cc.print_totals(totals)
 | `gem_templates/` | Gem icons for template detection, created by `make_templates` and never deleted automatically |
 | `debug_output/` | Only with `--debug`: OCR crops, plus colour masks in colour mode |
 
-`temp/extracted_images/` and `temp/cropped_output/` are working folders. A normal run deletes and recreates both at startup. `--no-crop` clears only `temp/extracted_images/` and leaves `temp/cropped_output/` alone so it can be used as input. The last run's outputs stay available for inspection until the next run, so remove `temp/` by hand when you no longer need them.
+`temp/extracted_images/` and `temp/cropped_output/` are working folders. A normal run deletes and recreates both at startup. `--no-crop`, `--row-aware` and `--auto-crop` skip the pre-crop, so they clear only `temp/extracted_images/` and leave `temp/cropped_output/` alone. The last run's outputs stay available for inspection until the next run, so remove `temp/` by hand when you no longer need them.
 
 ## Speed
 
@@ -370,8 +376,8 @@ If OCR speed matters more than the shipped default, the experiment runner gets 5
 - If OCR cannot read a number, that slot counts as 0. Use `--debug` to catch these.
 - When two colours both match one slot, the stronger match wins.
 - Duplicate screenshots are counted twice, so make sure your zips do not overlap.
-- A single-row 1920x1080 dialog is the supported case. Wrapped two-row dialogs work in the experiment path (`--row-aware`), and promoting that into the counter is open work.
+- A single-row 1920x1080 dialog is the default supported case. Wrapped two-row dialogs are supported with `--row-aware` (fixed 1080p geometry) or `--row-aware --auto-crop` (panel detection); single-row panel crops use `--auto-crop`. Row-aware is validated on the unfiltered capture set only, because the yellow cast adds a stray capsule to the pill cluster in 7 of 55 filtered images.
 
 ## Open work
 
-[todo.md](./todo.md) holds the current list. The main open items are promoting row-aware counting and panel detection into the counter, adding a second two-row capture to verify it, and the files still missing before submission (`requirements.txt`, `LICENSE`, references).
+[todo.md](./todo.md) holds the current list. The main open items are moving the row-aware/panel helpers out of `experiments/`, the filtered-set row-aware limitation, and the files still missing before submission (`requirements.txt`, `LICENSE`, references).

@@ -3,32 +3,36 @@
 Remaining work before the CIS606 submission. Everything in `docs/` is written and every number in
 it is reproducible; this list is what is still open.
 
-Status at the time of writing: 187 tests pass, 54/54 exact inventories on the unfiltered set,
+Status at the time of writing: 201 tests pass, 54/54 exact inventories on the unfiltered set,
 55/55 on the colour-cast set with pill-neutral white balance.
 
 ---
 
-## 1. Promote row-aware counting and panel detection into production
+## 1. Promote row-aware counting and panel detection into production — flags done
 
-**Unblocked:** the second wrapped example is now in
-`experiments/experiment_files/dual_row/` and the row counter validates 3/3 on it (see item 2).
+The experiment modules already worked and are tested; this was the promotion.
 
-The experiment modules already work and are tested; this is a promotion, not new research.
-
-- [ ] `experiments/experiment_scripts/row_counting.py` — count each quantity-pill row separately so
+- [x] `experiments/experiment_scripts/row_counting.py` — count each quantity-pill row separately so
       wrapped dialogs stop inheriting fixed vertical fractions.
-- [ ] `experiments/experiment_scripts/panel_detection.py` — locate the dialog panel instead of
+- [x] `experiments/experiment_scripts/panel_detection.py` — locate the dialog panel instead of
       assuming `CROP_BOX = (363, 335, 1557, 560)` at 1920x1080.
-- [ ] `experiments/experiment_scripts/color_normalization.py` — the pill-referenced white balance.
+- [x] `experiments/experiment_scripts/color_normalization.py` — the pill-referenced white balance.
 
-Wire them into `cube_counter.py` behind CLI flags (`cube_counter.py` currently has only `--no-crop`,
-`--debug`, `--no-extras`):
+Wired into `cube_counter.py` behind CLI flags, with the default path unchanged:
 
-- [ ] `--row-aware`
-- [ ] `--auto-crop`
-- [ ] `--color-normalization none|pill-neutral`
+- [x] `--row-aware` — fixed 1080p geometry provider; combine with `--auto-crop` for panel detection.
+- [x] `--auto-crop` — panel detection for single-row counting; the panel provider with `--row-aware`.
+- [x] `--color-normalization none|pill-neutral` — pill-referenced white balance.
 
-Notes so the flags are not written blind:
+`count_gems(..., row_aware=, auto_crop=, color_normalization=)` and
+`run_pipeline(..., row_aware=, auto_crop=, color_normalization=)` expose the same options to a UI.
+The production counter lazy-imports the three validated modules, so a default run gains no import
+cost. Moving them out of `experiments/` is the remaining packaging step:
+
+- [ ] Move `row_counting.py`, `panel_detection.py` and `color_normalization.py` into the production
+      tree. The flags already work through lazy imports; this changes no behaviour.
+
+Notes:
 
 - Row-aware needs the colour detector and `--color-normalization none`. It is unfiltered-only:
   on the yellow-filtered set, 7 of 55 images add a stray same-size capsule to the pill cluster.
@@ -39,9 +43,14 @@ Notes so the flags are not written blind:
   drops out on its own as an occupied pill with no dominant gem colour, so nothing may exclude it
   by position — a dialog without an orb would then lose a real gem.
 
-Evidence already recorded: 54/54 exact on the unfiltered 1080p set including one wrapped dialog
-(`Screenshot (243).png`), 2/2 on the phone pair at 2048x921, and 3/3 on the dual-row set
-(`Screenshot (391|392|394).png`, where row 2 holds real gems, not only the orb).
+Validated after promotion (201 tests pass):
+
+- 54/54 exact on the unfiltered 1080p archive under `--row-aware`: all eight totals match the
+  committed ground truth (`unfiltered-rows-fixed.json` is 54/54, zero absolute error).
+- 2/2 on the 2048x921 phone pair: the single-row image under `--auto-crop`, the wrapped image under
+  `--row-aware --auto-crop`.
+- 3/3 on the dual-row set under both `--row-aware` and `--row-aware --auto-crop`, with the same
+  totals as the experiment providers (row 2 holds real gems, not only the orb).
 
 ---
 
@@ -57,7 +66,8 @@ zero flagged images.
 - [x] Hand-label it in the slot ground truth.
 - [x] Confirm the row counter agrees: 3/3 exact under both `--crop-mode panel` and
       `--crop-mode fixed`, zero absolute error (`dual_row_panel.json`, `dual_row_fixed.json`).
-- [ ] Confirm the promoted production path agrees after item 1.
+- [x] Confirm the promoted production path agrees: 3/3 exact under `--row-aware` and
+      `--row-aware --auto-crop`, with the same totals as the experiment providers.
 
 One wrapped example was thin evidence for a claim about wrapped dialogs. Together with the
 2048x921 phone pair, the three new captures turn "works on the case I found" into "works on

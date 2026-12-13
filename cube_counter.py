@@ -27,8 +27,14 @@ Usage (any mix of zips, 7z files and folders; zips inside zips are opened too):
     python cube_counter.py Screenshots.zip
     python cube_counter.py a.zip b.zip some_folder/
     python cube_counter.py temp/cropped_output/ --no-crop # already-cropped images
-    python cube_counter.py a.zip --debug             # save masks / OCR crops
+    python cube_counter.py a.zip --row-aware             # wrapped two-row dialogs
+    python cube_counter.py a.zip --auto-crop             # locate the dialog panel
+    python cube_counter.py a.zip --color-normalization pill-neutral
+    python cube_counter.py a.zip --debug                 # save masks / OCR crops
     python cube_counter.py a.zip --no-extras
+
+    --row-aware needs the colour detector and --color-normalization none;
+    --auto-crop works on full screenshots (not with --no-crop).
 """
 
 import argparse
@@ -484,7 +490,8 @@ def auto_crop_box(image_path, crop_box=CROP_BOX):
 
 
 def count_gems(image_path, crop_box=None, min_pct_threshold=MIN_SLOT_PCT, debug=False,
-               ocr_recognizer=None, ocr_preprocessor=None):
+               ocr_recognizer=None, ocr_preprocessor=None,
+               row_aware=False, auto_crop=False, color_normalization="none"):
     """
     Full pipeline for one screenshot.
 
@@ -492,12 +499,53 @@ def count_gems(image_path, crop_box=None, min_pct_threshold=MIN_SLOT_PCT, debug=
     debug    : if True, prints OCR results and saves masks + OCR crops to DEBUG_DIR
     ocr_recognizer : optional callable that reads one preprocessed quantity crop
     ocr_preprocessor : optional callable that prepares a quantity crop
+    row_aware : count each quantity-pill row separately, so a dialog that wraps
+                onto a second row is not read as one strip
+    auto_crop : locate the dialog panel instead of using ``crop_box``
+    color_normalization : ``"none"`` or ``"pill-neutral"``; the latter
+                white-balances the strip from its quantity-pill band before
+                colour detection
 
     Returns (slots, inventory), e.g. inventory = {"blue small": 40, "blue big": 1000, ...}
     """
+    if color_normalization not in {"none", "pill-neutral"}:
+        raise ValueError(f"Unknown color normalization: {color_normalization}")
+    if color_normalization != "none" and DETECTOR != "color":
+        raise ValueError("Color normalization requires the color detector")
+
+    if row_aware:
+        if DETECTOR != "color":
+            raise ValueError("Row-aware counting requires the color detector")
+        if color_normalization != "none":
+            raise ValueError("Row-aware counting requires color_normalization='none'")
+
+        # The experiment modules are the validated implementation; import them
+        # lazily so ``cube_counter`` still imports without the experiments tree.
+        from experiments.experiment_scripts import row_counting
+
+        if auto_crop:
+            crop_mode, row_crop_box = "panel", None
+        elif crop_box is not None:
+            crop_mode, row_crop_box = "fixed", crop_box
+        else:
+            crop_mode, row_crop_box = "none", None
+        return row_counting.count_gems_row_aware(
+            image_path,
+            min_pct_threshold=min_pct_threshold,
+            ocr_recognizer=ocr_recognizer,
+            ocr_preprocessor=ocr_preprocessor,
+            crop_mode=crop_mode,
+            crop_box=row_crop_box,
+        )
+
     img = cv2.imread(image_path)
     if img is None:
         raise FileNotFoundError(f"Could not read image: {image_path}")
+
+    if auto_crop:
+        from experiments.experiment_scripts import panel_detection
+
+        crop_box = panel_detection.locate_items(img)["crop_box"]
 
     if crop_box is not None:
         l, t, r, b = crop_box
@@ -509,11 +557,27 @@ def count_gems(image_path, crop_box=None, min_pct_threshold=MIN_SLOT_PCT, debug=
     # 1+2. Which slots contain a gem, and which one
     if debug:
         print(f"[debug] {tag}")
+        if auto_crop:
+            print(f"  [debug] auto crop box: {crop_box}")
+
+    # Pill-neutral corrects only what the colour detector sees; OCR keeps
+    # reading the original pixels, exactly as the experiment runner does.
+    detection_img = img
+    if color_normalization == "pill-neutral":
+        from experiments.experiment_scripts.color_normalization import (
+            normalize_from_pill_band,
+        )
+
+        detection_img, normalization_report = normalize_from_pill_band(img)
+        if debug:
+            gains = ", ".join(f"{gain:.3f}" for gain in normalization_report["gains"])
+            print(f"  [debug] pill-neutral gains: {gains}")
+
     if DETECTOR == "template":
-        slots = detect_gems_by_template(img, verbose=debug)
+        slots = detect_gems_by_template(detection_img, verbose=debug)
     else:
-        occupied = find_occupied_slots(img)
-        gem_zone = img[:int(img.shape[0] * GEM_ZONE_BOTTOM_FRAC)]
+        occupied = find_occupied_slots(detection_img)
+        gem_zone = detection_img[:int(detection_img.shape[0] * GEM_ZONE_BOTTOM_FRAC)]
         masks = apply_color_thresholds(gem_zone)
         slots = detect_gems_by_grid(masks, occupied, min_pct_threshold=min_pct_threshold)
         if debug:
@@ -759,15 +823,19 @@ def add_extra_gems(totals):
 # MAIN
 # =============================================================================
 
-def run_pipeline(sources, crop=True, debug=False):
+def run_pipeline(sources, crop=True, debug=False, row_aware=False, auto_crop=False,
+                 color_normalization="none"):
     """Everything except printing/prompting. Returns (totals, per_image).
     A UI can call this directly."""
-    if crop:
+    if crop and not row_aware and not auto_crop:
         reset_dir(EXTRACT_DIR)
         reset_dir(CROPPED_DIR)
         folders = expand_archives(sources, EXTRACT_DIR)
         paths = crop_images(folders, CROPPED_DIR)
     else:
+        # Row-aware scans the full image height for a wrapped row, and
+        # auto-crop locates the panel itself, so neither can run on a
+        # pre-cropped strip.
         reset_dir(EXTRACT_DIR)
         folders = expand_archives(sources, EXTRACT_DIR)
         paths = [p for f in folders for p in find_images(f)]
@@ -775,7 +843,18 @@ def run_pipeline(sources, crop=True, debug=False):
     if not paths:
         print("No images found.")
         return {}, {}
-    return cumulative_gem_count(paths, debug=debug)
+
+    kwargs = dict(
+        debug=debug,
+        row_aware=row_aware,
+        auto_crop=auto_crop,
+        color_normalization=color_normalization,
+    )
+    if row_aware and not auto_crop and crop:
+        # The fixed provider needs the production box's horizontal grid, but
+        # it reads the rows from the full image, so do not pre-crop.
+        kwargs["crop_box"] = CROP_BOX
+    return cumulative_gem_count(paths, **kwargs)
 
 
 def main(argv=None):
@@ -789,6 +868,13 @@ def main(argv=None):
                         help=f"Print OCR details and save masks/OCR crops to {DEBUG_DIR}/")
     parser.add_argument("--no-extras", action="store_true",
                         help="Skip the manual 'add extra gems' prompt")
+    parser.add_argument("--row-aware", action="store_true",
+                        help="Count each quantity-pill row separately (wrapped dialogs)")
+    parser.add_argument("--auto-crop", action="store_true",
+                        help="Locate the dialog panel instead of using the fixed crop box")
+    parser.add_argument("--color-normalization", choices=("none", "pill-neutral"),
+                        default="none",
+                        help="White-balance each strip from its quantity-pill band")
     in_notebook = "ipykernel" in sys.modules or "google.colab" in sys.modules
     if argv is None and in_notebook:
         # Colab/Jupyter inject their own args (e.g. `-f kernel.json`); ignore them all.
@@ -803,7 +889,23 @@ def main(argv=None):
             return
         parser.error("give at least one .zip/.7z file or folder")
 
-    totals, _per_image = run_pipeline(args.sources, crop=not args.no_crop, debug=args.debug)
+    if args.row_aware and DETECTOR != "color":
+        parser.error("--row-aware requires the colour detector")
+    if args.row_aware and args.color_normalization != "none":
+        parser.error("--row-aware requires --color-normalization none")
+    if args.color_normalization != "none" and DETECTOR != "color":
+        parser.error("--color-normalization requires the colour detector")
+    if args.no_crop and args.auto_crop:
+        parser.error("--auto-crop cannot be combined with --no-crop")
+
+    totals, _per_image = run_pipeline(
+        args.sources,
+        crop=not args.no_crop,
+        debug=args.debug,
+        row_aware=args.row_aware,
+        auto_crop=args.auto_crop,
+        color_normalization=args.color_normalization,
+    )
     print()
     print_totals(totals)
 
