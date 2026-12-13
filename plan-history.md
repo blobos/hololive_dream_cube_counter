@@ -76,3 +76,16 @@
   yellow-filter datasets at the top of `plan.md`.
 - The commands use distinct temporary state and answer-key paths, preserving
   existing label files and making the paired accuracy runs reproducible.
+
+## 2026-12-13 — Second wrapped 1080p example; labeller fix
+
+- Added three hand-labelled 1920x1080 dialogs that wrap onto a second row with
+  real gems (`experiments/experiment_files/dual_row/`), closing todo item 2's
+  capture/label gap.
+- Fixed `label_gems.py` to cut per-row thumbnails on multi-row panel crops via
+  `row_counting.geometry_from_crop` + `build_row_strips`; single-row strips keep
+  the production path, and `commit` stores multi-row keys as `row:column`.
+  187 tests pass.
+- The row-aware counter is 3/3 exact on the new set under both the panel and
+  fixed geometry providers (`dual_row_panel.json`, `dual_row_fixed.json`), so
+  item 1 (production promotion) is unblocked.

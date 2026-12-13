@@ -3,14 +3,15 @@
 Remaining work before the CIS606 submission. Everything in `docs/` is written and every number in
 it is reproducible; this list is what is still open.
 
-Status at the time of writing: 184 tests pass, 54/54 exact inventories on the unfiltered set,
+Status at the time of writing: 187 tests pass, 54/54 exact inventories on the unfiltered set,
 55/55 on the colour-cast set with pill-neutral white balance.
 
 ---
 
 ## 1. Promote row-aware counting and panel detection into production
 
-**Blocked on:** a second two-row example from a real capture.
+**Unblocked:** the second wrapped example is now in
+`experiments/experiment_files/dual_row/` and the row counter validates 3/3 on it (see item 2).
 
 The experiment modules already work and are tested; this is a promotion, not new research.
 
@@ -39,21 +40,28 @@ Notes so the flags are not written blind:
   by position — a dialog without an orb would then lose a real gem.
 
 Evidence already recorded: 54/54 exact on the unfiltered 1080p set including one wrapped dialog
-(`Screenshot (243).png`), and 2/2 on the phone pair at 2048x921.
+(`Screenshot (243).png`), 2/2 on the phone pair at 2048x921, and 3/3 on the dual-row set
+(`Screenshot (391|392|394).png`, where row 2 holds real gems, not only the orb).
 
 ---
 
-## 2. Add the second two-row example
+## 2. ~~Add the second two-row example~~ — done
 
-**Owner:** you. **Blocks:** item 1's final verification.
+Three 1920x1080 captures that wrap onto a second row are hand-labelled in
+`experiments/experiment_files/dual_row/`: 391 and 394 hold six gems plus two gems and the orb;
+392 holds six gems plus one gem and the orb. The exported ground truth has zero unreviewed and
+zero flagged images.
 
-- [ ] Capture a second dialog that wraps onto two rows.
-- [ ] Add it to `experiments/experiment_files/different_resolution/` or `cropped_output/`.
-- [ ] Hand-label it in the slot ground truth.
-- [ ] Confirm the row counter and the promoted production path both agree with the label.
+- [x] Capture a second dialog that wraps onto two rows.
+- [x] Add it to `experiments/experiment_files/dual_row/`.
+- [x] Hand-label it in the slot ground truth.
+- [x] Confirm the row counter agrees: 3/3 exact under both `--crop-mode panel` and
+      `--crop-mode fixed`, zero absolute error (`dual_row_panel.json`, `dual_row_fixed.json`).
+- [ ] Confirm the promoted production path agrees after item 1.
 
-One wrapped example is thin evidence for a claim about wrapped dialogs. A second one — ideally at a
-different resolution — is what turns "works on the case I found" into "works on wrapped dialogs".
+One wrapped example was thin evidence for a claim about wrapped dialogs. Together with the
+2048x921 phone pair, the three new captures turn "works on the case I found" into "works on
+wrapped dialogs".
 
 ---
 
