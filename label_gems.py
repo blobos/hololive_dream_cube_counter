@@ -11,6 +11,10 @@ This is a dev tool only: cube_counter.py never imports it. It needs just the
 detection stage (opencv + numpy + Pillow). EasyOCR is used only by
 --build-prefill, which records what the pipeline reads so you can diff it.
 
+Two-row dialogs (the 1920x1080 wrap) are recognised row by row, so each field's
+thumbnail is cut from the correct tile; single-row strips keep the production
+detection unchanged.
+
 Usage:
     python label_gems.py ~/Downloads/holocube
     python label_gems.py ~/Downloads/holocube --prefill ocr
@@ -95,6 +99,13 @@ def parse_value(text):
     return cc.parse_quantity(raw.replace(",", ""))
 
 
+def _slot_key(slot):
+    """JSON-safe slot key: an int for one row, ``"row:column"`` for wrapped rows."""
+    if isinstance(slot, tuple):
+        return f"{slot[0]}:{slot[1]}"
+    return str(slot)
+
+
 def pil_font(size):
     for path in _FONT_CANDIDATES:
         if os.path.exists(path):
@@ -164,8 +175,81 @@ def load_strip(path, crop=True):
     return img[t:b, l:r]
 
 
+def _analyse_rows(strip):
+    """Detect a wrapped dialog row by row; ``None`` when it is a single row.
+
+    The historical ``analyse`` assumes six equal columns in ONE strip, so on a
+    two-row panel crop every thumbnail lands in the wrong place. Reuse the
+    experiment counter's row-aware geometry (``row_counting``) to cut one strip
+    per quantity-pill row instead. The import is lazy: ``--export`` never pays
+    for it, and this stays a dev-tool path.
+    """
+    from experiments.experiment_scripts import row_counting
+
+    height, width = strip.shape[:2]
+    try:
+        analysis = row_counting.geometry_from_crop(
+            strip, crop_box=(0, 0, width, height), num_slots=cc.NUM_SLOTS
+        )
+        strips = row_counting.build_row_strips(strip, analysis, num_slots=cc.NUM_SLOTS)
+    except (ValueError, IndexError, cv2.error):
+        return None
+
+    occupied = [(entry["row"], column)
+                for entry in strips for column in entry["columns"]]
+    # A real wrap holds more than one row's worth of tiles. Anything at or below
+    # one row's count is a stray pill cluster, so keep the single-row behaviour.
+    if len(strips) < 2 or len(occupied) <= cc.NUM_SLOTS:
+        return None
+
+    pitch = float(analysis["geometry"]["pitch"])
+    slots, by_label, row_bands, unclassified = {}, {}, [], set()
+    for entry in strips:
+        left, gem_top, right, gem_bottom = entry["gem_box"]
+        gem_zone = strip[gem_top:gem_bottom, left:right]
+        if gem_zone.size == 0:
+            continue
+        masks = cc.apply_color_thresholds(gem_zone)
+        with contextlib.redirect_stdout(io.StringIO()):
+            row_slots = cc.detect_gems_by_grid(
+                masks, entry["columns"], num_slots=cc.NUM_SLOTS
+            )
+        for column in entry["columns"]:
+            if column not in row_slots:
+                unclassified.add((entry["row"], column))
+        for column, info in row_slots.items():
+            key = (entry["row"], column)
+            info["row"] = entry["row"]
+            info["column"] = column
+            info["thumb_box"] = (
+                int(left + column * pitch),
+                int(gem_top),
+                int(left + (column + 1) * pitch),
+                int(gem_bottom),
+            )
+            slots[key] = info
+            by_label.setdefault(info["label"], []).append(key)
+        row_bands.append((entry["row"], int(entry["box"][1]), int(entry["box"][3])))
+
+    # The orb is the final item in row-major order; it is the last occupied tile
+    # only when that tile has no confident gem colour.
+    last_tile = max(occupied) if occupied else None
+    orb = last_tile if last_tile in unclassified else None
+    return {"strip": strip, "occupied": occupied, "orb": orb, "slots": slots,
+            "by_label": by_label, "masks": None, "gems": occupied,
+            "row_aware": True, "row_bands": row_bands}
+
+
 def analyse(strip):
-    """Detection only (no OCR): which slots are occupied and what they look like."""
+    """Detection only (no OCR): which slots are occupied and what they look like.
+
+    Wrapped (two-row) strips take the row-aware path above; a single-row strip
+    keeps the original production detection exactly.
+    """
+    row_detection = _analyse_rows(strip)
+    if row_detection is not None:
+        return row_detection
+
     with contextlib.redirect_stdout(io.StringIO()):
         occupied = cc.find_occupied_slots(strip)
         gems = occupied
@@ -173,12 +257,18 @@ def analyse(strip):
         masks = cc.apply_color_thresholds(zone)
         slots = cc.detect_gems_by_grid(masks, gems)
 
+    slot_w = strip.shape[1] // cc.NUM_SLOTS
+    thumb_bottom = int(strip.shape[0] * cc.GEM_ZONE_BOTTOM_FRAC)
+    for i, info in slots.items():
+        info["thumb_box"] = (i * slot_w, 0, (i + 1) * slot_w, thumb_bottom)
+
     by_label = {}
     for i, info in sorted(slots.items()):
         by_label.setdefault(info["label"], []).append(i)
 
     return {"strip": strip, "occupied": occupied, "orb": None, "slots": slots,
-            "by_label": by_label, "masks": masks, "gems": gems}
+            "by_label": by_label, "masks": masks, "gems": gems,
+            "row_aware": False, "row_bands": [(0, 0, thumb_bottom)]}
 
 
 # =============================================================================
@@ -187,7 +277,7 @@ def analyse(strip):
 
 def render_strip(strip, detection, zoom=DEFAULT_ZOOM, show_pipeline=False,
                  thumb_size=(84, 66)):
-    """The strip, zoomed, with slot numbers drawn underneath the tile row."""
+    """The strip, zoomed, with slot numbers (or row:column tags) drawn on it."""
     h, w = strip.shape[:2]
     slot_w = w // cc.NUM_SLOTS
 
@@ -201,6 +291,22 @@ def render_strip(strip, detection, zoom=DEFAULT_ZOOM, show_pipeline=False,
         draw.line([(x, 0), (x, H)], fill=(90, 90, 105), width=1)
 
     font = pil_font(max(11, int(12 * zoom)))
+
+    if detection.get("row_aware"):
+        rows = detection.get("row_bands") or []
+        for index, (_row, top, _bottom) in enumerate(rows):
+            if index:
+                y = int(top * zoom)
+                draw.line([(0, y), (W, y)], fill=(90, 90, 105), width=1)
+        for (row, column), info in sorted(detection["slots"].items()):
+            x0, y0, _x1, _y1 = info["thumb_box"]
+            text = f"r{row}c{column}"
+            if show_pipeline:
+                text += f" {info['label']}"
+            draw.text((int(x0 * zoom) + 2, int(y0 * zoom) + 1), text, font=font,
+                      fill=(245, 245, 250), stroke_width=2, stroke_fill=(35, 35, 50))
+        return pil
+
     for i in range(cc.NUM_SLOTS):
         info = detection["slots"].get(i)
         if info is not None and show_pipeline:
@@ -218,6 +324,19 @@ def slot_thumbnail(strip, slot, size=THUMB_SIZE):
     h, w = strip.shape[:2]
     slot_w = w // cc.NUM_SLOTS
     tile = strip[:int(h * cc.GEM_ZONE_BOTTOM_FRAC), slot * slot_w:(slot + 1) * slot_w]
+    pil = Image.fromarray(cv2.cvtColor(tile, cv2.COLOR_BGR2RGB))
+    return pil.resize(size, Image.LANCZOS)
+
+
+def slot_thumbnail_box(strip, box, size=THUMB_SIZE):
+    """The gem tile at an explicit ``(left, top, right, bottom)`` box."""
+    height, width = strip.shape[:2]
+    left, top, right, bottom = (int(value) for value in box)
+    left, right = max(left, 0), min(right, width)
+    top, bottom = max(top, 0), min(bottom, height)
+    if right <= left or bottom <= top:
+        return placeholder_thumbnail(size)
+    tile = strip[top:bottom, left:right]
     pil = Image.fromarray(cv2.cvtColor(tile, cv2.COLOR_BGR2RGB))
     return pil.resize(size, Image.LANCZOS)
 
@@ -484,8 +603,13 @@ class LabelApp(tk.Tk):
         strip = self.detection["strip"]
         self._thumbs = []
         for label in LABELS:
-            slots = self.detection["by_label"].get(label) or []
-            pil = slot_thumbnail(strip, slots[0]) if slots else placeholder_thumbnail()
+            keys = self.detection["by_label"].get(label) or []
+            if keys:
+                box = self.detection["slots"][keys[0]].get("thumb_box")
+                pil = (slot_thumbnail_box(strip, box) if box
+                       else slot_thumbnail(strip, keys[0]))
+            else:
+                pil = placeholder_thumbnail()
             photo = ImageTk.PhotoImage(pil)
             self._thumbs.append(photo)
             self.fields[label]["thumb"].configure(image=photo)
@@ -551,9 +675,10 @@ class LabelApp(tk.Tk):
         rec["values"] = values
         rec["reviewed"] = True
         rec["skipped"] = False
-        rec["detected"] = {str(i): info["label"]
+        rec["detected"] = {_slot_key(i): info["label"]
                            for i, info in self.detection["slots"].items()}
-        rec["orb_slot"] = self.detection["orb"]
+        rec["orb_slot"] = (_slot_key(self.detection["orb"])
+                           if self.detection.get("orb") is not None else None)
         rec.pop("draft", None)
         self.save()
         return True
