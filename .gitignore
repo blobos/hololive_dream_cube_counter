@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 debug_output/
 debug_one/
+experiments/experiment_files/debug/
+experiments/experiment_files/debug_segmentation/
 temp/
 experiments/experiment_files/color_experiment_inputs/
 experiments/experiment_files/cropped_output/
@@ -16,4 +18,6 @@ experiments/experiment_files/test_input/
 labels.json
 labels.ocr_prefill.json
 *.7z
-paper/
+# Reference PDFs are large (~58 MB) and are not redistributed.
+paper/references/**/pdf/
+paper/references/**/*.pdf
