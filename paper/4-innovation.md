@@ -33,8 +33,8 @@ flowchart TB
     S3 --> S4["stage 4 · OCR, parse, sum"]
     S4 --> OUT["inventory"]
 
-    M3["M3 · panel extent<br/>sample dialog fill, grow the largest matching region"]
-    M2["M2 · pill capsules<br/>bright, low-saturation, uniform size, grouped into rows"]
+    M3["M3 · panel extent<br/>sample panel fill, grow the largest matching region"]
+    M2["M2 · quantity pills<br/>bright, low-saturation, uniform size, grouped into rows"]
     M1["M1 · pill white point<br/>median bright pill color, one gain per channel"]
 
     M3 ==>|supplies the panel| S1
@@ -50,22 +50,22 @@ fallback.*
 
 ## 4.2 Pill-referenced white balance (color cast)
 
-**The assumed constant.** One hue, saturation and value (HSV) interval per gem color, each stating by
-hand where a gem's color lands under one illumination.
+**The assumed constant.** One hue, saturation and value (HSV) interval per cube color, each stating by
+hand where a cube's color lands under one illumination.
 
-**What is measured instead.** A per-channel gain derived from the *pill band*, the pale capsule on
+**What is measured instead.** A per-channel gain derived from the *pill band*, the light strip on
 which the game prints each quantity, since every image contains that near-neutral surface by
 construction.
 
 **How it is obtained.** Figure 9 states the procedure. The one design point it does not make explicit is
 that the gains are applied before any HSV comparison, so occupancy and color detection both act on
-corrected values; Figure 8 shows the gems separating once they are.
+corrected values; Figure 8 shows the cubes separating once they are.
 
 ![A yellow-filtered dialog crop before and after pill-referenced white balance](figures/fig08-color-cast-before-after.png)
 
 *Figure 8. Pill-referenced white balance applied to one yellow-filtered dialog. Left: the
-unmodified crop, where the cast shifts the panel fill and every gem hue. Right: the same crop
-after per-channel gains measured from the pale pill band are applied, with pixels that clipped
+unmodified crop, where the cast shifts the panel fill and every cube hue. Right: the same crop
+after per-channel gains measured from the pill band are applied, with pixels that clipped
 during correction marked in red.*
 
 **Why the replacement is principled.** A white balance estimates the illumination: an observed pixel
@@ -115,7 +115,7 @@ steps 4 to 5 apply the gains, and step 6 returns a measured crop.*
 ## 4.3 Pill-row-derived geometry (layout)
 
 **The assumed constant.** One row of six equal-width slots at fixed fractions of the crop height,
-defining the bands searched for pills and for gem tiles.
+defining the bands searched for pills and for cube tiles.
 
 **What is measured instead.** The row count, each row's baseline, and the slot pitch between
 adjacent slot centers.
@@ -123,7 +123,7 @@ adjacent slot centers.
 **How it is obtained.** Pills are found as bright, low-saturation capsules of near-uniform width and
 height, separating them from text fragments and the larger currency pills, and grouped into rows by
 their top edge. Each row's pills give its baseline and occupied columns, and the fullest row gives the
-pitch; tile height is a fraction of that pitch, so each row's gem window sits above its own pills. Six
+pitch; tile height is a fraction of that pitch, so each row's cube window sits above its own pills. Six
 columns are kept as a property of the dialog, so what is measured is where each sits and how many rows
 the dialog uses.
 
@@ -133,22 +133,22 @@ the same evidence read across the dialog, so no second detector or layout model 
 count becomes measured rather than declared, which is what makes a wrapped dialog countable, and a
 pill outside the column count is reported rather than dropped, so a geometry error stays visible.
 
-![A wrapped two-row resource dialog](figures/fig10-dual-row-dialog.png)
+![A wrapped dual-row resource dialog](figures/fig10-dual-row-dialog.png)
 
 *Figure 10. A dialog that wraps onto a second row. The baseline's fixed single-row grid can only
-cover the first row; pill-row-derived geometry measures both baselines separately, so the gems on
+cover the first row; pill-row-derived geometry measures both baselines separately, so the cubes on
 the second row are counted too.*
 
 ## 4.4 Panel-relative auto-crop (resolution and placement)
 
 **The assumed constant.** A fixed pixel rectangle in a 1920×1080 frame.
 
-**What is measured instead.** The dialog panel's extent, with the item crop
+**What is measured instead.** The dialog panel's extent, with the slot crop
 derived inside it.
 
-**How it is obtained.** The dialog fill is sampled at the image center, and the largest connected
+**How it is obtained.** The panel fill is sampled at the image center, and the largest connected
 region within a color tolerance of that sample is grown and closed into a panel mask. Pill detection
-then runs inside the panel, the item grid is measured from those pills, and the crop is clamped to the
+then runs inside the panel, the slot grid is measured from those pills, and the crop is clamped to the
 panel bounds, so a crop relative to the panel survives a shifted or resized one. Figures 11 and 12 show
 the measurement and its product on one phone capture, held at a resolution and aspect ratio the 1080p
 constants were never set for.
@@ -156,18 +156,18 @@ constants were never set for.
 ![A phone screenshot with the detected dialog panel outlined](figures/fig11-panel-overlay.png)
 
 *Figure 11. A 2048×921 phone capture with the detected dialog panel outlined and the measured pill
-boxes marked inside it. The panel and the item grid are measured from this image, not taken from the
+boxes marked inside it. The panel and the slot grid are measured from this image, not taken from the
 1080p constants.*
 
-![The item crop derived from the measured panel](figures/fig12-panel-crop.jpeg)
+![The slot crop derived from the measured panel](figures/fig12-panel-crop.jpeg)
 
-*Figure 12. The item crop derived from the panel measured in Figure 11. Both rows of the dialog are
+*Figure 12. The slot crop derived from the panel measured in Figure 11. Both rows of the dialog are
 retained, and the crop is bounded by the panel rather than by a fixed rectangle in the original
 frame.*
 
 **Why the replacement is principled.** The frame coordinates were always a proxy for the panel the
 game draws, so measuring it removes the indirection. The panel test compares against the image's own
-sampled fill rather than a fixed color value, so it survives the same cast that broke the color masks,
+sampled fill rather than a fixed color value, so it survives the same cast that broke the HSV masks,
 and the panel bounds bound the crop, so a pill measured outside them signals a detection error rather
 than a layout variant.
 
@@ -184,8 +184,8 @@ and why the evidence stays with the recorded cohorts.
 
 The three map one to one onto the difficulty axes, and they are exactly the baseline constants that
 encode something about the capture rather than about the objects counted. The thresholds that remain,
-the per-color intervals, the minimum slot coverage, dominance over the runner-up and the size cutoff,
-describe gems, not captures: an interval chosen once from evidence is still a constant, whereas these
+the per-color intervals, the minimum slot-percentage, dominance over the runner-up and the size cutoff,
+describe cubes, not captures: an interval chosen once from evidence is still a constant, whereas these
 three are re-derived every run, and that exhausts the constants of this kind.
 
 ## 4.6 What the design produced

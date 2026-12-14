@@ -19,7 +19,7 @@ of magnitude. Designs that cut before they classify, Tesseract being the standar
 six; a tight one clips a glyph, and a truncated five can read as a three. No recognizer repairs this,
 because the information was discarded first.
 
-**Color cast.** A display filter shifts every pixel's hue, and a gem is called yellow by testing its
+**Color cast.** A display filter shifts every pixel's hue, and a cube is called yellow by testing its
 hue against a range, so a shifted frame moves it out of that range or into a neighboring one. Reading
 and classification share that dependence, so one cast breaks both: a reader can be right on the
 characters yet wrong on the inventory because the label is wrong.
@@ -29,39 +29,40 @@ size and aspect ratio, so no coordinate measured on one capture transfers to ano
 
 **Compounding and silent failure.** The output is a total, not per-slot answers a human would check,
 so a misread quantity announces nothing: no flag, only a slightly different number in a sum. The
-end-to-end inventory score is therefore the right measure, and a reader can be right on the characters
-yet wrong on the answer by filing `4.1K` under the wrong gem.
+exact inventory score is therefore the right measure, and a reader can be right on the characters
+yet wrong on the answer by filing `4.1K` under the wrong cube.
 
 ## 3.2 Input and output
 
 An instance is a 1920×1080 screenshot of the in-game resource dialog, or a folder of them. A dialog
-shows at most six slots in one row; a slot holds a gem, identified by color and size, or the orb, a
-non-gem item. Each occupied slot prints its quantity on a pale capsule, the *pill band*.
+shows at most six slots in one row; a slot holds a cube, identified by color and size, or the orb, a
+non-cube item. Each occupied slot prints its quantity in a *quantity pill*, the light capsule whose
+visible surface is the *pill band*.
 
-![A resource dialog with six gem slots, gem icons and pale quantity pills](figures/fig04-input-dialog.png)
+![A resource dialog with six cube slots, cube icons and quantity pills](figures/fig04-input-dialog.png)
 
-*Figure 4. One input as the counter receives it: the in-game resource dialog with gem icons in
-rounded tiles and, beneath each, the pale pill on which the quantity is printed. The orb, a
-non-gem item, occupies one slot here, and the dialog wraps onto a second row.*
+*Figure 4. One input as the counter receives it: the in-game resource dialog with cube icons in
+rounded tiles and, beneath each, the pill band on which the quantity is printed. The orb, a
+non-cube item, occupies one slot here, and the dialog wraps onto a second row.*
 
-The output is an *inventory*, a mapping from label to quantity, where a label pairs a gem color with a
+The output is an *inventory*, a mapping from label to quantity, where a label pairs a cube color with a
 size; absent labels are omitted and a folder total sums by label.
 
 ## 3.3 Assumptions
 
 The baseline holds only under these assumptions: a fixed crop; one row of six equal-width slots; pill
-occupancy, where a slot is occupied exactly when its pill band is present; HSV separability of gem
-color; and shape sizing, where small and big gems differ enough for one cutoff to separate them.
+occupancy, where a slot is occupied exactly when its pill band is present; HSV separability of cube
+color; and shape sizing, where small and big cubes differ enough for one cutoff to separate them.
 
 ## 3.4 Steps
 
 1. **Crop and split.** The crop box isolates the dialog and divides into six equal-width slots.
 2. **Occupancy.** A slot is occupied when most of its pill band is light and low-saturation, which
    admits the orb without presuming which slots are empty.
-3. **Color and size.** Each occupied slot is compared with one HSV mask per gem color; the dominant
+3. **Color and size.** Each occupied slot is compared with one HSV mask per cube color; the dominant
    color wins, and a slot with none is dropped. Size comes from *solidity*, a blob's area over its
    convex hull's.
-4. **OCR.** The quantity band is cropped, trimmed, upscaled, normalized to grayscale and passed to
+4. **OCR.** The pill band is cropped, trimmed, upscaled, normalized to grayscale and passed to
    EasyOCR, with detection first and a recognition-only fallback.
 5. **Parse and sum.** A trailing K, M or B expands to thousands, millions or billions, and quantities
    accumulate per label.
@@ -81,14 +82,14 @@ flowchart LR
 
 ![Stages of the baseline pipeline on a single dialog](figures/fig06-baseline-stages.png)
 
-*Figure 6. The baseline pipeline on one dialog, panel by panel: the crop and slot grid, the color
-masks for each gem color, the per-slot threshold signals that decide occupancy and color, the tiles
-whose outlines feed the solidity test, and the quantity crops and raw readings at the OCR stage.*
+*Figure 6. The baseline pipeline on one dialog, panel by panel: the crop and slot grid, the HSV
+masks for each cube color, the per-slot threshold signals that decide occupancy and color, the tiles
+whose outlines feed the solidity test, and the pill-band crops and raw readings at the OCR stage.*
 
 ## 3.5 Optional extensions
 
 Three modes exist, off by default and outside the baseline path: panel-relative auto-crop, row-aware
-counting, and pill-neutral calibration.
+counting, and pill-referenced white balance.
 
 ## 3.6 Limits
 

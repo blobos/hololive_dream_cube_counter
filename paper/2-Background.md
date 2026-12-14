@@ -2,21 +2,22 @@
 
 ## 2.1 What OCR has to do
 
-Each OCR input is a cropped slot strip: one gem icon above a pale quantity pill that prints how many
+Each OCR input is a cropped slot strip: one cube icon above a quantity pill that prints how many
 cubes the slot holds. The stage returns that text, `1`, `1000`, `1.1K` or `4.1K`, which a later step
 converts into an integer.
 
 OCR splits into *detection* (where the text is), *recognition* (which characters) and *decoding*
 (how per-position scores become one string); Figure 3 adds parsing.
 
-An *exact inventory score* mixes detection, color classification and reading, while a *slot-text
-score* isolates the reader: reading `1000` where the pill says `1K` passes the second and fails the
+Two scores are reported. The *exact inventory score* is the whole-image inventory match, so it mixes
+detection, color classification and reading; the *slot-text score* is the string read from one pill,
+and so isolates the reader: reading `1000` where the pill says `1K` passes the second and fails the
 first. Pill text admits only digits, a decimal point and `K`, so a whitelist is safe, and `I` or `l`
 cannot be reported where only `1` is legal.
 
 ```mermaid
 flowchart TB
-    IN["slot strip<br/>gem icon + quantity pill"] --> D["detection<br/>where is the text?<br/>locate the pill or its text box"]
+    IN["slot strip<br/>cube icon + quantity pill"] --> D["detection<br/>where is the text?<br/>locate the pill or its text box"]
     D --> R["recognition<br/>what characters?<br/>one score per position"]
     R --> DEC["decoding<br/>how do the scores become one string?<br/>1.1K"]
     DEC --> P["parsing<br/>how does that string become a number?<br/>1.1K becomes 1100"]
@@ -136,11 +137,11 @@ fourth family (Smith, 2007). Table 1 covers all four.
 
 ## 2.5 Beyond the three OCR reader families
 
-Two further approaches answer the gem question rather than the quantity question, so neither is a
+Two further approaches answer the cube question rather than the quantity question, so neither is a
 fourth reader family. A dual-encoder contrastive model (CLIP) embeds an image and a text prompt into
 one space so matching pairs land close (Radford et al., 2021); because a label can be supplied at
-inference, the eight gem labels could be described rather than learned, though it must rank the
-candidates given and so cannot report that no gem is present. Semantic segmentation
+inference, the eight cube labels could be described rather than learned, though it must rank the
+candidates given and so cannot report that no cube is present. Semantic segmentation
 (FCN, DeepLabV3) gives a mask rather than a string (Long et al., 2015; Chen et al., 2017) and could
 replace the hand-written HSV masks, though its vocabulary is fixed and the COCO-pretrained models
-here lack a gem class.
+here lack a cube class.
