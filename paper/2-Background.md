@@ -14,20 +14,13 @@ score* isolates the reader: reading `1000` where the pill says `1K` passes the s
 first. Pill text admits only digits, a decimal point and `K`, so a whitelist is safe, and `I` or `l`
 cannot be reported where only `1` is legal.
 
-```text
-slot strip (gem icon + quantity pill)
-        |
-        v
-   DETECTION   -> where is the text?   (locate the pill / text box)
-        |
-        v
-  RECOGNITION  -> what characters?    (one score per position)
-        |
-        v
-   DECODING    -> one string           ("1.1K")
-        |
-        v
-    PARSING    -> one integer          (1100) -> inventory
+```mermaid
+flowchart TB
+    IN["slot strip<br/>gem icon + quantity pill"] --> D["detection<br/>where is the text?<br/>locate the pill or its text box"]
+    D --> R["recognition<br/>what characters?<br/>one score per position"]
+    R --> DEC["decoding<br/>how do the scores become one string?<br/>1.1K"]
+    DEC --> P["parsing<br/>how does that string become a number?<br/>1.1K becomes 1100"]
+    P --> OUT["inventory"]
 ```
 
 *Figure 3. The OCR stage, separated into detection, recognition, decoding and parsing.*
