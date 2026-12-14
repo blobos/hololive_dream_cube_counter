@@ -15,7 +15,15 @@ pill-neutral color normalization as optional modes (see the [baseline
 configuration](../README.md) and [experiment history](./cube_counter_experiments.md)). Evaluation uses
 human-verified, per-image inventory labels: exact inventory accuracy is the proportion of images whose
 predicted inventory equals ground truth, and reports also track mismatched labels and absolute quantity
-error. Only the unfiltered set has slot-text labels.
+error. Only the unfiltered set has slot-text labels. Figures 17 and 17b show the labeling tool.
+
+![A labeling window titled Gem ground truth, showing six gem slots with quantity pills, a second row of 540, 50 and an orb at 281, and a form mapping each gem color and size to an entered value](figures/fig05-gem-ground-truth-labeller.png)
+
+*Figure 17. The labeler records each slot, the orb on a wrapped second row, and a value per gem color and size.*
+
+![The same labeling window with slots addressed r0c0 to r0c5, r1c0 and r1c1, and all eight gem fields filled with matching icon thumbnails](figures/fig05b-gem-labeller-row-addressing.png)
+
+*Figure 17b. The same labeler row-addressed, with r0c0–r0c5 and r1c0–r1c1 and all eight gem fields filled.*
 
 In the cross-cohort matrix below, yellow-filter runs use pill-neutral normalization, phone runs use
 panel crops, and dual-row runs use fixed crops with row-aware counting, so aggregates are descriptive
