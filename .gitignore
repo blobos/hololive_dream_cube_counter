@@ -21,3 +21,4 @@ labels.ocr_prefill.json
 # Reference PDFs are large (~58 MB) and are not redistributed.
 paper/references/**/pdf/
 paper/references/**/*.pdf
+paper/
