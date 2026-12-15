@@ -223,9 +223,9 @@ def export_hsv_pseudo_masks(samples, out_dir):
             o_r = cv2.resize(overlay, (w, h))
             strip = np.hstack([t_r, m_r, o_r])
             label = f"{meta['colour']} {meta['hsv_size']} (sol={meta['hsv_solidity']:.2f})"
-            cv2.rectangle(strip, (0, 0), (strip.shape[1], 20), (20, 20, 20), -1)
-            cv2.putText(strip, label, (6, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
-            preview_panels.append(strip)
+            header = np.full((22, strip.shape[1], 3), 20, dtype=np.uint8)
+            cv2.putText(header, label, (6, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
+            preview_panels.append(np.vstack([header, strip]))
 
     if preview_panels:
         cols = 2
