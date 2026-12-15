@@ -61,6 +61,18 @@ def score_inventory(prediction, ground_truth):
     }
 
 
+def execution_metrics(started_wall, started_cpu):
+    elapsed = time.perf_counter() - started_wall
+    cpu_seconds = time.process_time() - started_cpu
+    return {
+        "elapsed_seconds": round(elapsed, 3),
+        "cpu_seconds": round(cpu_seconds, 3),
+        "average_cpu_utilization_pct": (
+            round(cpu_seconds / elapsed * 100, 1) if elapsed else None
+        ),
+    }
+
+
 def scale_crop_box(crop_box, image_size, reference_size=(1920, 1080)):
     """Scale a reference crop to an image's (width, height), clipping to bounds."""
     width, height = image_size
@@ -524,6 +536,7 @@ def run_experiment(options):
         )
 
     started = time.perf_counter()
+    cpu_started = time.process_time()
     recognizer = build_recognizer(options)
     preprocessor = build_preprocessor(options)
     row_aware = getattr(options, "row_aware", False)
@@ -584,7 +597,7 @@ def run_experiment(options):
         "absolute_error": sum(
             result["score"]["absolute_error"] for result in results
         ),
-        "elapsed_seconds": round(time.perf_counter() - started, 3),
+        **execution_metrics(started, cpu_started),
     }
     return {
         "options": {
@@ -627,6 +640,7 @@ def run_ocr_only(options):
 
     limit = getattr(options, "limit", 0) or 0
     started = time.perf_counter()
+    cpu_started = time.process_time()
     recognizer = build_recognizer(options, with_confidence=True)
     preprocessor = build_preprocessor(options)
     results = []
@@ -677,14 +691,14 @@ def run_ocr_only(options):
         })
 
     ocr_summary, failures = ocr_scoring.score_ocr_slots(results, slot_ground_truth)
-    elapsed = round(time.perf_counter() - started, 3)
+    execution = execution_metrics(started, cpu_started)
     summary = {
         "images": len(results),
         "skipped_unreviewed": skipped_unreviewed,
         **ocr_summary,
-        "elapsed_seconds": elapsed,
+        **execution,
         "seconds_per_slot": (
-            round(elapsed / ocr_summary["scored_slots"], 4)
+            round(execution["elapsed_seconds"] / ocr_summary["scored_slots"], 4)
             if ocr_summary["scored_slots"] else None
         ),
     }

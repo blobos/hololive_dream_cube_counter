@@ -1,3 +1,4 @@
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -98,6 +99,87 @@ def test_scan_strip_uses_the_columns_it_is_given(monkeypatch):
     assert scan["slots"] == {}
 
 
+def test_read_quantities_passes_engine_and_preprocessor(monkeypatch):
+    seen = {}
+    recognizer = object()
+    preprocessor = object()
+
+    def fake_ocr_slot_quantity(strip, slot_index, **kwargs):
+        seen.update(strip=strip, slot_index=slot_index, **kwargs)
+        return 12, "12", np.zeros((5, 5), dtype=np.uint8)
+
+    monkeypatch.setattr(debug_one.cc, "ocr_slot_quantity", fake_ocr_slot_quantity)
+    scan = {"strip": np.zeros((10, 60, 3), dtype=np.uint8), "slots": {2: {}}}
+
+    quantities = debug_one.read_quantities(
+        scan, recognizer=recognizer, preprocessor=preprocessor
+    )
+
+    assert quantities[2][:2] == (12, "12")
+    assert seen["slot_index"] == 2
+    assert seen["ocr_recognizer"] is recognizer
+    assert seen["ocr_preprocessor"] is preprocessor
+
+
+def test_build_ocr_adapter_reuses_experiment_engine_factories(monkeypatch):
+    seen = {}
+    recognizer, preprocessor = object(), object()
+
+    def build_recognizer(options):
+        seen["recognizer_options"] = options
+        return recognizer
+
+    def build_preprocessor(options):
+        seen["preprocessor_options"] = options
+        return preprocessor
+
+    monkeypatch.setattr(
+        debug_one.run_counter_experiments, "build_recognizer", build_recognizer
+    )
+    monkeypatch.setattr(
+        debug_one.run_counter_experiments, "build_preprocessor",
+        build_preprocessor,
+    )
+
+    actual_recognizer, actual_preprocessor = debug_one.build_ocr_adapter(
+        "rapidocr", "tight"
+    )
+
+    assert actual_recognizer is recognizer
+    assert actual_preprocessor is preprocessor
+    assert seen["recognizer_options"].engine == "rapidocr"
+    assert seen["preprocessor_options"].preprocess == "tight"
+
+
+def test_load_row_strips_uses_requested_fixed_geometry(tmp_path, monkeypatch):
+    image_path = tmp_path / "wrapped.png"
+    assert cv2.imwrite(
+        str(image_path), np.zeros((100, 600, 3), dtype=np.uint8)
+    )
+    expected = {"crop_box": (1, 2, 500, 90)}
+    seen = {}
+    strips = [{"row": 0, "strip": np.zeros((10, 600, 3), dtype=np.uint8)}]
+    monkeypatch.setattr(
+        debug_one.row_counting, "_locate_items",
+        lambda image, slots, mode, box: seen.update(
+            image=image, slots=slots, mode=mode, box=box
+        ) or expected,
+    )
+    monkeypatch.setattr(
+        debug_one.row_counting, "build_row_strips",
+        lambda _image, analysis: strips if analysis is expected else [],
+    )
+
+    analysis, result = debug_one.load_row_strips(
+        image_path, crop_mode="fixed", crop_box=(1, 2, 500, 90)
+    )
+
+    assert analysis is expected
+    assert result is strips
+    assert seen["mode"] == "fixed"
+    assert seen["box"] == (1, 2, 500, 90)
+
+
 def test_debug_row_aware_image_writes_one_folder_per_row(tmp_path, monkeypatch):
     strip = np.full((140, 780, 3), 60, dtype=np.uint8)
     masks = {name: np.zeros((98, 780), np.uint8)
@@ -114,8 +196,10 @@ def test_debug_row_aware_image_writes_one_folder_per_row(tmp_path, monkeypatch):
 
     monkeypatch.setattr(
         debug_one, "load_row_strips",
-        lambda _path: ({"panel": (0, 0, 1, 1)},
-                       [row_entry(0, [0, 1, 2]), row_entry(1, [0])]),
+        lambda _path, **_kwargs: (
+            {"panel": (0, 0, 1, 1)},
+            [row_entry(0, [0, 1, 2]), row_entry(1, [0])],
+        ),
     )
     monkeypatch.setattr(debug_one, "scan_strip", fake_scan_strip)
 
@@ -127,3 +211,25 @@ def test_debug_row_aware_image_writes_one_folder_per_row(tmp_path, monkeypatch):
     for row in report["rows"]:
         assert (row["out"] / "01_strip.png").exists()
         assert (row["out"] / "07_contact_sheet.png").exists()
+
+
+def test_main_reports_fixed_geometry_without_assuming_panel_key(
+    tmp_path, monkeypatch, capsys
+):
+    image_path = tmp_path / "dialog.png"
+    image_path.touch()
+    analysis = {
+        "crop_box": (1, 2, 500, 90),
+        "rows": [[], []],
+        "geometry": {"pitch": 130.0},
+    }
+    monkeypatch.setattr(debug_one, "build_ocr_adapter", lambda *_args: (None, None))
+    monkeypatch.setattr(
+        debug_one,
+        "debug_row_aware_image",
+        lambda *_args, **_kwargs: {"analysis": analysis, "rows": []},
+    )
+
+    debug_one.main([str(image_path), "--row-aware", "--crop-mode", "fixed"])
+
+    assert "crop (1, 2, 500, 90)" in capsys.readouterr().out

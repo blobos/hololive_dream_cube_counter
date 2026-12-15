@@ -167,6 +167,27 @@ def get_rapidocr_engine():
     return _engines["rapidocr"]
 
 
+def get_rapidocr_rec_engine():
+    """Returns a RapidOCR instance configured for recognition only.
+
+    Uses a separate cache entry from :func:`get_rapidocr_engine` so neither the
+    PP-OCRv6 detector nor the angle classifier is loaded or mutated across
+    cells.
+    """
+    if "rapidocr-rec" not in _engines:
+        from rapidocr import RapidOCR
+
+        _engines["rapidocr-rec"] = RapidOCR(
+            params={
+                "Global.log_level": "error",
+                "Global.use_det": False,
+                "Global.use_cls": False,
+                "Global.use_rec": True,
+            }
+        )
+    return _engines["rapidocr-rec"]
+
+
 def build_rapidocr_recognizer(with_confidence=False):
     def read(image):
         engine = get_rapidocr_engine()
@@ -176,6 +197,61 @@ def build_rapidocr_recognizer(with_confidence=False):
             return text, _mean_confidence(getattr(output, "scores", None))
         output = engine(image, use_det=False, use_cls=False, use_rec=True)
         return _rapidocr_text(output), _mean_confidence(getattr(output, "scores", None))
+
+    if not with_confidence:
+        return lambda image: read(image)[0]
+
+    def recognize(image):
+        return read(image)
+
+    return recognize
+
+
+def build_rapidocr_rec_recognizer(with_confidence=False):
+    """Recognition-only RapidOCR reader (PP-OCRv6 rec only; det and cls off)."""
+
+    def read(image):
+        engine = get_rapidocr_rec_engine()
+        output = engine(image, use_det=False, use_cls=False, use_rec=True)
+        return _rapidocr_text(output), _mean_confidence(getattr(output, "scores", None))
+
+    if not with_confidence:
+        return lambda image: read(image)[0]
+
+    def recognize(image):
+        return read(image)
+
+    return recognize
+
+
+def get_easyocr_rec_reader():
+    """Returns an EasyOCR reader with CRAFT text detection disabled."""
+    if "easyocr-rec" not in _engines:
+        import easyocr
+        import cube_counter as cc
+
+        _engines["easyocr-rec"] = easyocr.Reader(
+            ["en"], gpu=cc.USE_GPU, detector=False
+        )
+    return _engines["easyocr-rec"]
+
+
+def build_easyocr_rec_recognizer(with_confidence=False):
+    """Recognition-only EasyOCR reader (CRNN + CTC only; CRAFT detector off)."""
+
+    def read(image):
+        import cube_counter as cc
+
+        reader = get_easyocr_rec_reader()
+        rgb = ensure_rgb(image)
+        results = reader.recognize(
+            rgb,
+            allowlist=cc.OCR_ALLOWLIST,
+            detail=1,
+        )
+        text = clean_engine_text("".join(item[1] for item in results))
+        confidence = _mean_confidence(item[2] for item in results)
+        return text, confidence
 
     if not with_confidence:
         return lambda image: read(image)[0]
@@ -294,7 +370,9 @@ def build_smoldocling_recognizer(prompt=SMOLDOCLING_PROMPT,
 
 
 ENGINE_FACTORIES = {
+    "easyocr-rec": build_easyocr_rec_recognizer,
     "rapidocr": build_rapidocr_recognizer,
+    "rapidocr-rec": build_rapidocr_rec_recognizer,
     "onnxtr": build_onnxtr_recognizer,
     "smoldocling": build_smoldocling_recognizer,
 }

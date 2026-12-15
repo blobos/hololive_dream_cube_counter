@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Debug one screenshot through every stage of the counter
+Debug one screenshot through every stage of the counter and OCR
 =======================================================
 Writes one PNG per stage plus a single contact sheet, and prints the per-slot
 table the pipeline decided from. Use it when a number is wrong to tell at a
@@ -12,7 +12,8 @@ Usage:
     python debug_one.py ~/Downloads/holocube            # every image in a folder
     python debug_one.py shot.png --no-ocr               # skip EasyOCR (fast)
     python debug_one.py strip.png --no-crop --zoom 1.4
-    python debug_one.py dialog.jpeg --row-aware          # multi-row dialog
+    python debug_one.py dialog.jpeg --row-aware --engine rapidocr
+    python debug_one.py strip.png --no-crop --engine onnxtr --preprocess tight
 
 Output, in debug_one/<image name>/:
     00_normalization.png  optional: original vs corrected, clipped pixels in red
@@ -20,12 +21,12 @@ Output, in debug_one/<image name>/:
     02_masks.png        the four colour masks
     03_occupancy.png    colour % and pill-light % per slot, heat coloured
     04_tiles.png        detected tiles with the contour used for solidity
-    05_ocr_crops.png    exactly what EasyOCR is given, per slot
+    05_ocr_crops.png    exactly what the selected OCR engine is given
     06_ocr.png          raw OCR text -> parsed quantity
     07_contact_sheet.png  everything above, stacked
 
-With --row-aware the panel is located automatically and every quantity-pill row
-is debugged separately, into debug_one/<image name>/row0/, row1/, ...
+With --row-aware every quantity-pill row is debugged separately, into
+debug_one/<image name>/row0/, row1/, ...
 """
 
 from __future__ import annotations
@@ -40,7 +41,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import cube_counter as cc
-from experiments.experiment_scripts import panel_detection, row_counting
+from experiments.experiment_scripts import row_counting, run_counter_experiments
 from experiments.experiment_scripts.color_normalization import normalize_from_pill_band
 
 
@@ -115,10 +116,18 @@ def save(img, path):
 # THE DETECTION HALF, LAID OUT FOR EYES
 # =============================================================================
 
-def load_strip(path, crop=True):
+def load_strip(path, crop=True, crop_mode=None, crop_box=cc.CROP_BOX):
     img = cv2.imread(str(path))
     if img is None:
         raise FileNotFoundError(f"Could not read {path}")
+    if crop_mode is not None:
+        box = run_counter_experiments.resolve_crop_box(
+            path, crop_mode, crop_box
+        )
+        if box is None:
+            return img
+        left, top, right, bottom = box
+        return img[top:bottom, left:right]
     if not crop:
         return img
     l, t, r, b = cc.CROP_BOX
@@ -182,18 +191,26 @@ def scan_strip(strip, color_normalization="none", columns=None):
     return scan
 
 
-def scan_image(path, crop=True, color_normalization="none"):
+def scan_image(path, crop=True, color_normalization="none", crop_mode=None,
+               crop_box=cc.CROP_BOX):
     """Runs the detection half of count_gems() and keeps every intermediate."""
-    return scan_strip(load_strip(path, crop),
+    strip = (
+        load_strip(path, crop)
+        if crop_mode is None
+        else load_strip(path, crop_mode=crop_mode, crop_box=crop_box)
+    )
+    return scan_strip(strip,
                       color_normalization=color_normalization)
 
 
-def load_row_strips(path):
-    """Locate the dialog panel and cut one strip per quantity-pill row."""
+def load_row_strips(path, crop_mode="panel", crop_box=cc.CROP_BOX):
+    """Locate item rows using the selected geometry provider."""
     img = cv2.imread(str(path))
     if img is None:
         raise FileNotFoundError(f"Could not read {path}")
-    analysis = panel_detection.locate_items(img)
+    analysis = row_counting._locate_items(
+        img, cc.NUM_SLOTS, crop_mode, crop_box
+    )
     return analysis, row_counting.build_row_strips(img, analysis)
 
 
@@ -378,8 +395,8 @@ def grid(images, cols=2, gap=8, bg=(246, 246, 250)):
     return out
 
 
-def stage_ocr_crops(scan, ocr, scale=0.55):
-    """Exactly the pixels EasyOCR is handed, one panel per slot."""
+def stage_ocr_crops(scan, ocr, scale=0.55, engine="EasyOCR"):
+    """Exactly the pixels the selected OCR engine is handed."""
     strip = scan["strip"]
     h, w = strip.shape[:2]
     panels = []
@@ -459,14 +476,15 @@ def print_table(scan, ocr):
 # DRIVER
 # =============================================================================
 
-def standard_stages(scan, ocr, zoom=1.0):
+def standard_stages(scan, ocr, zoom=1.0, engine="EasyOCR"):
     """The 01..06 stage images for one strip, in publication order."""
     return [
         ("01_strip.png", "1. crop + slot grid + zone cuts", stage_strip(scan, zoom)),
         ("02_masks.png", "2. colour masks (gem zone only)", stage_masks(scan)),
         ("03_occupancy.png", "3. per-slot signal (threshold check)", stage_occupancy(scan)),
         ("04_tiles.png", "4. tiles + contour used for solidity", stage_tiles(scan)),
-        ("05_ocr_crops.png", "5. what EasyOCR is given", stage_ocr_crops(scan, ocr)),
+        ("05_ocr_crops.png", f"5. what {engine} is given",
+         stage_ocr_crops(scan, ocr, engine=engine)),
         ("06_ocr.png", "6. raw OCR -> quantity", stage_ocr_table(scan, ocr)),
     ]
 
@@ -480,11 +498,36 @@ def write_stages(out, stages):
     save(stack(panels, gap=10), Path(out) / "07_contact_sheet.png")
 
 
-def read_quantities(scan, enabled=True):
-    """OCR the detected gems of one strip; ``enabled=False`` skips EasyOCR."""
+def read_quantities(scan, enabled=True, recognizer=None, preprocessor=None):
+    """OCR detected gem quantities; ``enabled=False`` skips the OCR stage."""
     if not enabled:
         return {}
-    return {i: cc.ocr_slot_quantity(scan["strip"], i) for i in sorted(scan["slots"])}
+    return {
+        i: cc.ocr_slot_quantity(
+            scan["strip"],
+            i,
+            ocr_recognizer=recognizer,
+            ocr_preprocessor=preprocessor,
+        )
+        for i in sorted(scan["slots"])
+    }
+
+
+def build_ocr_adapter(engine="easyocr", preprocess="current"):
+    """Reuse the experiment runner's recognizer and preprocessing adapters."""
+    options = argparse.Namespace(
+        engine=engine,
+        reader_mode="production",
+        preprocess=preprocess,
+        roi_top=cc.TEXT_ROI_TOP_FRAC,
+        trim_x=cc.TEXT_ROI_TRIM_X_FRAC,
+        upscale=cc.OCR_UPSCALE,
+        allowlist=cc.OCR_ALLOWLIST,
+    )
+    return (
+        run_counter_experiments.build_recognizer(options),
+        run_counter_experiments.build_preprocessor(options),
+    )
 
 
 def inventory_from(scan, ocr):
@@ -497,9 +540,13 @@ def inventory_from(scan, ocr):
 
 
 def debug_image(path, out_root="debug_one", crop=True, zoom=1.0, run_ocr=True,
-                color_normalization="none"):
-    scan = scan_image(path, crop=crop, color_normalization=color_normalization)
-    ocr = read_quantities(scan, run_ocr)
+                color_normalization="none", crop_mode=None, engine="easyocr",
+                recognizer=None, preprocessor=None):
+    scan = scan_image(
+        path, crop=crop, color_normalization=color_normalization,
+        crop_mode=crop_mode,
+    )
+    ocr = read_quantities(scan, run_ocr, recognizer, preprocessor)
 
     out = Path(out_root) / Path(path).stem
     stages = []
@@ -516,25 +563,29 @@ def debug_image(path, out_root="debug_one", crop=True, zoom=1.0, run_ocr=True,
             f"0. pill-neutral: {normalization_report['clipped_pixel_pct']}% clipped",
             stage_normalization(scan),
         ))
-    stages.extend(standard_stages(scan, ocr, zoom))
+    stages.extend(standard_stages(scan, ocr, zoom, engine=engine))
     write_stages(out, stages)
     return scan, ocr, out
 
 
-def debug_row_aware_image(path, out_root="debug_one", zoom=1.0, run_ocr=True):
+def debug_row_aware_image(path, out_root="debug_one", zoom=1.0, run_ocr=True,
+                          crop_mode="panel", engine="easyocr",
+                          recognizer=None, preprocessor=None):
     """Debug a dialog row by row, writing one folder per quantity-pill row.
 
     Returns ``{"analysis", "out", "rows"}``, where each row holds its strip
     entry, scan, OCR results and output folder.
     """
-    analysis, strips = load_row_strips(path)
+    analysis, strips = load_row_strips(path, crop_mode=crop_mode)
     out = Path(out_root) / Path(path).stem
     rows = []
     for entry in strips:
         scan = scan_strip(entry["strip"], columns=entry["columns"])
-        ocr = read_quantities(scan, run_ocr)
+        ocr = read_quantities(scan, run_ocr, recognizer, preprocessor)
         row_out = out / f"row{entry['row']}"
-        write_stages(row_out, standard_stages(scan, ocr, zoom))
+        write_stages(
+            row_out, standard_stages(scan, ocr, zoom, engine=engine)
+        )
         rows.append({"entry": entry, "scan": scan, "ocr": ocr, "out": row_out})
     return {"analysis": analysis, "out": out, "rows": rows}
 
@@ -554,7 +605,15 @@ def main(argv=None):
                     help="locate the dialog panel and debug every quantity-pill "
                          "row separately (multi-row dialogs)")
     ap.add_argument("--no-ocr", action="store_true",
-                    help="skip EasyOCR (fast, detection only)")
+                    help="skip OCR (fast, detection only)")
+    ap.add_argument("--engine",
+                    choices=("easyocr", *run_counter_experiments.ocr_engines.ENGINE_FACTORIES),
+                    default="easyocr", help="OCR engine to visualize")
+    ap.add_argument("--preprocess", choices=("current", "tight"),
+                    default="current", help="OCR crop preprocessing")
+    ap.add_argument("--crop-mode", choices=("none", "fixed", "panel"),
+                    help="input geometry; defaults to panel for row-aware, "
+                         "otherwise fixed unless --no-crop")
     ap.add_argument("--color-normalization", choices=("none", "pill-neutral"),
                     default="none",
                     help="optionally visualize the experimental pill-neutral correction")
@@ -572,14 +631,24 @@ def main(argv=None):
     if not paths:
         raise SystemExit("No images found.")
 
+    crop_mode = args.crop_mode or (
+        "panel" if args.row_aware else "none" if args.no_crop else "fixed"
+    )
+    recognizer, preprocessor = (
+        build_ocr_adapter(args.engine, args.preprocess)
+        if not args.no_ocr else (None, None)
+    )
     for n, path in enumerate(paths, 1):
         print(f"\n=== [{n}/{len(paths)}] {path} ===")
         if args.row_aware:
             report = debug_row_aware_image(
-                path, args.out, zoom=args.zoom, run_ocr=not args.no_ocr
+                path, args.out, zoom=args.zoom, run_ocr=not args.no_ocr,
+                crop_mode=crop_mode, engine=args.engine,
+                recognizer=recognizer, preprocessor=preprocessor,
             )
             analysis = report["analysis"]
-            print(f"panel {analysis['panel']}  crop {analysis['crop_box']}  "
+            print(f"panel {analysis.get('panel', 'n/a')}  "
+                  f"crop {analysis.get('crop_box', 'n/a')}  "
                   f"rows {[len(row) for row in analysis['rows']]}  "
                   f"pitch {analysis['geometry']['pitch']}")
             combined = {}
@@ -599,7 +668,10 @@ def main(argv=None):
 
         scan, ocr, out = debug_image(path, args.out, crop=not args.no_crop,
                                      zoom=args.zoom, run_ocr=not args.no_ocr,
-                                     color_normalization=args.color_normalization)
+                                     color_normalization=args.color_normalization,
+                                     crop_mode=crop_mode, engine=args.engine,
+                                     recognizer=recognizer,
+                                     preprocessor=preprocessor)
         print_table(scan, ocr)
         if ocr:
             cc.print_totals(inventory_from(scan, ocr), "This image:")

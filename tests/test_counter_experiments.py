@@ -65,6 +65,8 @@ def test_experiment_report_uses_ground_truth_and_prediction_keys(tmp_path, monke
     assert result["score"]["mismatches"] == {
         "red small": {"prediction": 4, "ground_truth": 5}
     }
+    assert report["summary"]["cpu_seconds"] >= 0
+    assert report["summary"]["average_cpu_utilization_pct"] >= 0
 
 
 def test_scale_crop_box_scales_coordinates_to_image_resolution():
@@ -212,6 +214,8 @@ def test_run_ocr_only_scores_slots_with_confidence(tmp_path, monkeypatch):
     assert summary["quantity_exact"] == 1
     assert summary["skipped_unreviewed"] == ["draft.png"]
     assert summary["mean_confidence"] == pytest.approx((0.95 + 0.7) / 2)
+    assert summary["cpu_seconds"] >= 0
+    assert summary["average_cpu_utilization_pct"] >= 0
     assert report["failures"][0]["raw_text"] == "11K"
     assert report["failures"][0]["expected_text"] == "1.1K"
 

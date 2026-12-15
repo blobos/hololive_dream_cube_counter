@@ -133,6 +133,48 @@ def test_rapidocr_recognizer_returns_the_detected_text_directly(monkeypatch):
     assert calls == [{}]
 
 
+def test_rapidocr_rec_recognizer_skips_detection_and_cls(monkeypatch):
+    calls = []
+
+    class FakeEngine:
+        def __call__(self, img, **kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(txts=("4.1K",), scores=(0.95,))
+
+    monkeypatch.setattr(ocr_engines, "get_rapidocr_rec_engine", lambda: FakeEngine())
+
+    recognize = ocr_engines.build_engine_recognizer("rapidocr-rec", with_confidence=True)
+    text, confidence = recognize(np.zeros((8, 20), np.uint8))
+
+    assert text == "4.1K"
+    assert confidence == pytest.approx(0.95)
+    assert calls == [{"use_det": False, "use_cls": False, "use_rec": True}]
+
+
+def test_easyocr_rec_recognizer_calls_recognize_without_detector(monkeypatch):
+    calls = []
+
+    class FakeReader:
+        def readtext(self, *args, **kwargs):
+            raise AssertionError("easyocr-rec must not invoke CRAFT readtext()")
+
+        def recognize(self, image, allowlist=None, detail=0):
+            calls.append((image.shape, allowlist, detail))
+            return [([[0, 0], [20, 0], [20, 8], [0, 8]], "325", 0.88)]
+
+    monkeypatch.setattr(ocr_engines, "get_easyocr_rec_reader", lambda: FakeReader())
+
+    recognize = ocr_engines.build_engine_recognizer("easyocr-rec", with_confidence=True)
+    text, confidence = recognize(np.zeros((8, 20), np.uint8))
+
+    assert text == "325"
+    assert confidence == pytest.approx(0.88)
+    assert calls == [((8, 20, 3), cc.OCR_ALLOWLIST, 1)]
+
+    plain = ocr_engines.build_easyocr_rec_recognizer()(np.zeros((8, 20), np.uint8))
+    assert plain == "325"
+
+
 def test_onnxtr_recognizer_is_recognition_only(monkeypatch):
     received = {}
 

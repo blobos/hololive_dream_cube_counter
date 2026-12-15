@@ -59,6 +59,7 @@ class MatrixConfig:
     preprocess_modes: tuple
     crop_mode: str = "none"
     row_aware: bool = False
+    color_normalization: str = "none"
     images: Path = DEFAULT_IMAGES
     gem_ground_truth: Path = DEFAULT_GEM_GROUND_TRUTH
     slot_ground_truth: Path = DEFAULT_SLOT_GROUND_TRUTH
@@ -84,12 +85,17 @@ def _ocr_only_supported(engine):
     return engine in OCR_ONLY_ENGINES
 
 
-def cell_id(engine, preprocess, crop_mode="none", mode="matrix"):
-    return f"{mode}-{engine}-{preprocess}-{crop_mode}"
+def cell_id(engine, preprocess, crop_mode="none", mode="matrix",
+            color_normalization="none"):
+    suffix = f"-{color_normalization}" if color_normalization != "none" else ""
+    return f"{mode}-{engine}-{preprocess}-{crop_mode}{suffix}"
 
 
-def cell_filename(engine, preprocess, crop_mode="none", mode="matrix"):
-    return f"{cell_id(engine, preprocess, crop_mode, mode)}.json"
+def cell_filename(engine, preprocess, crop_mode="none", mode="matrix",
+                  color_normalization="none"):
+    return (
+        f"{cell_id(engine, preprocess, crop_mode, mode, color_normalization)}.json"
+    )
 
 
 def cell_options(engine, preprocess, crop_mode="none", **overrides):
@@ -103,6 +109,7 @@ def cell_options(engine, preprocess, crop_mode="none", **overrides):
         "preprocess": preprocess,
         "crop_mode": crop_mode,
         "row_aware": False,
+        "color_normalization": "none",
         "images": None,
         "ground_truth": None,
         "limit": 0,
@@ -129,7 +136,7 @@ def cells_match(existing_options, desired_options, keys):
 
 
 COMPARE_KEYS = (
-    "engine", "preprocess", "crop_mode", "row_aware", "images",
+    "engine", "preprocess", "crop_mode", "row_aware", "color_normalization", "images",
     "ground_truth", "limit",
 )
 
@@ -151,6 +158,11 @@ def parse_args(argv):
     )
     parser.add_argument("--crop-mode", choices=CROP_MODES, default="none")
     parser.add_argument("--row-aware", action="store_true")
+    parser.add_argument(
+        "--color-normalization",
+        choices=("none", "pill-neutral"),
+        default="none",
+    )
     parser.add_argument("--images", type=Path, default=DEFAULT_IMAGES)
     parser.add_argument(
         "--gem-ground-truth", type=Path, default=DEFAULT_GEM_GROUND_TRUTH
@@ -169,7 +181,15 @@ def parse_args(argv):
                         help="Skip the per-slot OCR-only cells")
     parser.add_argument("--ocr-only-engines", default="",
                         help="Engines to run OCR-only scoring for (default: all)")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.color_normalization != "none" and not args.no_ocr_only:
+        parser.error(
+            "--color-normalization requires --no-ocr-only; it applies to "
+            "inventory-level color detection, not OCR-only scoring"
+        )
+    if args.row_aware and args.color_normalization != "none":
+        parser.error("--row-aware cannot be combined with color normalization")
+    return args
 
 
 def _split(value):
@@ -182,6 +202,7 @@ def build_config(args):
         preprocess_modes=_split(args.preprocess),
         crop_mode=args.crop_mode,
         row_aware=args.row_aware,
+        color_normalization=args.color_normalization,
         images=args.images,
         gem_ground_truth=args.gem_ground_truth,
         slot_ground_truth=args.slot_ground_truth,
@@ -214,7 +235,9 @@ def engine_available(engine):
         return True, ""
     if engine in ocr_engines.ENGINE_FACTORIES:
         module = {
+            "easyocr-rec": "easyocr",
             "rapidocr": "rapidocr",
+            "rapidocr-rec": "rapidocr",
             "onnxtr": "onnxtr",
             "smoldocling": "transformers",
         }[engine]
@@ -240,6 +263,7 @@ def _desired_options(config, engine, preprocess, ocr_only=False):
         ground_truth=str(config.gem_ground_truth),
         limit=config.limit,
         row_aware=config.row_aware,
+        color_normalization=config.color_normalization,
     )
     if ocr_only:
         desired["slot_ground_truth"] = str(config.slot_ground_truth)
@@ -254,7 +278,8 @@ def run_cell(config, engine, preprocess, mode="matrix", force=False,
     """
     output_dir = config.output_dir / ("ocr-only" if ocr_only else "inventory")
     output_path = output_dir / cell_filename(
-        engine, preprocess, config.crop_mode, "ocr-only" if ocr_only else "matrix"
+        engine, preprocess, config.crop_mode, "ocr-only" if ocr_only else "matrix",
+        color_normalization=config.color_normalization,
     )
 
     desired = _desired_options(config, engine, preprocess, ocr_only=ocr_only)
@@ -269,11 +294,13 @@ def run_cell(config, engine, preprocess, mode="matrix", force=False,
         if existing and cells_match(existing.get("options", {}), desired, compare_keys):
             existing.setdefault("cell", {
                 "id": cell_id(engine, preprocess, config.crop_mode,
-                              "ocr-only" if ocr_only else "matrix"),
+                              "ocr-only" if ocr_only else "matrix",
+                              config.color_normalization),
                 "engine": engine,
                 "preprocess": preprocess,
                 "crop_mode": config.crop_mode,
                 "mode": "ocr-only" if ocr_only else "matrix",
+                "color_normalization": config.color_normalization,
             })
             return existing, "resumed"
 
@@ -288,6 +315,7 @@ def run_cell(config, engine, preprocess, mode="matrix", force=False,
     ]
     if config.row_aware:
         argv.append("--row-aware")
+    argv.extend(["--color-normalization", config.color_normalization])
     if config.limit:
         argv.extend(["--limit", str(config.limit)])
     if ocr_only:
@@ -304,11 +332,13 @@ def run_cell(config, engine, preprocess, mode="matrix", force=False,
         report = runner.run_experiment(parsed)
     report["cell"] = {
         "id": cell_id(engine, preprocess, config.crop_mode,
-                      "ocr-only" if ocr_only else "matrix"),
+                      "ocr-only" if ocr_only else "matrix",
+                      config.color_normalization),
         "engine": engine,
         "preprocess": preprocess,
         "crop_mode": config.crop_mode,
         "mode": "ocr-only" if ocr_only else "matrix",
+        "color_normalization": config.color_normalization,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -381,6 +411,11 @@ def _cell_summary(cell):
         "mismatched_labels": summary.get("mismatched_labels"),
         "absolute_error": summary.get("absolute_error"),
         "elapsed_seconds": summary.get("elapsed_seconds"),
+        "cpu_seconds": summary.get("cpu_seconds"),
+        "average_cpu_utilization_pct": summary.get(
+            "average_cpu_utilization_pct"
+        ),
+        "sample_images": [result["image"] for result in cell.get("results", [])],
         "seconds_per_image": (
             round(summary["elapsed_seconds"] / summary["images"], 4)
             if summary.get("images") and summary.get("elapsed_seconds") is not None
@@ -396,9 +431,42 @@ def _cell_summary(cell):
     }
 
 
+def _engine_aggregates(inventory):
+    by_engine = {}
+    for cell in inventory:
+        by_engine.setdefault(cell["engine"], []).append(cell)
+
+    aggregates = []
+    for engine, cells in sorted(by_engine.items()):
+        elapsed_values = [cell["elapsed_seconds"] for cell in cells
+                          if cell["elapsed_seconds"] is not None]
+        cpu_values = [cell["cpu_seconds"] for cell in cells
+                      if cell["cpu_seconds"] is not None]
+        images = sum(cell["images"] or 0 for cell in cells)
+        elapsed = sum(elapsed_values) if len(elapsed_values) == len(cells) else None
+        cpu = sum(cpu_values) if len(cpu_values) == len(cells) else None
+        aggregates.append({
+            "engine": engine,
+            "cells": len(cells),
+            "images": images,
+            "elapsed_seconds": round(elapsed, 3) if elapsed is not None else None,
+            "cpu_seconds": round(cpu, 3) if cpu is not None else None,
+            "seconds_per_image": (
+                round(elapsed / images, 4)
+                if elapsed is not None and images else None
+            ),
+            "average_cpu_utilization_pct": (
+                round(cpu / elapsed * 100, 1)
+                if cpu is not None and elapsed else None
+            ),
+        })
+    return aggregates
+
+
 def build_index(cells, skipped, ocr_cells, config, cuda_available):
     """Assembles the machine-readable report index."""
     inventory = [_cell_summary(cell) for cell in cells]
+    engine_aggregates = _engine_aggregates(inventory)
     ocr_only = []
     for cell in ocr_cells:
         summary = cell["summary"]
@@ -415,6 +483,10 @@ def build_index(cells, skipped, ocr_cells, config, cuda_available):
             "parse_ok": summary["parse_ok"],
             "mean_confidence": summary["mean_confidence"],
             "elapsed_seconds": summary["elapsed_seconds"],
+            "cpu_seconds": summary.get("cpu_seconds"),
+            "average_cpu_utilization_pct": summary.get(
+                "average_cpu_utilization_pct"
+            ),
             "failures": cell.get("failures", []),
         })
 
@@ -440,6 +512,14 @@ def build_index(cells, skipped, ocr_cells, config, cuda_available):
                 **failure,
             })
 
+    default_cohort = (
+        config.images == DEFAULT_IMAGES
+        and config.gem_ground_truth == DEFAULT_GEM_GROUND_TRUTH
+        and config.crop_mode == "none"
+        and not config.row_aware
+        and config.color_normalization == "none"
+        and config.limit == 0
+    )
     return {
         "hardware": {
             "cpu_only": not cuda_available,
@@ -455,15 +535,22 @@ def build_index(cells, skipped, ocr_cells, config, cuda_available):
             "preprocess": list(config.preprocess_modes),
             "crop_mode": config.crop_mode,
             "row_aware": config.row_aware,
+            "color_normalization": config.color_normalization,
             "limit": config.limit,
             "images": str(config.images),
             "gem_ground_truth": str(config.gem_ground_truth),
-            "slot_ground_truth": str(config.slot_ground_truth),
+            "slot_ground_truth": (
+                str(config.slot_ground_truth) if config.include_ocr_only else None
+            ),
         },
-        "baseline_cells": {f"{engine}/{preprocess}": value
-                           for (engine, preprocess), value in BASELINE_CELLS.items()},
+        "baseline_cells": (
+            {f"{engine}/{preprocess}": value
+             for (engine, preprocess), value in BASELINE_CELLS.items()}
+            if default_cohort else {}
+        ),
         "skipped_engines": skipped,
         "inventory": inventory,
+        "engine_aggregates": engine_aggregates,
         "ocr_only": ocr_only,
         "failures": failures,
         "ocr_failures": engine_failures,
@@ -474,6 +561,10 @@ def _fmt_seconds(value):
     if value is None:
         return "—"
     return f"{value:.3g}"
+
+
+def _fmt_percent(value):
+    return "—" if value is None else f"{value:.1f}%"
 
 
 def _accuracy(cell):
@@ -504,10 +595,23 @@ def render_markdown(index):
         f"- Images: `{config['images']}`"
         + (f" (first {config['limit']})" if config["limit"] else ""),
         f"- Gem ground truth: `{config['gem_ground_truth']}`",
-        f"- Slot ground truth: `{config['slot_ground_truth']}`",
+        (
+            f"- Slot ground truth: `{config['slot_ground_truth']}`"
+            if config["slot_ground_truth"] else
+            "- Slot ground truth: not used (inventory-level scoring only)"
+        ),
         f"- Crop mode: `{config['crop_mode']}`; row-aware: {config['row_aware']}",
+        f"- Color normalization: `{config['color_normalization']}`",
         "",
     ]
+    if config["limit"] and index["inventory"]:
+        samples = index["inventory"][0]["sample_images"]
+        lines += [
+            "## Sample images",
+            "",
+            ", ".join(f"`{image}`" for image in samples),
+            "",
+        ]
 
     if index["skipped_engines"]:
         lines.append("Skipped engines:")
@@ -518,25 +622,50 @@ def render_markdown(index):
     lines += ["## End-to-end inventory accuracy and cost", ""]
     lines.append(
         "| Engine | Preprocess | Exact images | Mismatched labels | "
-        "Absolute error | Seconds | s/image |"
+        "Absolute error | Wall seconds | CPU seconds | Avg CPU core use | s/image |"
     )
-    lines.append("|---|---|---|---|---|---|---|")
+    lines.append("|---|---|---|---|---|---|---|---|---|")
     for cell in index["inventory"]:
         lines.append(
             f"| `{cell['engine']}` | `{cell['preprocess']}` | "
             f"{_accuracy(cell)} | {cell['mismatched_labels']} | "
             f"{cell['absolute_error']} | {_fmt_seconds(cell['elapsed_seconds'])} | "
+            f"{_fmt_seconds(cell['cpu_seconds'])} | "
+            f"{_fmt_percent(cell['average_cpu_utilization_pct'])} | "
             f"{_fmt_seconds(cell['seconds_per_image'])} |"
         )
     lines.append("")
+    lines += ["## Per-engine aggregate across preprocessing modes", ""]
+    lines.append(
+        "| Engine | Cells | Images | Total wall seconds | Total CPU seconds | "
+        "Average CPU core utilization | Average wall s/image |"
+    )
+    lines.append("|---|---:|---:|---:|---:|---:|---:|")
+    for aggregate in index["engine_aggregates"]:
+        lines.append(
+            f"| `{aggregate['engine']}` | {aggregate['cells']} | "
+            f"{aggregate['images']} | "
+            f"{_fmt_seconds(aggregate['elapsed_seconds'])} | "
+            f"{_fmt_seconds(aggregate['cpu_seconds'])} | "
+            f"{_fmt_percent(aggregate['average_cpu_utilization_pct'])} | "
+            f"{_fmt_seconds(aggregate['seconds_per_image'])} |"
+        )
+    lines += [
+        "",
+        "CPU time is process CPU time across the full cell, including model "
+        "initialization and preprocessing. Average CPU core utilization is "
+        "process CPU time divided by wall time; multithreaded runs can exceed "
+        "100%. Wall time is the elapsed time for the cell.",
+        "",
+    ]
 
     lines += ["## OCR-level slot accuracy", ""]
     if index["ocr_only"]:
         lines.append(
             "| Engine | Preprocess | Slot texts | Slot quantities | Parseable | "
-            "Mean confidence | Seconds |"
+            "Mean confidence | Wall seconds | CPU seconds | Avg CPU core use |"
         )
-        lines.append("|---|---|---|---|---|---|---|")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
         for cell in index["ocr_only"]:
             confidence = (
                 f"{cell['mean_confidence']:.3f}"
@@ -549,7 +678,9 @@ def render_markdown(index):
                 f"{cell['quantity_exact']}/{cell['scored_slots']} "
                 f"({cell['quantity_accuracy_pct']}%) | "
                 f"{cell['parse_ok']}/{cell['scored_slots']} | "
-                f"{confidence} | {_fmt_seconds(cell['elapsed_seconds'])} |"
+                f"{confidence} | {_fmt_seconds(cell['elapsed_seconds'])} | "
+                f"{_fmt_seconds(cell['cpu_seconds'])} | "
+                f"{_fmt_percent(cell['average_cpu_utilization_pct'])} |"
             )
         lines.append("")
         lines.append(

@@ -9,13 +9,15 @@ from experiments.experiment_scripts import run_counter_experiments as runner
 
 
 def _fake_report(engine, preprocess, exact=2, images=2, elapsed=1.5,
-                 mismatched=0, absolute=0, slots=3, text_exact=2):
+                 cpu_seconds=0.75, mismatched=0, absolute=0, slots=3,
+                 text_exact=2):
     return {
         "options": {
             "engine": engine,
             "preprocess": preprocess,
             "crop_mode": "none",
             "row_aware": False,
+            "color_normalization": "none",
             "images": "imgs",
             "ground_truth": "gt.json",
             "limit": 0,
@@ -27,6 +29,10 @@ def _fake_report(engine, preprocess, exact=2, images=2, elapsed=1.5,
             "mismatched_labels": mismatched,
             "absolute_error": absolute,
             "elapsed_seconds": elapsed,
+            "cpu_seconds": cpu_seconds,
+            "average_cpu_utilization_pct": round(
+                cpu_seconds / elapsed * 100, 1
+            ),
             "scored_slots": slots,
             "text_exact": text_exact,
             "text_accuracy_pct": round(100 * text_exact / slots, 2),
@@ -53,17 +59,33 @@ def _config(tmp_path, engines=("onnxtr",), preprocess=("tight",), limit=0):
     )
 
 
+def test_execution_metrics_reports_wall_cpu_and_core_utilization(monkeypatch):
+    monkeypatch.setattr(runner.time, "perf_counter", lambda: 12.0)
+    monkeypatch.setattr(runner.time, "process_time", lambda: 23.0)
+
+    metrics = runner.execution_metrics(started_wall=10.0, started_cpu=22.0)
+
+    assert metrics == {
+        "elapsed_seconds": 2.0,
+        "cpu_seconds": 1.0,
+        "average_cpu_utilization_pct": 50.0,
+    }
+
+
 def test_cell_filename_and_id_are_stable():
     assert matrix.cell_filename("onnxtr", "tight", "none") == \
         "matrix-onnxtr-tight-none.json"
     assert matrix.cell_filename("onnxtr", "tight", "none", "ocr-only") == \
         "ocr-only-onnxtr-tight-none.json"
+    assert matrix.cell_filename(
+        "onnxtr", "tight", "none", color_normalization="pill-neutral"
+    ) == "matrix-onnxtr-tight-none-pill-neutral.json"
 
 
 def test_cells_match_compares_only_recorded_keys():
     desired = {"engine": "onnxtr", "preprocess": "tight", "crop_mode": "none",
-               "row_aware": False, "images": "imgs", "ground_truth": "gt.json",
-               "limit": 0}
+               "row_aware": False, "color_normalization": "none",
+               "images": "imgs", "ground_truth": "gt.json", "limit": 0}
     existing = {**desired, "output": "/tmp/x.json", "verbose": False,
                 "crop_box": [1, 2, 3, 4]}
 
@@ -239,9 +261,72 @@ def test_build_index_and_render_markdown(tmp_path, monkeypatch):
     assert "CK" in markdown and "1K" in markdown
     assert "yellow small: 0 vs 1000" in markdown
     assert "## OCR-level slot accuracy" in markdown
-    # The baseline table is carried through so the report can confirm it.
-    assert "53/54, 1.0 s" in markdown
-    assert "37/54, 1.1 s" in markdown
+    assert index["baseline_cells"] == {}
+    assert "Slot ground truth: `slot_gt.json`" in markdown
+
+
+def test_build_index_includes_cpu_metrics_and_engine_aggregates(tmp_path):
+    config = _config(tmp_path, engines=("onnxtr",),
+                     preprocess=("current", "tight"), limit=2)
+    cells = []
+    for preprocess, elapsed, cpu_seconds in (
+            ("current", 2.0, 1.0), ("tight", 4.0, 3.0)):
+        cells.append({
+            "status": "run",
+            "cell": {"engine": "onnxtr", "preprocess": preprocess,
+                     "crop_mode": "none", "mode": "matrix"},
+            **_fake_report("onnxtr", preprocess, elapsed=elapsed,
+                           cpu_seconds=cpu_seconds),
+        })
+        cells[-1]["results"] = [
+            {"image": "a.png", "score": {"mismatches": {}}},
+            {"image": "b.png", "score": {"mismatches": {}}},
+        ]
+
+    index = matrix.build_index(cells, [], [], config, cuda_available=False)
+    markdown = matrix.render_markdown(index)
+
+    assert index["inventory"][0]["average_cpu_utilization_pct"] == 50.0
+    assert index["inventory"][0]["sample_images"] == ["a.png", "b.png"]
+    assert index["engine_aggregates"] == [{
+        "engine": "onnxtr",
+        "cells": 2,
+        "images": 4,
+        "elapsed_seconds": 6.0,
+        "cpu_seconds": 4.0,
+        "seconds_per_image": 1.5,
+        "average_cpu_utilization_pct": 66.7,
+    }]
+    assert "Average CPU core utilization" in markdown
+    assert "## Sample images" in markdown
+    assert "`a.png`, `b.png`" in markdown
+    assert "| `onnxtr` | 2 | 4 | 6 | 4 | 66.7% | 1.5 |" in markdown
+
+
+def test_build_index_keeps_historical_baselines_for_default_cohort():
+    config = matrix.MatrixConfig(
+        engines=("easyocr",),
+        preprocess_modes=("current",),
+    )
+
+    index = matrix.build_index([], [], [], config, cuda_available=False)
+
+    assert index["baseline_cells"] == {
+        f"{engine}/{preprocess}": value
+        for (engine, preprocess), value in matrix.BASELINE_CELLS.items()
+    }
+
+
+def test_build_index_marks_slot_ground_truth_unused_when_ocr_only_is_disabled(
+        tmp_path):
+    config = _config(tmp_path)
+    config.include_ocr_only = False
+
+    index = matrix.build_index([], [], [], config, cuda_available=False)
+    markdown = matrix.render_markdown(index)
+
+    assert index["config"]["slot_ground_truth"] is None
+    assert "Slot ground truth: not used" in markdown
 
 
 def test_render_markdown_states_cpu_only_when_no_cuda(tmp_path):
@@ -280,6 +365,43 @@ def test_config_ocr_only_engines_defaults_to_supported_engines(tmp_path):
     # Tesseract is excluded (needs a binary); EasyOCR and the adapters score
     # slot text, but only the adapters report confidence.
     assert config.ocr_only_engines_for_run() == ("easyocr", "onnxtr")
+
+
+def test_matrix_supports_pill_neutral_color_normalization(tmp_path, monkeypatch):
+    args = matrix.parse_args([
+        "--engines", "onnxtr",
+        "--preprocess", "tight",
+        "--images", "yellow",
+        "--gem-ground-truth", "yellow.json",
+        "--color-normalization", "pill-neutral",
+        "--no-ocr-only",
+        "--output-dir", str(tmp_path),
+        "--report", str(tmp_path / "report.md"),
+    ])
+    config = matrix.build_config(args)
+    calls = []
+
+    def fake_run(options):
+        calls.append(options.color_normalization)
+        report = _fake_report(options.engine, options.preprocess)
+        report["options"]["color_normalization"] = options.color_normalization
+        return report
+
+    monkeypatch.setattr(matrix, "engine_available", lambda _engine: (True, ""))
+    monkeypatch.setattr(matrix.runner, "run_experiment", fake_run)
+
+    cells, _skipped, _ocr_cells = matrix.run_matrix(config, log=lambda *_a: None)
+    index = matrix.build_index(cells, [], [], config, cuda_available=False)
+    markdown = matrix.render_markdown(index)
+
+    assert calls == ["pill-neutral"]
+    assert "Color normalization: `pill-neutral`" in markdown
+
+
+def test_pill_neutral_requires_disabling_ocr_only_cells():
+    with pytest.raises(SystemExit):
+        matrix.parse_args(["--color-normalization", "pill-neutral"])
+
 
 def test_write_report_adds_markdown_extension(tmp_path):
     config = _config(tmp_path)
