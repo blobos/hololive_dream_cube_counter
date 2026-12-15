@@ -81,6 +81,90 @@ class TestSummarise:
         assert matrix.summarise([]) == {"slots": 0}
 
 
+def test_build_report_includes_hsv_baseline(monkeypatch, tmp_path):
+    image_path = tmp_path / "Screenshot.png"
+    image = np.zeros((100, 600, 3), dtype=np.uint8)
+    assert cv2.imwrite(str(image_path), image)
+    hsv_mask = np.zeros((100, 600), dtype=np.uint8)
+    hsv_mask[:20, :100] = 255
+
+    monkeypatch.setattr(cc, "find_occupied_slots", lambda _img: [0])
+    monkeypatch.setattr(matrix, "hsv_gem_mask_for_slot",
+                        lambda _zone, _slot: ("green", hsv_mask))
+    monkeypatch.setattr(cc, "classify_size", lambda _mask: ("small", 0.97))
+
+    report = matrix.build_report(tmp_path, models=())
+    baseline = report["models"]["production_hsv"]
+
+    assert baseline["summary"]["slots"] == 1
+    assert baseline["summary"]["slots_with_a_mask"] == 1
+    assert baseline["summary"]["size_agreement"] == 1
+    assert baseline["summary"]["mean_seconds"] is None
+
+
+def test_build_report_does_not_label_panel_crop_with_fixed_box(tmp_path):
+    report = matrix.build_report(tmp_path, models=(), crop_mode="panel")
+
+    assert report["input_processing"]["crop_box"] is None
+
+
+def test_prepare_images_crops_before_pill_neutral_normalization(
+        monkeypatch, tmp_path):
+    image_path = tmp_path / "yellow.png"
+    image = np.zeros((20, 20, 3), dtype=np.uint8)
+    image[:, :] = (10, 20, 30)
+    assert cv2.imwrite(str(image_path), image)
+    monkeypatch.setattr(matrix, "resolve_crop_box",
+                        lambda *_args: (1, 2, 9, 10))
+    normalized_shapes = []
+
+    def normalize(strip):
+        normalized_shapes.append(strip.shape)
+        return strip + 1, {"gains": [1.0, 1.0, 1.0]}
+
+    monkeypatch.setattr(matrix, "normalize_from_pill_band", normalize)
+
+    prepared, inputs = matrix.prepare_images(
+        [image_path], crop_mode="fixed", color_normalization="pill-neutral"
+    )
+
+    assert normalized_shapes == [(8, 8, 3)]
+    assert prepared[0]["pixels"].shape == (8, 8, 3)
+    assert tuple(prepared[0]["pixels"][0, 0]) == (11, 21, 31)
+    assert inputs[0]["normalization"]["gains"] == [1.0, 1.0, 1.0]
+
+
+def test_prepare_images_expands_row_aware_images_into_row_strips(
+        monkeypatch, tmp_path):
+    image_path = tmp_path / "wrapped.png"
+    image = np.zeros((100, 600, 3), dtype=np.uint8)
+    assert cv2.imwrite(str(image_path), image)
+    analysis = {"crop_box": (0, 0, 600, 100)}
+    strips = [
+        {"row": 0, "strip": np.full((20, 600, 3), 10, dtype=np.uint8),
+         "box": (0, 0, 600, 20), "gem_box": (0, 0, 600, 15)},
+        {"row": 1, "strip": np.full((20, 600, 3), 20, dtype=np.uint8),
+         "box": (0, 20, 600, 40), "gem_box": (0, 20, 600, 35)},
+    ]
+    monkeypatch.setattr(matrix.row_counting, "_locate_items",
+                        lambda *_args, **_kwargs: analysis)
+    monkeypatch.setattr(matrix.row_counting, "build_row_strips",
+                        lambda *_args, **_kwargs: strips)
+
+    prepared, inputs = matrix.prepare_images(
+        [image_path], crop_mode="fixed", row_aware=True
+    )
+
+    assert [entry["row"] for entry in prepared] == [0, 1]
+    assert [entry["image"] for entry in prepared] == ["wrapped.png"] * 2
+    assert [int(entry["pixels"][0, 0, 0]) for entry in prepared] == [10, 20]
+    assert inputs[0]["rows"] == [0, 1]
+    assert inputs[0]["row_boxes"] == [
+        {"row": 0, "box": [0, 0, 600, 20], "gem_box": [0, 0, 600, 15]},
+        {"row": 1, "box": [0, 20, 600, 40], "gem_box": [0, 20, 600, 35]},
+    ]
+
+
 class TestSegmentSlotGem:
     def test_returns_a_mask_and_a_timing(self, monkeypatch):
         def fake_foreground(img_bgr, name, device="cpu", threshold=0.5):

@@ -114,12 +114,22 @@ def largest_component(mask, min_area=400):
     return output
 
 
-def segment_slot_gem(img_bgr, slot_index, model_name, num_slots=cc.NUM_SLOTS):
-    """Returns (mask, seconds) for the gem in one slot, via a learned segmenter."""
+def slot_gem_tile(img_bgr, slot_index, num_slots=cc.NUM_SLOTS):
+    """Returns exactly the per-slot tile the segmentation models are given.
+
+    The matrix runner and the debug visualiser both use this helper, so the
+    tile geometry (equal-width column, top ``GEM_ZONE_BOTTOM_FRAC``) cannot
+    drift between the measurement and the pictures of it.
+    """
     slot_width = img_bgr.shape[1] // num_slots
     column = img_bgr[:, slot_index * slot_width:(slot_index + 1) * slot_width]
     height = int(column.shape[0] * cc.GEM_ZONE_BOTTOM_FRAC)
-    tile = column[:height]
+    return column[:height]
+
+
+def segment_slot_gem(img_bgr, slot_index, model_name, num_slots=cc.NUM_SLOTS):
+    """Returns (mask, seconds) for the gem in one slot, via a learned segmenter."""
+    tile = slot_gem_tile(img_bgr, slot_index, num_slots=num_slots)
 
     mask, seconds = foreground_mask(tile, model_name)
     return largest_component(mask), seconds
