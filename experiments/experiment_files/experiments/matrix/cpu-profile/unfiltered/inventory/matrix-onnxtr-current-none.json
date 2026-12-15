@@ -1,0 +1,90 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/cropped_output",
+    "ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json",
+    "engine": "onnxtr",
+    "reader_mode": "production",
+    "preprocess": "current",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "none",
+    "row_aware": false,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/cpu-profile/unfiltered/inventory/matrix-onnxtr-current-none.json",
+    "ocr_only": false,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 2
+  },
+  "summary": {
+    "images": 2,
+    "exact_images": 2,
+    "image_accuracy_pct": 100.0,
+    "mismatched_labels": 0,
+    "absolute_error": 0,
+    "elapsed_seconds": 0.04,
+    "cpu_seconds": 0.707,
+    "average_cpu_utilization_pct": 1784.8
+  },
+  "results": [
+    {
+      "image": "Screenshot (237).png",
+      "prediction": {
+        "green small": 100
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      }
+    },
+    {
+      "image": "Screenshot (238).png",
+      "prediction": {
+        "green small": 100
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      }
+    }
+  ],
+  "cell": {
+    "id": "matrix-onnxtr-current-none",
+    "engine": "onnxtr",
+    "preprocess": "current",
+    "crop_mode": "none",
+    "mode": "matrix",
+    "color_normalization": "none"
+  }
+}

@@ -1,0 +1,3983 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/cropped_output",
+    "ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json",
+    "engine": "easyocr-rec",
+    "reader_mode": "production",
+    "preprocess": "tight",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "none",
+    "row_aware": false,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/rec-only-unfiltered/ocr-only/ocr-only-easyocr-rec-tight-none.json",
+    "ocr_only": true,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 0
+  },
+  "mode": "ocr-only",
+  "summary": {
+    "images": 54,
+    "skipped_unreviewed": [],
+    "scored_slots": 136,
+    "text_exact": 5,
+    "quantity_exact": 14,
+    "parse_ok": 136,
+    "unscored": {
+      "missed_by_detection": 0,
+      "unexpected_slots": 0
+    },
+    "text_accuracy_pct": 3.68,
+    "quantity_accuracy_pct": 10.29,
+    "parse_accuracy_pct": 100.0,
+    "mean_confidence": 0.2407,
+    "elapsed_seconds": 1.75,
+    "cpu_seconds": 41.125,
+    "average_cpu_utilization_pct": 2350.2,
+    "seconds_per_slot": 0.0129
+  },
+  "failures": [
+    {
+      "image": "Screenshot (237).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.2588801066062982
+    },
+    {
+      "image": "Screenshot (238).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.22694783154076212
+    },
+    {
+      "image": "Screenshot (239).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "260",
+      "expected_quantity": 260,
+      "raw_text": "22609",
+      "parsed": 22609,
+      "confidence": 0.20111075388178595
+    },
+    {
+      "image": "Screenshot (239).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "1K",
+      "expected_quantity": 1000,
+      "raw_text": "71K9",
+      "parsed": 71000,
+      "confidence": 0.2542453706264496
+    },
+    {
+      "image": "Screenshot (240).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.23647514291529323
+    },
+    {
+      "image": "Screenshot (240).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "1609",
+      "parsed": 1609,
+      "confidence": 0.10595441609621048
+    },
+    {
+      "image": "Screenshot (241).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "1.8K",
+      "expected_quantity": 1800,
+      "raw_text": "61.8K9",
+      "parsed": 61800,
+      "confidence": 0.1545542310667577
+    },
+    {
+      "image": "Screenshot (241).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "160",
+      "expected_quantity": 160,
+      "raw_text": "21609",
+      "parsed": 21609,
+      "confidence": 0.16728330655201193
+    },
+    {
+      "image": "Screenshot (241).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "1860",
+      "parsed": 1860,
+      "confidence": 0.29912301898002625
+    },
+    {
+      "image": "Screenshot (242).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "28609",
+      "parsed": 28609,
+      "confidence": 0.20132926393026093
+    },
+    {
+      "image": "Screenshot (242).png",
+      "slot": "1",
+      "label": "green big",
+      "expected_text": "50",
+      "expected_quantity": 50,
+      "raw_text": "1509",
+      "parsed": 1509,
+      "confidence": 0.114616259932518
+    },
+    {
+      "image": "Screenshot (242).png",
+      "slot": "2",
+      "label": "yellow small",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "609",
+      "parsed": 609,
+      "confidence": 0.250710349606688
+    },
+    {
+      "image": "Screenshot (243).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "1.8K",
+      "expected_quantity": 1800,
+      "raw_text": "61.8K9",
+      "parsed": 61800,
+      "confidence": 0.14376246066484358
+    },
+    {
+      "image": "Screenshot (243).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "160",
+      "expected_quantity": 160,
+      "raw_text": "21609",
+      "parsed": 21609,
+      "confidence": 0.1601803235610505
+    },
+    {
+      "image": "Screenshot (243).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "18609",
+      "parsed": 18609,
+      "confidence": 0.2105670848711058
+    },
+    {
+      "image": "Screenshot (243).png",
+      "slot": "3",
+      "label": "red small",
+      "expected_text": "1K",
+      "expected_quantity": 1000,
+      "raw_text": "71K9",
+      "parsed": 71000,
+      "confidence": 0.3090549111366272
+    },
+    {
+      "image": "Screenshot (243).png",
+      "slot": "4",
+      "label": "green big",
+      "expected_text": "50",
+      "expected_quantity": 50,
+      "raw_text": "0506",
+      "parsed": 506,
+      "confidence": 0.21124790608882904
+    },
+    {
+      "image": "Screenshot (243).png",
+      "slot": "5",
+      "label": "red big",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "01009",
+      "parsed": 1009,
+      "confidence": 0.24420802542269338
+    },
+    {
+      "image": "Screenshot (244).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "1.6K",
+      "expected_quantity": 1600,
+      "raw_text": "61.6K9",
+      "parsed": 61600,
+      "confidence": 0.16884276410168875
+    },
+    {
+      "image": "Screenshot (244).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "135",
+      "expected_quantity": 135,
+      "raw_text": "21359",
+      "parsed": 21359,
+      "confidence": 0.15373260821186246
+    },
+    {
+      "image": "Screenshot (244).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "18609",
+      "parsed": 18609,
+      "confidence": 0.17100451326300523
+    },
+    {
+      "image": "Screenshot (244).png",
+      "slot": "4",
+      "label": "yellow small",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "0606",
+      "parsed": 606,
+      "confidence": 0.23068444430828094
+    },
+    {
+      "image": "Screenshot (245).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.2254008147424731
+    },
+    {
+      "image": "Screenshot (245).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "1K",
+      "expected_quantity": 1000,
+      "raw_text": "71K9",
+      "parsed": 71000,
+      "confidence": 0.24627141654491425
+    },
+    {
+      "image": "Screenshot (245).png",
+      "slot": "2",
+      "label": "yellow big",
+      "expected_text": "35",
+      "expected_quantity": 35,
+      "raw_text": "135",
+      "parsed": 135,
+      "confidence": 0.2982279057269341
+    },
+    {
+      "image": "Screenshot (246).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.22485694745153392
+    },
+    {
+      "image": "Screenshot (246).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "1609",
+      "parsed": 1609,
+      "confidence": 0.11647377908229828
+    },
+    {
+      "image": "Screenshot (247).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.23021818733514496
+    },
+    {
+      "image": "Screenshot (248).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "28609",
+      "parsed": 28609,
+      "confidence": 0.19853845750107962
+    },
+    {
+      "image": "Screenshot (248).png",
+      "slot": "1",
+      "label": "green big",
+      "expected_text": "50",
+      "expected_quantity": 50,
+      "raw_text": "1509",
+      "parsed": 1509,
+      "confidence": 0.12454203516244888
+    },
+    {
+      "image": "Screenshot (249).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "1.5K",
+      "expected_quantity": 1500,
+      "raw_text": "21.5K9",
+      "parsed": 21500,
+      "confidence": 0.1447334957693229
+    },
+    {
+      "image": "Screenshot (249).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "85",
+      "expected_quantity": 85,
+      "raw_text": "1859",
+      "parsed": 1859,
+      "confidence": 0.1478787064552307
+    },
+    {
+      "image": "Screenshot (249).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "1860",
+      "parsed": 1860,
+      "confidence": 0.3279961049556732
+    },
+    {
+      "image": "Screenshot (249).png",
+      "slot": "4",
+      "label": "yellow small",
+      "expected_text": "40",
+      "expected_quantity": 40,
+      "raw_text": "0406",
+      "parsed": 406,
+      "confidence": 0.22880269587039948
+    },
+    {
+      "image": "Screenshot (250).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "28609",
+      "parsed": 28609,
+      "confidence": 0.19163492699316553
+    },
+    {
+      "image": "Screenshot (250).png",
+      "slot": "1",
+      "label": "green big",
+      "expected_text": "50",
+      "expected_quantity": 50,
+      "raw_text": "1509",
+      "parsed": 1509,
+      "confidence": 0.10355407744646072
+    },
+    {
+      "image": "Screenshot (251).png",
+      "slot": "0",
+      "label": "red small",
+      "expected_text": "4.4K",
+      "expected_quantity": 4400,
+      "raw_text": "24.4K9",
+      "parsed": 24400,
+      "confidence": 0.15921495212148706
+    },
+    {
+      "image": "Screenshot (251).png",
+      "slot": "1",
+      "label": "red big",
+      "expected_text": "325",
+      "expected_quantity": 325,
+      "raw_text": "13259",
+      "parsed": 13259,
+      "confidence": 0.12002764285197706
+    },
+    {
+      "image": "Screenshot (251).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.1386724631831299
+    },
+    {
+      "image": "Screenshot (252).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.25627602299902236
+    },
+    {
+      "image": "Screenshot (252).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "1609",
+      "parsed": 1609,
+      "confidence": 0.11238183826208115
+    },
+    {
+      "image": "Screenshot (253).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.2272931406279683
+    },
+    {
+      "image": "Screenshot (253).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "1609",
+      "parsed": 1609,
+      "confidence": 0.11528415232896805
+    },
+    {
+      "image": "Screenshot (254).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.22147596324207466
+    },
+    {
+      "image": "Screenshot (255).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.25889054935528044
+    },
+    {
+      "image": "Screenshot (256).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.230103867192523
+    },
+    {
+      "image": "Screenshot (257).png",
+      "slot": "0",
+      "label": "red small",
+      "expected_text": "4.1K",
+      "expected_quantity": 4100,
+      "raw_text": "64.1K9",
+      "parsed": 64100,
+      "confidence": 0.12862647598804297
+    },
+    {
+      "image": "Screenshot (257).png",
+      "slot": "1",
+      "label": "red big",
+      "expected_text": "325",
+      "expected_quantity": 325,
+      "raw_text": "23259",
+      "parsed": 23259,
+      "confidence": 0.14990415970357848
+    },
+    {
+      "image": "Screenshot (257).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "11009",
+      "parsed": 11009,
+      "confidence": 0.1387776603923441
+    },
+    {
+      "image": "Screenshot (257).png",
+      "slot": "3",
+      "label": "yellow small",
+      "expected_text": "1.1K",
+      "expected_quantity": 1100,
+      "raw_text": "61.1K9",
+      "parsed": 61100,
+      "confidence": 0.12780349095994653
+    },
+    {
+      "image": "Screenshot (257).png",
+      "slot": "4",
+      "label": "yellow big",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "0606",
+      "parsed": 606,
+      "confidence": 0.19808796048164368
+    },
+    {
+      "image": "Screenshot (258).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "210",
+      "expected_quantity": 210,
+      "raw_text": "22109",
+      "parsed": 22109,
+      "confidence": 0.19902603907747826
+    },
+    {
+      "image": "Screenshot (258).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "10",
+      "expected_quantity": 10,
+      "raw_text": "710",
+      "parsed": 710,
+      "confidence": 0.48606563042142503
+    },
+    {
+      "image": "Screenshot (258).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "11009",
+      "parsed": 11009,
+      "confidence": 0.14262726984844398
+    },
+    {
+      "image": "Screenshot (259).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.22181804869655006
+    },
+    {
+      "image": "Screenshot (260).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "190",
+      "expected_quantity": 190,
+      "raw_text": "21909",
+      "parsed": 21909,
+      "confidence": 0.18480979770041364
+    },
+    {
+      "image": "Screenshot (260).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.11973642507585669
+    },
+    {
+      "image": "Screenshot (260).png",
+      "slot": "3",
+      "label": "yellow small",
+      "expected_text": "1.1K",
+      "expected_quantity": 1100,
+      "raw_text": "61.1K9",
+      "parsed": 61100,
+      "confidence": 0.11879170194576939
+    },
+    {
+      "image": "Screenshot (260).png",
+      "slot": "4",
+      "label": "yellow big",
+      "expected_text": "35",
+      "expected_quantity": 35,
+      "raw_text": "0356",
+      "parsed": 356,
+      "confidence": 0.17432154715061188
+    },
+    {
+      "image": "Screenshot (261).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "540",
+      "expected_quantity": 540,
+      "raw_text": "25409",
+      "parsed": 25409,
+      "confidence": 0.21233419881062404
+    },
+    {
+      "image": "Screenshot (261).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "550",
+      "expected_quantity": 550,
+      "raw_text": "15509",
+      "parsed": 15509,
+      "confidence": 0.15330786040493258
+    },
+    {
+      "image": "Screenshot (261).png",
+      "slot": "2",
+      "label": "yellow big",
+      "expected_text": "35",
+      "expected_quantity": 35,
+      "raw_text": "359",
+      "parsed": 359,
+      "confidence": 0.28314614007703093
+    },
+    {
+      "image": "Screenshot (262).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.20421972373423491
+    },
+    {
+      "image": "Screenshot (263).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "2100",
+      "parsed": 2100,
+      "confidence": 0.3631325662136078
+    },
+    {
+      "image": "Screenshot (264).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.2242699477253675
+    },
+    {
+      "image": "Screenshot (265).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.24949580238664656
+    },
+    {
+      "image": "Screenshot (265).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "60",
+      "expected_quantity": 60,
+      "raw_text": "7609",
+      "parsed": 7609,
+      "confidence": 0.11169391125440598
+    },
+    {
+      "image": "Screenshot (266).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.21910027504471338
+    },
+    {
+      "image": "Screenshot (267).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.21785376866032502
+    },
+    {
+      "image": "Screenshot (268).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.1889644654078411
+    },
+    {
+      "image": "Screenshot (269).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.24500584218709556
+    },
+    {
+      "image": "Screenshot (270).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.1939099146288446
+    },
+    {
+      "image": "Screenshot (271).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.1992527506568981
+    },
+    {
+      "image": "Screenshot (272).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.25272952296517703
+    },
+    {
+      "image": "Screenshot (272).png",
+      "slot": "1",
+      "label": "red small",
+      "expected_text": "225",
+      "expected_quantity": 225,
+      "raw_text": "22259",
+      "parsed": 22259,
+      "confidence": 0.13814607470041235
+    },
+    {
+      "image": "Screenshot (272).png",
+      "slot": "2",
+      "label": "red big",
+      "expected_text": "5",
+      "expected_quantity": 5,
+      "raw_text": "475",
+      "parsed": 475,
+      "confidence": 0.09211748885850587
+    },
+    {
+      "image": "Screenshot (272).png",
+      "slot": "3",
+      "label": "yellow small",
+      "expected_text": "160",
+      "expected_quantity": 160,
+      "raw_text": "61609",
+      "parsed": 61609,
+      "confidence": 0.1971217939617393
+    },
+    {
+      "image": "Screenshot (273).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.22975745777285722
+    },
+    {
+      "image": "Screenshot (273).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "140",
+      "expected_quantity": 140,
+      "raw_text": "21409",
+      "parsed": 21409,
+      "confidence": 0.17484913896216087
+    },
+    {
+      "image": "Screenshot (274).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.19694959347864568
+    },
+    {
+      "image": "Screenshot (275).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.23253632561591872
+    },
+    {
+      "image": "Screenshot (276).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.23442948520502313
+    },
+    {
+      "image": "Screenshot (277).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.22543383497599093
+    },
+    {
+      "image": "Screenshot (278).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.2591348611047182
+    },
+    {
+      "image": "Screenshot (278).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "1K",
+      "expected_quantity": 1000,
+      "raw_text": "71K9",
+      "parsed": 71000,
+      "confidence": 0.2348199039697647
+    },
+    {
+      "image": "Screenshot (278).png",
+      "slot": "2",
+      "label": "yellow big",
+      "expected_text": "35",
+      "expected_quantity": 35,
+      "raw_text": "135",
+      "parsed": 135,
+      "confidence": 0.23413056862083864
+    },
+    {
+      "image": "Screenshot (279).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.17392012650762392
+    },
+    {
+      "image": "Screenshot (280).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.21395733395513686
+    },
+    {
+      "image": "Screenshot (280).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "270",
+      "expected_quantity": 270,
+      "raw_text": "12709",
+      "parsed": 12709,
+      "confidence": 0.16247942010509578
+    },
+    {
+      "image": "Screenshot (280).png",
+      "slot": "2",
+      "label": "yellow big",
+      "expected_text": "10",
+      "expected_quantity": 10,
+      "raw_text": "710",
+      "parsed": 710,
+      "confidence": 0.5572332145398865
+    },
+    {
+      "image": "Screenshot (281).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "1.5K",
+      "expected_quantity": 1500,
+      "raw_text": "21.5K9",
+      "parsed": 21500,
+      "confidence": 0.171041142020676
+    },
+    {
+      "image": "Screenshot (281).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "85",
+      "expected_quantity": 85,
+      "raw_text": "1859",
+      "parsed": 1859,
+      "confidence": 0.1179966852068901
+    },
+    {
+      "image": "Screenshot (281).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "18609",
+      "parsed": 18609,
+      "confidence": 0.2166481847415765
+    },
+    {
+      "image": "Screenshot (282).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "28609",
+      "parsed": 28609,
+      "confidence": 0.2096763010144907
+    },
+    {
+      "image": "Screenshot (282).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "140",
+      "expected_quantity": 140,
+      "raw_text": "21409",
+      "parsed": 21409,
+      "confidence": 0.19798570917373381
+    },
+    {
+      "image": "Screenshot (282).png",
+      "slot": "2",
+      "label": "green big",
+      "expected_text": "50",
+      "expected_quantity": 50,
+      "raw_text": "750",
+      "parsed": 750,
+      "confidence": 0.4703470555606221
+    },
+    {
+      "image": "Screenshot (283).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "1.2K",
+      "expected_quantity": 1200,
+      "raw_text": "61.2K9",
+      "parsed": 61200,
+      "confidence": 0.166976271949518
+    },
+    {
+      "image": "Screenshot (283).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "85",
+      "expected_quantity": 85,
+      "raw_text": "1859",
+      "parsed": 1859,
+      "confidence": 0.1319425255060196
+    },
+    {
+      "image": "Screenshot (283).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "18609",
+      "parsed": 18609,
+      "confidence": 0.20508424179552534
+    },
+    {
+      "image": "Screenshot (283).png",
+      "slot": "4",
+      "label": "green big",
+      "expected_text": "50",
+      "expected_quantity": 50,
+      "raw_text": "0506",
+      "parsed": 506,
+      "confidence": 0.22184725105762482
+    },
+    {
+      "image": "Screenshot (284).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "28609",
+      "parsed": 28609,
+      "confidence": 0.20749499972077773
+    },
+    {
+      "image": "Screenshot (284).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "1K",
+      "expected_quantity": 1000,
+      "raw_text": "71K9",
+      "parsed": 71000,
+      "confidence": 0.2541670501232147
+    },
+    {
+      "image": "Screenshot (284).png",
+      "slot": "3",
+      "label": "green big",
+      "expected_text": "50",
+      "expected_quantity": 50,
+      "raw_text": "150",
+      "parsed": 150,
+      "confidence": 0.20768307709942882
+    },
+    {
+      "image": "Screenshot (285).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "860",
+      "expected_quantity": 860,
+      "raw_text": "28609",
+      "parsed": 28609,
+      "confidence": 0.20064191271407245
+    },
+    {
+      "image": "Screenshot (285).png",
+      "slot": "2",
+      "label": "yellow big",
+      "expected_text": "35",
+      "expected_quantity": 35,
+      "raw_text": "359",
+      "parsed": 359,
+      "confidence": 0.289171488480858
+    },
+    {
+      "image": "Screenshot (286).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.18752958935677969
+    },
+    {
+      "image": "Screenshot (286).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "1.1K",
+      "expected_quantity": 1100,
+      "raw_text": "41.1K9",
+      "parsed": 41100,
+      "confidence": 0.12628313050796028
+    },
+    {
+      "image": "Screenshot (287).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "510",
+      "expected_quantity": 510,
+      "raw_text": "25109",
+      "parsed": 25109,
+      "confidence": 0.21895572721582274
+    },
+    {
+      "image": "Screenshot (287).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "10",
+      "expected_quantity": 10,
+      "raw_text": "710",
+      "parsed": 710,
+      "confidence": 0.4996224720341276
+    },
+    {
+      "image": "Screenshot (287).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "20",
+      "expected_quantity": 20,
+      "raw_text": "720",
+      "parsed": 720,
+      "confidence": 0.41649407148361206
+    },
+    {
+      "image": "Screenshot (288).png",
+      "slot": "0",
+      "label": "blue small",
+      "expected_text": "730",
+      "expected_quantity": 730,
+      "raw_text": "27309",
+      "parsed": 27309,
+      "confidence": 0.18916896477393083
+    },
+    {
+      "image": "Screenshot (288).png",
+      "slot": "1",
+      "label": "blue big",
+      "expected_text": "35",
+      "expected_quantity": 35,
+      "raw_text": "1359",
+      "parsed": 1359,
+      "confidence": 0.12846016883850098
+    },
+    {
+      "image": "Screenshot (288).png",
+      "slot": "2",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "11009",
+      "parsed": 11009,
+      "confidence": 0.15246628462157882
+    },
+    {
+      "image": "Screenshot (288).png",
+      "slot": "3",
+      "label": "yellow small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "61009",
+      "parsed": 61009,
+      "confidence": 0.1760066452295088
+    },
+    {
+      "image": "Screenshot (289).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.23971492590426569
+    },
+    {
+      "image": "Screenshot (289).png",
+      "slot": "1",
+      "label": "red small",
+      "expected_text": "315",
+      "expected_quantity": 315,
+      "raw_text": "13159",
+      "parsed": 13159,
+      "confidence": 0.15933765099745387
+    },
+    {
+      "image": "Screenshot (289).png",
+      "slot": "2",
+      "label": "red big",
+      "expected_text": "15",
+      "expected_quantity": 15,
+      "raw_text": "715",
+      "parsed": 715,
+      "confidence": 0.5253322894941955
+    },
+    {
+      "image": "Screenshot (289).png",
+      "slot": "3",
+      "label": "yellow small",
+      "expected_text": "250",
+      "expected_quantity": 250,
+      "raw_text": "02509",
+      "parsed": 2509,
+      "confidence": 0.12734522478593305
+    },
+    {
+      "image": "Screenshot (289).png",
+      "slot": "4",
+      "label": "yellow big",
+      "expected_text": "10",
+      "expected_quantity": 10,
+      "raw_text": "0106",
+      "parsed": 106,
+      "confidence": 0.2269909530878067
+    },
+    {
+      "image": "Screenshot (326).png",
+      "slot": "0",
+      "label": "green small",
+      "expected_text": "100",
+      "expected_quantity": 100,
+      "raw_text": "21009",
+      "parsed": 21009,
+      "confidence": 0.2285840487963806
+    },
+    {
+      "image": "Screenshot (326).png",
+      "slot": "1",
+      "label": "yellow small",
+      "expected_text": "1K",
+      "expected_quantity": 1000,
+      "raw_text": "71K9",
+      "parsed": 71000,
+      "confidence": 0.247567281126976
+    },
+    {
+      "image": "Screenshot (326).png",
+      "slot": "2",
+      "label": "yellow big",
+      "expected_text": "35",
+      "expected_quantity": 35,
+      "raw_text": "135",
+      "parsed": 135,
+      "confidence": 0.2693749311253131
+    }
+  ],
+  "results": [
+    {
+      "image": "Screenshot (237).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.2588801066062982,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (238).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.22694783154076212,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (239).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 260,
+          "text": "260"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "22609",
+          "quantity": 22609,
+          "confidence": 0.20111075388178595,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 22609,
+          "expected_text": "260",
+          "expected_quantity": 260
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "71K9",
+          "quantity": 71000,
+          "confidence": 0.2542453706264496,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 71000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "35",
+          "quantity": 35,
+          "confidence": 0.9999812868505445,
+          "text_exact": true,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 35,
+          "expected_text": "35",
+          "expected_quantity": 35
+        }
+      }
+    },
+    {
+      "image": "Screenshot (240).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.23647514291529323,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "1609",
+          "quantity": 1609,
+          "confidence": 0.10595441609621048,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1609,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (241).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1800,
+          "text": "1.8K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 160,
+          "text": "160"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "61.8K9",
+          "quantity": 61800,
+          "confidence": 0.1545542310667577,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61800,
+          "expected_text": "1.8K",
+          "expected_quantity": 1800
+        },
+        "1": {
+          "label": "blue big",
+          "text": "21609",
+          "quantity": 21609,
+          "confidence": 0.16728330655201193,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21609,
+          "expected_text": "160",
+          "expected_quantity": 160
+        },
+        "2": {
+          "label": "green small",
+          "text": "1860",
+          "quantity": 1860,
+          "confidence": 0.29912301898002625,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1860,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "3": {
+          "label": "green big",
+          "text": "050",
+          "quantity": 50,
+          "confidence": 0.21441653719275686,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 50,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (242).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "2": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "28609",
+          "quantity": 28609,
+          "confidence": 0.20132926393026093,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 28609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "1": {
+          "label": "green big",
+          "text": "1509",
+          "quantity": 1509,
+          "confidence": 0.114616259932518,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1509,
+          "expected_text": "50",
+          "expected_quantity": 50
+        },
+        "2": {
+          "label": "yellow small",
+          "text": "609",
+          "quantity": 609,
+          "confidence": 0.250710349606688,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 609,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (243).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1800,
+          "text": "1.8K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 160,
+          "text": "160"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "red small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "4": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "5": {
+          "label": "red big",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "61.8K9",
+          "quantity": 61800,
+          "confidence": 0.14376246066484358,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61800,
+          "expected_text": "1.8K",
+          "expected_quantity": 1800
+        },
+        "1": {
+          "label": "blue big",
+          "text": "21609",
+          "quantity": 21609,
+          "confidence": 0.1601803235610505,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21609,
+          "expected_text": "160",
+          "expected_quantity": 160
+        },
+        "2": {
+          "label": "green small",
+          "text": "18609",
+          "quantity": 18609,
+          "confidence": 0.2105670848711058,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 18609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "3": {
+          "label": "red small",
+          "text": "71K9",
+          "quantity": 71000,
+          "confidence": 0.3090549111366272,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 71000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "4": {
+          "label": "green big",
+          "text": "0506",
+          "quantity": 506,
+          "confidence": 0.21124790608882904,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 506,
+          "expected_text": "50",
+          "expected_quantity": 50
+        },
+        "5": {
+          "label": "red big",
+          "text": "01009",
+          "quantity": 1009,
+          "confidence": 0.24420802542269338,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (244).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1600,
+          "text": "1.6K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 135,
+          "text": "135"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "4": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "61.6K9",
+          "quantity": 61600,
+          "confidence": 0.16884276410168875,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61600,
+          "expected_text": "1.6K",
+          "expected_quantity": 1600
+        },
+        "1": {
+          "label": "blue big",
+          "text": "21359",
+          "quantity": 21359,
+          "confidence": 0.15373260821186246,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21359,
+          "expected_text": "135",
+          "expected_quantity": 135
+        },
+        "2": {
+          "label": "green small",
+          "text": "18609",
+          "quantity": 18609,
+          "confidence": 0.17100451326300523,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 18609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "3": {
+          "label": "green big",
+          "text": "050",
+          "quantity": 50,
+          "confidence": 0.2450217861588018,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 50,
+          "expected_text": "50",
+          "expected_quantity": 50
+        },
+        "4": {
+          "label": "yellow small",
+          "text": "0606",
+          "quantity": 606,
+          "confidence": 0.23068444430828094,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 606,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (245).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.2254008147424731,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "71K9",
+          "quantity": 71000,
+          "confidence": 0.24627141654491425,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 71000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "135",
+          "quantity": 135,
+          "confidence": 0.2982279057269341,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 135,
+          "expected_text": "35",
+          "expected_quantity": 35
+        }
+      }
+    },
+    {
+      "image": "Screenshot (246).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.22485694745153392,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "1609",
+          "quantity": 1609,
+          "confidence": 0.11647377908229828,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1609,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (247).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.23021818733514496,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (248).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "28609",
+          "quantity": 28609,
+          "confidence": 0.19853845750107962,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 28609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "1": {
+          "label": "green big",
+          "text": "1509",
+          "quantity": 1509,
+          "confidence": 0.12454203516244888,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1509,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (249).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1500,
+          "text": "1.5K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 85,
+          "text": "85"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        },
+        "4": {
+          "label": "yellow small",
+          "quantity": 40,
+          "text": "40"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "21.5K9",
+          "quantity": 21500,
+          "confidence": 0.1447334957693229,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21500,
+          "expected_text": "1.5K",
+          "expected_quantity": 1500
+        },
+        "1": {
+          "label": "blue big",
+          "text": "1859",
+          "quantity": 1859,
+          "confidence": 0.1478787064552307,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1859,
+          "expected_text": "85",
+          "expected_quantity": 85
+        },
+        "2": {
+          "label": "green small",
+          "text": "1860",
+          "quantity": 1860,
+          "confidence": 0.3279961049556732,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1860,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "3": {
+          "label": "green big",
+          "text": "050",
+          "quantity": 50,
+          "confidence": 0.21066800919325074,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 50,
+          "expected_text": "50",
+          "expected_quantity": 50
+        },
+        "4": {
+          "label": "yellow small",
+          "text": "0406",
+          "quantity": 406,
+          "confidence": 0.22880269587039948,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 406,
+          "expected_text": "40",
+          "expected_quantity": 40
+        }
+      }
+    },
+    {
+      "image": "Screenshot (250).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "28609",
+          "quantity": 28609,
+          "confidence": 0.19163492699316553,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 28609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "1": {
+          "label": "green big",
+          "text": "1509",
+          "quantity": 1509,
+          "confidence": 0.10355407744646072,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1509,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (251).png",
+      "ground_truth": {
+        "0": {
+          "label": "red small",
+          "quantity": 4400,
+          "text": "4.4K"
+        },
+        "1": {
+          "label": "red big",
+          "quantity": 325,
+          "text": "325"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "red small",
+          "text": "24.4K9",
+          "quantity": 24400,
+          "confidence": 0.15921495212148706,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 24400,
+          "expected_text": "4.4K",
+          "expected_quantity": 4400
+        },
+        "1": {
+          "label": "red big",
+          "text": "13259",
+          "quantity": 13259,
+          "confidence": 0.12002764285197706,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 13259,
+          "expected_text": "325",
+          "expected_quantity": 325
+        },
+        "2": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.1386724631831299,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (252).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.25627602299902236,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "1609",
+          "quantity": 1609,
+          "confidence": 0.11238183826208115,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1609,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (253).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.2272931406279683,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "1609",
+          "quantity": 1609,
+          "confidence": 0.11528415232896805,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1609,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (254).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.22147596324207466,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (255).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.25889054935528044,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (256).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.230103867192523,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (257).png",
+      "ground_truth": {
+        "0": {
+          "label": "red small",
+          "quantity": 4100,
+          "text": "4.1K"
+        },
+        "1": {
+          "label": "red big",
+          "quantity": 325,
+          "text": "325"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 1100,
+          "text": "1.1K"
+        },
+        "4": {
+          "label": "yellow big",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "red small",
+          "text": "64.1K9",
+          "quantity": 64100,
+          "confidence": 0.12862647598804297,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 64100,
+          "expected_text": "4.1K",
+          "expected_quantity": 4100
+        },
+        "1": {
+          "label": "red big",
+          "text": "23259",
+          "quantity": 23259,
+          "confidence": 0.14990415970357848,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 23259,
+          "expected_text": "325",
+          "expected_quantity": 325
+        },
+        "2": {
+          "label": "green small",
+          "text": "11009",
+          "quantity": 11009,
+          "confidence": 0.1387776603923441,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 11009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "3": {
+          "label": "yellow small",
+          "text": "61.1K9",
+          "quantity": 61100,
+          "confidence": 0.12780349095994653,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61100,
+          "expected_text": "1.1K",
+          "expected_quantity": 1100
+        },
+        "4": {
+          "label": "yellow big",
+          "text": "0606",
+          "quantity": 606,
+          "confidence": 0.19808796048164368,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 606,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (258).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 210,
+          "text": "210"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 10,
+          "text": "10"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "22109",
+          "quantity": 22109,
+          "confidence": 0.19902603907747826,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 22109,
+          "expected_text": "210",
+          "expected_quantity": 210
+        },
+        "1": {
+          "label": "blue big",
+          "text": "710",
+          "quantity": 710,
+          "confidence": 0.48606563042142503,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 710,
+          "expected_text": "10",
+          "expected_quantity": 10
+        },
+        "2": {
+          "label": "green small",
+          "text": "11009",
+          "quantity": 11009,
+          "confidence": 0.14262726984844398,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 11009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (259).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.22181804869655006,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (260).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 190,
+          "text": "190"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 10,
+          "text": "10"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 1100,
+          "text": "1.1K"
+        },
+        "4": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "21909",
+          "quantity": 21909,
+          "confidence": 0.18480979770041364,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21909,
+          "expected_text": "190",
+          "expected_quantity": 190
+        },
+        "1": {
+          "label": "blue big",
+          "text": "10",
+          "quantity": 10,
+          "confidence": 0.9999933408044295,
+          "text_exact": true,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 10,
+          "expected_text": "10",
+          "expected_quantity": 10
+        },
+        "2": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.11973642507585669,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "3": {
+          "label": "yellow small",
+          "text": "61.1K9",
+          "quantity": 61100,
+          "confidence": 0.11879170194576939,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61100,
+          "expected_text": "1.1K",
+          "expected_quantity": 1100
+        },
+        "4": {
+          "label": "yellow big",
+          "text": "0356",
+          "quantity": 356,
+          "confidence": 0.17432154715061188,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 356,
+          "expected_text": "35",
+          "expected_quantity": 35
+        }
+      }
+    },
+    {
+      "image": "Screenshot (261).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 540,
+          "text": "540"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 550,
+          "text": "550"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "25409",
+          "quantity": 25409,
+          "confidence": 0.21233419881062404,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 25409,
+          "expected_text": "540",
+          "expected_quantity": 540
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "15509",
+          "quantity": 15509,
+          "confidence": 0.15330786040493258,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 15509,
+          "expected_text": "550",
+          "expected_quantity": 550
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "359",
+          "quantity": 359,
+          "confidence": 0.28314614007703093,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 359,
+          "expected_text": "35",
+          "expected_quantity": 35
+        },
+        "3": {
+          "label": "green big",
+          "text": "050",
+          "quantity": 50,
+          "confidence": 0.22722160726695817,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 50,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (262).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.20421972373423491,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (263).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "2100",
+          "quantity": 2100,
+          "confidence": 0.3631325662136078,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 2100,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (264).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.2242699477253675,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (265).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.24949580238664656,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "7609",
+          "quantity": 7609,
+          "confidence": 0.11169391125440598,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 7609,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (266).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.21910027504471338,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (267).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.21785376866032502,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (268).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.1889644654078411,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (269).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.24500584218709556,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (270).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.1939099146288446,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (271).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.1992527506568981,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (272).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "red small",
+          "quantity": 225,
+          "text": "225"
+        },
+        "2": {
+          "label": "red big",
+          "quantity": 5,
+          "text": "5"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 160,
+          "text": "160"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.25272952296517703,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "red small",
+          "text": "22259",
+          "quantity": 22259,
+          "confidence": 0.13814607470041235,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 22259,
+          "expected_text": "225",
+          "expected_quantity": 225
+        },
+        "2": {
+          "label": "red big",
+          "text": "475",
+          "quantity": 475,
+          "confidence": 0.09211748885850587,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 475,
+          "expected_text": "5",
+          "expected_quantity": 5
+        },
+        "3": {
+          "label": "yellow small",
+          "text": "61609",
+          "quantity": 61609,
+          "confidence": 0.1971217939617393,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61609,
+          "expected_text": "160",
+          "expected_quantity": 160
+        }
+      }
+    },
+    {
+      "image": "Screenshot (273).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 140,
+          "text": "140"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.22975745777285722,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "21409",
+          "quantity": 21409,
+          "confidence": 0.17484913896216087,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21409,
+          "expected_text": "140",
+          "expected_quantity": 140
+        }
+      }
+    },
+    {
+      "image": "Screenshot (274).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.19694959347864568,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (275).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.23253632561591872,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (276).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.23442948520502313,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "1K8",
+          "quantity": 1000,
+          "confidence": 0.17862674795631286,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 1000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "35",
+          "quantity": 35,
+          "confidence": 0.9999833941820702,
+          "text_exact": true,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 35,
+          "expected_text": "35",
+          "expected_quantity": 35
+        }
+      }
+    },
+    {
+      "image": "Screenshot (277).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.22543383497599093,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (278).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.2591348611047182,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "71K9",
+          "quantity": 71000,
+          "confidence": 0.2348199039697647,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 71000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "135",
+          "quantity": 135,
+          "confidence": 0.23413056862083864,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 135,
+          "expected_text": "35",
+          "expected_quantity": 35
+        }
+      }
+    },
+    {
+      "image": "Screenshot (279).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.17392012650762392,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (280).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 270,
+          "text": "270"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 10,
+          "text": "10"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.21395733395513686,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "12709",
+          "quantity": 12709,
+          "confidence": 0.16247942010509578,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 12709,
+          "expected_text": "270",
+          "expected_quantity": 270
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "710",
+          "quantity": 710,
+          "confidence": 0.5572332145398865,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 710,
+          "expected_text": "10",
+          "expected_quantity": 10
+        }
+      }
+    },
+    {
+      "image": "Screenshot (281).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1500,
+          "text": "1.5K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 85,
+          "text": "85"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "21.5K9",
+          "quantity": 21500,
+          "confidence": 0.171041142020676,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21500,
+          "expected_text": "1.5K",
+          "expected_quantity": 1500
+        },
+        "1": {
+          "label": "blue big",
+          "text": "1859",
+          "quantity": 1859,
+          "confidence": 0.1179966852068901,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1859,
+          "expected_text": "85",
+          "expected_quantity": 85
+        },
+        "2": {
+          "label": "green small",
+          "text": "18609",
+          "quantity": 18609,
+          "confidence": 0.2166481847415765,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 18609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "3": {
+          "label": "green big",
+          "text": "050",
+          "quantity": 50,
+          "confidence": 0.22507300389703955,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 50,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (282).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 140,
+          "text": "140"
+        },
+        "2": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "28609",
+          "quantity": 28609,
+          "confidence": 0.2096763010144907,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 28609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "21409",
+          "quantity": 21409,
+          "confidence": 0.19798570917373381,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21409,
+          "expected_text": "140",
+          "expected_quantity": 140
+        },
+        "2": {
+          "label": "green big",
+          "text": "750",
+          "quantity": 750,
+          "confidence": 0.4703470555606221,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 750,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (283).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 1200,
+          "text": "1.2K"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 85,
+          "text": "85"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 40,
+          "text": "40"
+        },
+        "4": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "61.2K9",
+          "quantity": 61200,
+          "confidence": 0.166976271949518,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61200,
+          "expected_text": "1.2K",
+          "expected_quantity": 1200
+        },
+        "1": {
+          "label": "blue big",
+          "text": "1859",
+          "quantity": 1859,
+          "confidence": 0.1319425255060196,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1859,
+          "expected_text": "85",
+          "expected_quantity": 85
+        },
+        "2": {
+          "label": "green small",
+          "text": "18609",
+          "quantity": 18609,
+          "confidence": 0.20508424179552534,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 18609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "3": {
+          "label": "yellow small",
+          "text": "040",
+          "quantity": 40,
+          "confidence": 0.19134649257567163,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 40,
+          "expected_text": "40",
+          "expected_quantity": 40
+        },
+        "4": {
+          "label": "green big",
+          "text": "0506",
+          "quantity": 506,
+          "confidence": 0.22184725105762482,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 506,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (284).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "28609",
+          "quantity": 28609,
+          "confidence": 0.20749499972077773,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 28609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "71K9",
+          "quantity": 71000,
+          "confidence": 0.2541670501232147,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 71000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "35",
+          "quantity": 35,
+          "confidence": 0.9999861758616755,
+          "text_exact": true,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 35,
+          "expected_text": "35",
+          "expected_quantity": 35
+        },
+        "3": {
+          "label": "green big",
+          "text": "150",
+          "quantity": 150,
+          "confidence": 0.20768307709942882,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 150,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (285).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 860,
+          "text": "860"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "3": {
+          "label": "green big",
+          "quantity": 50,
+          "text": "50"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "28609",
+          "quantity": 28609,
+          "confidence": 0.20064191271407245,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 28609,
+          "expected_text": "860",
+          "expected_quantity": 860
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "1K8",
+          "quantity": 1000,
+          "confidence": 0.22731613450823906,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 1000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "359",
+          "quantity": 359,
+          "confidence": 0.289171488480858,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 359,
+          "expected_text": "35",
+          "expected_quantity": 35
+        },
+        "3": {
+          "label": "green big",
+          "text": "050",
+          "quantity": 50,
+          "confidence": 0.23283527480489166,
+          "text_exact": false,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 50,
+          "expected_text": "50",
+          "expected_quantity": 50
+        }
+      }
+    },
+    {
+      "image": "Screenshot (286).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1100,
+          "text": "1.1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 60,
+          "text": "60"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.18752958935677969,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "41.1K9",
+          "quantity": 41100,
+          "confidence": 0.12628313050796028,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 41100,
+          "expected_text": "1.1K",
+          "expected_quantity": 1100
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "60",
+          "quantity": 60,
+          "confidence": 0.9999994942378553,
+          "text_exact": true,
+          "quantity_exact": true,
+          "parse_ok": true,
+          "parsed": 60,
+          "expected_text": "60",
+          "expected_quantity": 60
+        }
+      }
+    },
+    {
+      "image": "Screenshot (287).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 510,
+          "text": "510"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 10,
+          "text": "10"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 20,
+          "text": "20"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "25109",
+          "quantity": 25109,
+          "confidence": 0.21895572721582274,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 25109,
+          "expected_text": "510",
+          "expected_quantity": 510
+        },
+        "1": {
+          "label": "blue big",
+          "text": "710",
+          "quantity": 710,
+          "confidence": 0.4996224720341276,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 710,
+          "expected_text": "10",
+          "expected_quantity": 10
+        },
+        "2": {
+          "label": "green small",
+          "text": "720",
+          "quantity": 720,
+          "confidence": 0.41649407148361206,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 720,
+          "expected_text": "20",
+          "expected_quantity": 20
+        }
+      }
+    },
+    {
+      "image": "Screenshot (288).png",
+      "ground_truth": {
+        "0": {
+          "label": "blue small",
+          "quantity": 730,
+          "text": "730"
+        },
+        "1": {
+          "label": "blue big",
+          "quantity": 35,
+          "text": "35"
+        },
+        "2": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 100,
+          "text": "100"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "blue small",
+          "text": "27309",
+          "quantity": 27309,
+          "confidence": 0.18916896477393083,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 27309,
+          "expected_text": "730",
+          "expected_quantity": 730
+        },
+        "1": {
+          "label": "blue big",
+          "text": "1359",
+          "quantity": 1359,
+          "confidence": 0.12846016883850098,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 1359,
+          "expected_text": "35",
+          "expected_quantity": 35
+        },
+        "2": {
+          "label": "green small",
+          "text": "11009",
+          "quantity": 11009,
+          "confidence": 0.15246628462157882,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 11009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "3": {
+          "label": "yellow small",
+          "text": "61009",
+          "quantity": 61009,
+          "confidence": 0.1760066452295088,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 61009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        }
+      }
+    },
+    {
+      "image": "Screenshot (289).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "red small",
+          "quantity": 315,
+          "text": "315"
+        },
+        "2": {
+          "label": "red big",
+          "quantity": 15,
+          "text": "15"
+        },
+        "3": {
+          "label": "yellow small",
+          "quantity": 250,
+          "text": "250"
+        },
+        "4": {
+          "label": "yellow big",
+          "quantity": 10,
+          "text": "10"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.23971492590426569,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "red small",
+          "text": "13159",
+          "quantity": 13159,
+          "confidence": 0.15933765099745387,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 13159,
+          "expected_text": "315",
+          "expected_quantity": 315
+        },
+        "2": {
+          "label": "red big",
+          "text": "715",
+          "quantity": 715,
+          "confidence": 0.5253322894941955,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 715,
+          "expected_text": "15",
+          "expected_quantity": 15
+        },
+        "3": {
+          "label": "yellow small",
+          "text": "02509",
+          "quantity": 2509,
+          "confidence": 0.12734522478593305,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 2509,
+          "expected_text": "250",
+          "expected_quantity": 250
+        },
+        "4": {
+          "label": "yellow big",
+          "text": "0106",
+          "quantity": 106,
+          "confidence": 0.2269909530878067,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 106,
+          "expected_text": "10",
+          "expected_quantity": 10
+        }
+      }
+    },
+    {
+      "image": "Screenshot (326).png",
+      "ground_truth": {
+        "0": {
+          "label": "green small",
+          "quantity": 100,
+          "text": "100"
+        },
+        "1": {
+          "label": "yellow small",
+          "quantity": 1000,
+          "text": "1K"
+        },
+        "2": {
+          "label": "yellow big",
+          "quantity": 35,
+          "text": "35"
+        }
+      },
+      "slots": {
+        "0": {
+          "label": "green small",
+          "text": "21009",
+          "quantity": 21009,
+          "confidence": 0.2285840487963806,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 21009,
+          "expected_text": "100",
+          "expected_quantity": 100
+        },
+        "1": {
+          "label": "yellow small",
+          "text": "71K9",
+          "quantity": 71000,
+          "confidence": 0.247567281126976,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 71000,
+          "expected_text": "1K",
+          "expected_quantity": 1000
+        },
+        "2": {
+          "label": "yellow big",
+          "text": "135",
+          "quantity": 135,
+          "confidence": 0.2693749311253131,
+          "text_exact": false,
+          "quantity_exact": false,
+          "parse_ok": true,
+          "parsed": 135,
+          "expected_text": "35",
+          "expected_quantity": 35
+        }
+      }
+    }
+  ],
+  "cell": {
+    "id": "ocr-only-easyocr-rec-tight-none",
+    "engine": "easyocr-rec",
+    "preprocess": "tight",
+    "crop_mode": "none",
+    "mode": "ocr-only",
+    "color_normalization": "none"
+  }
+}

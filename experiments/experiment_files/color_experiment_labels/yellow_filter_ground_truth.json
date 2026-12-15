@@ -1,5 +1,5 @@
 {
-  "source_images": 55,
+  "source_images": 54,
   "per_image": {
     "Screenshot (124).png": {
       "red small": 4100,
@@ -235,9 +235,6 @@
     },
     "Screenshot (177).png": {
       "green small": 20
-    },
-    "Screenshot (178).png": {
-      "green small": 20
     }
   },
   "totals": {
@@ -247,7 +244,7 @@
     "blue big": 595,
     "yellow small": 10190,
     "yellow big": 395,
-    "green small": 13100,
+    "green small": 13080,
     "green big": 750
   },
   "flagged": [],

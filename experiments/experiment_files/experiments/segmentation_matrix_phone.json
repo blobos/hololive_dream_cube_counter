@@ -1,0 +1,664 @@
+{
+ "images_dir": "experiments/experiment_files/different_resolution/2048x921",
+ "input_processing": {
+  "crop_mode": "panel",
+  "row_aware": true,
+  "color_normalization": "none",
+  "crop_box": null,
+  "reference_size": [
+   1920,
+   1080
+  ],
+  "images": [
+   {
+    "image": "phone_holodori_237.jpeg",
+    "rows": [
+     0,
+     1
+    ],
+    "row_boxes": [
+     {
+      "row": 0,
+      "box": [
+       557,
+       271,
+       1583,
+       458
+      ],
+      "gem_box": [
+       557,
+       271,
+       1583,
+       401
+      ]
+     },
+     {
+      "row": 1,
+      "box": [
+       557,
+       468,
+       1583,
+       655
+      ],
+      "gem_box": [
+       557,
+       468,
+       1583,
+       598
+      ]
+     }
+    ],
+    "normalization": null
+   },
+   {
+    "image": "phone_holodori_257.jpeg",
+    "rows": [
+     0
+    ],
+    "row_boxes": [
+     {
+      "row": 0,
+      "box": [
+       557,
+       272,
+       1580,
+       458
+      ],
+      "gem_box": [
+       557,
+       272,
+       1580,
+       402
+      ]
+     }
+    ],
+    "normalization": null
+   }
+  ]
+ },
+ "threshold": 0.5,
+ "models": {
+  "production_hsv": {
+   "summary": {
+    "slots": 13,
+    "slots_with_a_mask": 13,
+    "slots_with_a_mask_pct": 100.0,
+    "size_agreement": 13,
+    "size_agreement_pct": 100.0,
+    "mean_seconds": null
+   },
+   "rows": [
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 0,
+     "colour": "red",
+     "hsv_pixels": 3470,
+     "hsv_size": "small",
+     "hsv_solidity": 0.97,
+     "learned_pixels": 3470,
+     "learned_size": "small",
+     "learned_solidity": 0.97,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 1,
+     "colour": "red",
+     "hsv_pixels": 3837,
+     "hsv_size": "big",
+     "hsv_solidity": 0.86,
+     "learned_pixels": 3837,
+     "learned_size": "big",
+     "learned_solidity": 0.86,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 2,
+     "colour": "blue",
+     "hsv_pixels": 3037,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 3037,
+     "learned_size": "small",
+     "learned_solidity": 0.98,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 3,
+     "colour": "blue",
+     "hsv_pixels": 3216,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 3216,
+     "learned_size": "big",
+     "learned_solidity": 0.85,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 4,
+     "colour": "yellow",
+     "hsv_pixels": 4173,
+     "hsv_size": "small",
+     "hsv_solidity": 0.97,
+     "learned_pixels": 4173,
+     "learned_size": "small",
+     "learned_solidity": 0.97,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 5,
+     "colour": "yellow",
+     "hsv_pixels": 4081,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 4081,
+     "learned_size": "big",
+     "learned_solidity": 0.85,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 1,
+     "slot": 0,
+     "colour": "green",
+     "hsv_pixels": 4031,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 4031,
+     "learned_size": "small",
+     "learned_solidity": 0.98,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 1,
+     "slot": 1,
+     "colour": "blue",
+     "hsv_pixels": 2476,
+     "hsv_size": "big",
+     "hsv_solidity": 0.33,
+     "learned_pixels": 2476,
+     "learned_size": "big",
+     "learned_solidity": 0.33,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 0,
+     "colour": "yellow",
+     "hsv_pixels": 4169,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 4169,
+     "learned_size": "small",
+     "learned_solidity": 0.98,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 1,
+     "colour": "yellow",
+     "hsv_pixels": 4117,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 4117,
+     "learned_size": "big",
+     "learned_solidity": 0.85,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 2,
+     "colour": "green",
+     "hsv_pixels": 4026,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 4026,
+     "learned_size": "small",
+     "learned_solidity": 0.98,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 3,
+     "colour": "green",
+     "hsv_pixels": 4309,
+     "hsv_size": "big",
+     "hsv_solidity": 0.86,
+     "learned_pixels": 4309,
+     "learned_size": "big",
+     "learned_solidity": 0.86,
+     "size_agrees": true,
+     "seconds": null
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 4,
+     "colour": "blue",
+     "hsv_pixels": 2527,
+     "hsv_size": "big",
+     "hsv_solidity": 0.33,
+     "learned_pixels": 2527,
+     "learned_size": "big",
+     "learned_solidity": 0.33,
+     "size_agrees": true,
+     "seconds": null
+    }
+   ]
+  },
+  "fcn_resnet50": {
+   "summary": {
+    "slots": 13,
+    "slots_with_a_mask": 2,
+    "slots_with_a_mask_pct": 15.4,
+    "size_agreement": 1,
+    "size_agreement_pct": 7.7,
+    "mean_seconds": 0.0345
+   },
+   "rows": [
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 0,
+     "colour": "red",
+     "hsv_pixels": 3470,
+     "hsv_size": "small",
+     "hsv_solidity": 0.97,
+     "learned_pixels": 0,
+     "seconds": 0.0521,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 1,
+     "colour": "red",
+     "hsv_pixels": 3837,
+     "hsv_size": "big",
+     "hsv_solidity": 0.86,
+     "learned_pixels": 0,
+     "seconds": 0.0319,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 2,
+     "colour": "blue",
+     "hsv_pixels": 3037,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0315,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 3,
+     "colour": "blue",
+     "hsv_pixels": 3216,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 0,
+     "seconds": 0.0314,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 4,
+     "colour": "yellow",
+     "hsv_pixels": 4173,
+     "hsv_size": "small",
+     "hsv_solidity": 0.97,
+     "learned_pixels": 0,
+     "seconds": 0.0313,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 5,
+     "colour": "yellow",
+     "hsv_pixels": 4081,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 0,
+     "seconds": 0.0315,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 1,
+     "slot": 0,
+     "colour": "green",
+     "hsv_pixels": 4031,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0319,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 1,
+     "slot": 1,
+     "colour": "blue",
+     "hsv_pixels": 2476,
+     "hsv_size": "big",
+     "hsv_solidity": 0.33,
+     "learned_pixels": 1448,
+     "seconds": 0.0345,
+     "learned_size": "big",
+     "learned_solidity": 0.76,
+     "size_agrees": true
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 0,
+     "colour": "yellow",
+     "hsv_pixels": 4169,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0347,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 1,
+     "colour": "yellow",
+     "hsv_pixels": 4117,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 0,
+     "seconds": 0.0342,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 2,
+     "colour": "green",
+     "hsv_pixels": 4026,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0357,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 3,
+     "colour": "green",
+     "hsv_pixels": 4309,
+     "hsv_size": "big",
+     "hsv_solidity": 0.86,
+     "learned_pixels": 0,
+     "seconds": 0.0341,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 4,
+     "colour": "blue",
+     "hsv_pixels": 2527,
+     "hsv_size": "big",
+     "hsv_solidity": 0.33,
+     "learned_pixels": 1626,
+     "seconds": 0.0342,
+     "learned_size": "small",
+     "learned_solidity": 0.97,
+     "size_agrees": false
+    }
+   ]
+  },
+  "deeplabv3_mobilenet_v3_large": {
+   "summary": {
+    "slots": 13,
+    "slots_with_a_mask": 1,
+    "slots_with_a_mask_pct": 7.7,
+    "size_agreement": 1,
+    "size_agreement_pct": 7.7,
+    "mean_seconds": 0.011
+   },
+   "rows": [
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 0,
+     "colour": "red",
+     "hsv_pixels": 3470,
+     "hsv_size": "small",
+     "hsv_solidity": 0.97,
+     "learned_pixels": 0,
+     "seconds": 0.0166,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 1,
+     "colour": "red",
+     "hsv_pixels": 3837,
+     "hsv_size": "big",
+     "hsv_solidity": 0.86,
+     "learned_pixels": 0,
+     "seconds": 0.0109,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 2,
+     "colour": "blue",
+     "hsv_pixels": 3037,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0107,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 3,
+     "colour": "blue",
+     "hsv_pixels": 3216,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 0,
+     "seconds": 0.0104,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 4,
+     "colour": "yellow",
+     "hsv_pixels": 4173,
+     "hsv_size": "small",
+     "hsv_solidity": 0.97,
+     "learned_pixels": 0,
+     "seconds": 0.0104,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 0,
+     "slot": 5,
+     "colour": "yellow",
+     "hsv_pixels": 4081,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 0,
+     "seconds": 0.0103,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 1,
+     "slot": 0,
+     "colour": "green",
+     "hsv_pixels": 4031,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0103,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_237.jpeg",
+     "row": 1,
+     "slot": 1,
+     "colour": "blue",
+     "hsv_pixels": 2476,
+     "hsv_size": "big",
+     "hsv_solidity": 0.33,
+     "learned_pixels": 5032,
+     "seconds": 0.0104,
+     "learned_size": "big",
+     "learned_solidity": 0.65,
+     "size_agrees": true
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 0,
+     "colour": "yellow",
+     "hsv_pixels": 4169,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0111,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 1,
+     "colour": "yellow",
+     "hsv_pixels": 4117,
+     "hsv_size": "big",
+     "hsv_solidity": 0.85,
+     "learned_pixels": 0,
+     "seconds": 0.011,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 2,
+     "colour": "green",
+     "hsv_pixels": 4026,
+     "hsv_size": "small",
+     "hsv_solidity": 0.98,
+     "learned_pixels": 0,
+     "seconds": 0.0104,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 3,
+     "colour": "green",
+     "hsv_pixels": 4309,
+     "hsv_size": "big",
+     "hsv_solidity": 0.86,
+     "learned_pixels": 0,
+     "seconds": 0.0104,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    },
+    {
+     "image": "phone_holodori_257.jpeg",
+     "row": 0,
+     "slot": 4,
+     "colour": "blue",
+     "hsv_pixels": 2527,
+     "hsv_size": "big",
+     "hsv_solidity": 0.33,
+     "learned_pixels": 0,
+     "seconds": 0.0105,
+     "learned_size": null,
+     "learned_solidity": null,
+     "size_agrees": false
+    }
+   ]
+  }
+ }
+}

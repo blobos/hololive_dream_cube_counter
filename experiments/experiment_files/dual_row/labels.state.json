@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "images": {
+    "Screenshot (391).png": {
+      "values": {
+        "red small": 4500,
+        "red big": 400,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 540,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0:0": "red small",
+        "0:1": "red big",
+        "0:2": "blue small",
+        "0:3": "blue big",
+        "0:4": "yellow small",
+        "0:5": "yellow big",
+        "1:0": "green small",
+        "1:1": "green big"
+      },
+      "orb_slot": "1:2",
+      "flag": false
+    },
+    "Screenshot (392).png": {
+      "flag": false,
+      "values": {
+        "red small": 1500,
+        "red big": 175,
+        "blue small": 1800,
+        "blue big": 160,
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0:0": "red small",
+        "0:1": "red big",
+        "0:2": "blue small",
+        "0:3": "blue big",
+        "0:4": "yellow small",
+        "0:5": "green small",
+        "1:0": "green big"
+      },
+      "orb_slot": "1:1"
+    },
+    "Screenshot (394).png": {
+      "values": {
+        "red small": 305,
+        "red big": 5,
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 1300,
+        "yellow big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0:0": "red small",
+        "0:1": "red big",
+        "0:2": "blue small",
+        "0:3": "blue big",
+        "0:4": "yellow small",
+        "0:5": "yellow big",
+        "1:0": "green small",
+        "1:1": "green big"
+      },
+      "orb_slot": "1:2",
+      "flag": false
+    }
+  }
+}

@@ -559,15 +559,6 @@
       "skipped": false,
       "detected": {},
       "orb_slot": null
-    },
-    "Screenshot (178).png": {
-      "values": {
-        "green small": 20
-      },
-      "reviewed": true,
-      "skipped": false,
-      "detected": {},
-      "orb_slot": null
     }
   }
 }

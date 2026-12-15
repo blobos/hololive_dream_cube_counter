@@ -1,0 +1,326 @@
+{
+  "hardware": {
+    "cpu_only": true,
+    "cuda_available": false,
+    "note": "All timings are CPU only: torch reports no usable CUDA device on this machine."
+  },
+  "config": {
+    "engines": [
+      "onnxtr",
+      "rapidocr",
+      "easyocr",
+      "smoldocling"
+    ],
+    "preprocess": [
+      "current",
+      "tight"
+    ],
+    "crop_mode": "fixed",
+    "row_aware": true,
+    "color_normalization": "none",
+    "limit": 2,
+    "images": "experiments/experiment_files/dual_row",
+    "gem_ground_truth": "experiments/experiment_files/dual_row/dual_row_ground_truth.json",
+    "slot_ground_truth": null
+  },
+  "baseline_cells": {},
+  "skipped_engines": [],
+  "inventory": [
+    {
+      "engine": "onnxtr",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 0,
+      "images": 2,
+      "image_accuracy_pct": 0.0,
+      "mismatched_labels": 6,
+      "absolute_error": 15477,
+      "elapsed_seconds": 0.169,
+      "cpu_seconds": 3.065,
+      "average_cpu_utilization_pct": 1810.9,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 0.0845,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "onnxtr",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 0.154,
+      "cpu_seconds": 3.751,
+      "average_cpu_utilization_pct": 2430.7,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 0.077,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "rapidocr",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 7.98,
+      "cpu_seconds": 238.263,
+      "average_cpu_utilization_pct": 2985.7,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 3.99,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "rapidocr",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 1.056,
+      "cpu_seconds": 30.692,
+      "average_cpu_utilization_pct": 2906.6,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 0.528,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "easyocr",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 1.721,
+      "cpu_seconds": 45.504,
+      "average_cpu_utilization_pct": 2643.3,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 0.8605,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "easyocr",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 0.374,
+      "cpu_seconds": 7.539,
+      "average_cpu_utilization_pct": 2015.5,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 0.187,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "smoldocling",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 45.798,
+      "cpu_seconds": 853.243,
+      "average_cpu_utilization_pct": 1863.0,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 22.899,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "smoldocling",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 38.882,
+      "cpu_seconds": 853.307,
+      "average_cpu_utilization_pct": 2194.6,
+      "sample_images": [
+        "Screenshot (391).png",
+        "Screenshot (392).png"
+      ],
+      "seconds_per_image": 19.441,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    }
+  ],
+  "engine_aggregates": [
+    {
+      "engine": "easyocr",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 2.095,
+      "cpu_seconds": 53.043,
+      "seconds_per_image": 0.5238,
+      "average_cpu_utilization_pct": 2531.9
+    },
+    {
+      "engine": "onnxtr",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 0.323,
+      "cpu_seconds": 6.816,
+      "seconds_per_image": 0.0808,
+      "average_cpu_utilization_pct": 2110.2
+    },
+    {
+      "engine": "rapidocr",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 9.036,
+      "cpu_seconds": 268.955,
+      "seconds_per_image": 2.259,
+      "average_cpu_utilization_pct": 2976.5
+    },
+    {
+      "engine": "smoldocling",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 84.68,
+      "cpu_seconds": 1706.55,
+      "seconds_per_image": 21.17,
+      "average_cpu_utilization_pct": 2015.3
+    }
+  ],
+  "ocr_only": [],
+  "failures": [
+    {
+      "engine": "onnxtr",
+      "preprocess": "current",
+      "image": "Screenshot (391).png",
+      "mismatches": {
+        "blue small": {
+          "prediction": 13000,
+          "ground_truth": 1300
+        },
+        "yellow big": {
+          "prediction": 2,
+          "ground_truth": 60
+        },
+        "yellow small": {
+          "prediction": 0,
+          "ground_truth": 1000
+        }
+      }
+    },
+    {
+      "engine": "onnxtr",
+      "preprocess": "current",
+      "image": "Screenshot (392).png",
+      "mismatches": {
+        "blue small": {
+          "prediction": 1,
+          "ground_truth": 1800
+        },
+        "green small": {
+          "prediction": 0,
+          "ground_truth": 860
+        },
+        "yellow small": {
+          "prediction": 0,
+          "ground_truth": 60
+        }
+      }
+    }
+  ],
+  "ocr_failures": []
+}

@@ -1,0 +1,154 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/different_resolution/2048x921",
+    "ground_truth": "experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json",
+    "engine": "easyocr-rec",
+    "reader_mode": "production",
+    "preprocess": "current",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "panel",
+    "row_aware": true,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/rec-only-phone-panel-row-aware/inventory/matrix-easyocr-rec-current-panel.json",
+    "ocr_only": false,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 0
+  },
+  "summary": {
+    "images": 2,
+    "exact_images": 0,
+    "image_accuracy_pct": 0.0,
+    "mismatched_labels": 11,
+    "absolute_error": 189774,
+    "elapsed_seconds": 0.323,
+    "cpu_seconds": 3.92,
+    "average_cpu_utilization_pct": 1213.9
+  },
+  "results": [
+    {
+      "image": "phone_holodori_237.jpeg",
+      "prediction": {
+        "red small": 7000,
+        "red big": 3255,
+        "blue small": 73000,
+        "blue big": 8559,
+        "yellow small": 7000,
+        "yellow big": 6059,
+        "green small": 77006
+      },
+      "ground_truth": {
+        "red small": 4100,
+        "red big": 325,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 7,
+        "absolute_error": 174909,
+        "mismatches": {
+          "blue big": {
+            "prediction": 8559,
+            "ground_truth": 85
+          },
+          "blue small": {
+            "prediction": 73000,
+            "ground_truth": 1300
+          },
+          "green small": {
+            "prediction": 77006,
+            "ground_truth": 100
+          },
+          "red big": {
+            "prediction": 3255,
+            "ground_truth": 325
+          },
+          "red small": {
+            "prediction": 7000,
+            "ground_truth": 4100
+          },
+          "yellow big": {
+            "prediction": 6059,
+            "ground_truth": 60
+          },
+          "yellow small": {
+            "prediction": 7000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "phone_holodori_257.jpeg",
+      "prediction": {
+        "yellow small": 7000,
+        "yellow big": 3579,
+        "green small": 5406,
+        "green big": 505
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 540,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 14865,
+        "mismatches": {
+          "green big": {
+            "prediction": 505,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 5406,
+            "ground_truth": 540
+          },
+          "yellow big": {
+            "prediction": 3579,
+            "ground_truth": 35
+          },
+          "yellow small": {
+            "prediction": 7000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    }
+  ],
+  "cell": {
+    "id": "matrix-easyocr-rec-current-panel",
+    "engine": "easyocr-rec",
+    "preprocess": "current",
+    "crop_mode": "panel",
+    "mode": "matrix",
+    "color_normalization": "none"
+  }
+}

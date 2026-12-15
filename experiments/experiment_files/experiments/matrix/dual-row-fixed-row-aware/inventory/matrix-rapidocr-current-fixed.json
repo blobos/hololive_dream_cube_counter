@@ -1,0 +1,148 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/dual_row",
+    "ground_truth": "experiments/experiment_files/dual_row/dual_row_ground_truth.json",
+    "engine": "rapidocr",
+    "reader_mode": "production",
+    "preprocess": "current",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "fixed",
+    "row_aware": true,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/dual-row-fixed-row-aware/inventory/matrix-rapidocr-current-fixed.json",
+    "ocr_only": false,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 0
+  },
+  "summary": {
+    "images": 3,
+    "exact_images": 2,
+    "image_accuracy_pct": 66.7,
+    "mismatched_labels": 1,
+    "absolute_error": 50,
+    "elapsed_seconds": 14.286
+  },
+  "results": [
+    {
+      "image": "Screenshot (391).png",
+      "prediction": {
+        "red small": 4500,
+        "red big": 400,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 540,
+        "green big": 50
+      },
+      "ground_truth": {
+        "red small": 4500,
+        "red big": 400,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 540,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      }
+    },
+    {
+      "image": "Screenshot (392).png",
+      "prediction": {
+        "red small": 1500,
+        "red big": 175,
+        "blue small": 1800,
+        "blue big": 160,
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "ground_truth": {
+        "red small": 1500,
+        "red big": 175,
+        "blue small": 1800,
+        "blue big": 160,
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      }
+    },
+    {
+      "image": "Screenshot (394).png",
+      "prediction": {
+        "red small": 305,
+        "red big": 55,
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 1300,
+        "yellow big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "ground_truth": {
+        "red small": 305,
+        "red big": 5,
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 1300,
+        "yellow big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 50,
+        "mismatches": {
+          "red big": {
+            "prediction": 55,
+            "ground_truth": 5
+          }
+        }
+      }
+    }
+  ],
+  "cell": {
+    "id": "matrix-rapidocr-current-fixed",
+    "engine": "rapidocr",
+    "preprocess": "current",
+    "crop_mode": "fixed",
+    "mode": "matrix",
+    "color_normalization": "none"
+  }
+}

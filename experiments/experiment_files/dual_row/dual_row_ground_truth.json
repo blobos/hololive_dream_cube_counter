@@ -1,0 +1,47 @@
+{
+  "source_images": 3,
+  "per_image": {
+    "Screenshot (391).png": {
+      "red small": 4500,
+      "red big": 400,
+      "blue small": 1300,
+      "blue big": 85,
+      "yellow small": 1000,
+      "yellow big": 60,
+      "green small": 540,
+      "green big": 50
+    },
+    "Screenshot (392).png": {
+      "red small": 1500,
+      "red big": 175,
+      "blue small": 1800,
+      "blue big": 160,
+      "yellow small": 60,
+      "green small": 860,
+      "green big": 50
+    },
+    "Screenshot (394).png": {
+      "red small": 305,
+      "red big": 5,
+      "blue small": 1600,
+      "blue big": 135,
+      "yellow small": 1300,
+      "yellow big": 85,
+      "green small": 860,
+      "green big": 50
+    }
+  },
+  "totals": {
+    "red small": 6305,
+    "red big": 580,
+    "blue small": 4700,
+    "blue big": 380,
+    "yellow small": 2360,
+    "yellow big": 145,
+    "green small": 2260,
+    "green big": 150
+  },
+  "flagged": [],
+  "unreviewed": [],
+  "skipped": []
+}

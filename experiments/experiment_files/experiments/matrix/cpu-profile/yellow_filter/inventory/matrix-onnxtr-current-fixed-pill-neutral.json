@@ -1,0 +1,150 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/color_experiment_inputs/yellow_filter",
+    "ground_truth": "experiments/experiment_files/color_experiment_labels/yellow_filter_ground_truth.json",
+    "engine": "onnxtr",
+    "reader_mode": "production",
+    "preprocess": "current",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "fixed",
+    "row_aware": false,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "pill-neutral",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/cpu-profile/yellow_filter/inventory/matrix-onnxtr-current-fixed-pill-neutral.json",
+    "ocr_only": false,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 2
+  },
+  "summary": {
+    "images": 2,
+    "exact_images": 0,
+    "image_accuracy_pct": 0.0,
+    "mismatched_labels": 4,
+    "absolute_error": 1235,
+    "elapsed_seconds": 0.116,
+    "cpu_seconds": 1.855,
+    "average_cpu_utilization_pct": 1601.0
+  },
+  "results": [
+    {
+      "image": "Screenshot (124).png",
+      "prediction": {
+        "red small": 4000,
+        "red big": 325,
+        "green small": 40,
+        "yellow small": 0,
+        "yellow big": 0
+      },
+      "ground_truth": {
+        "red small": 4100,
+        "red big": 325,
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 40
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 1135,
+        "mismatches": {
+          "red small": {
+            "prediction": 4000,
+            "ground_truth": 4100
+          },
+          "yellow big": {
+            "prediction": 0,
+            "ground_truth": 35
+          },
+          "yellow small": {
+            "prediction": 0,
+            "ground_truth": 1000
+          }
+        }
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          127.0,
+          179.0,
+          233.0
+        ],
+        "gains": [
+          1.8740156888961792,
+          1.3016760349273682,
+          1.0
+        ],
+        "reference_pixels": 17560,
+        "clipped_pixel_pct": 7.895
+      }
+    },
+    {
+      "image": "Screenshot (125).png",
+      "prediction": {
+        "red small": 4000,
+        "red big": 325,
+        "green small": 820,
+        "green big": 50
+      },
+      "ground_truth": {
+        "red small": 4100,
+        "red big": 325,
+        "green small": 820,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 100,
+        "mismatches": {
+          "red small": {
+            "prediction": 4000,
+            "ground_truth": 4100
+          }
+        }
+      },
+      "color_normalization": {
+        "reference_bgr": [
+          127.0,
+          179.0,
+          233.0
+        ],
+        "gains": [
+          1.8740156888961792,
+          1.3016760349273682,
+          1.0
+        ],
+        "reference_pixels": 14523,
+        "clipped_pixel_pct": 7.102
+      }
+    }
+  ],
+  "cell": {
+    "id": "matrix-onnxtr-current-fixed-pill-neutral",
+    "engine": "onnxtr",
+    "preprocess": "current",
+    "crop_mode": "fixed",
+    "mode": "matrix",
+    "color_normalization": "pill-neutral"
+  }
+}

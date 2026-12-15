@@ -1,0 +1,186 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/dual_row",
+    "ground_truth": "experiments/experiment_files/dual_row/dual_row_ground_truth.json",
+    "engine": "onnxtr",
+    "reader_mode": "production",
+    "preprocess": "current",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "fixed",
+    "row_aware": true,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/dual-row-fixed-row-aware/inventory/matrix-onnxtr-current-fixed.json",
+    "ocr_only": false,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 0
+  },
+  "summary": {
+    "images": 3,
+    "exact_images": 0,
+    "image_accuracy_pct": 0.0,
+    "mismatched_labels": 10,
+    "absolute_error": 27309,
+    "elapsed_seconds": 0.207
+  },
+  "results": [
+    {
+      "image": "Screenshot (391).png",
+      "prediction": {
+        "red small": 4500,
+        "red big": 400,
+        "blue small": 13000,
+        "blue big": 85,
+        "yellow small": 0,
+        "yellow big": 2,
+        "green small": 540,
+        "green big": 50
+      },
+      "ground_truth": {
+        "red small": 4500,
+        "red big": 400,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 540,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 12758,
+        "mismatches": {
+          "blue small": {
+            "prediction": 13000,
+            "ground_truth": 1300
+          },
+          "yellow big": {
+            "prediction": 2,
+            "ground_truth": 60
+          },
+          "yellow small": {
+            "prediction": 0,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (392).png",
+      "prediction": {
+        "red small": 1500,
+        "red big": 175,
+        "blue small": 1,
+        "blue big": 160,
+        "yellow small": 0,
+        "green small": 0,
+        "green big": 50
+      },
+      "ground_truth": {
+        "red small": 1500,
+        "red big": 175,
+        "blue small": 1800,
+        "blue big": 160,
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 2719,
+        "mismatches": {
+          "blue small": {
+            "prediction": 1,
+            "ground_truth": 1800
+          },
+          "green small": {
+            "prediction": 0,
+            "ground_truth": 860
+          },
+          "yellow small": {
+            "prediction": 0,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (394).png",
+      "prediction": {
+        "red small": 305,
+        "red big": 3,
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 13000,
+        "yellow big": 5,
+        "green small": 860,
+        "green big": 0
+      },
+      "ground_truth": {
+        "red small": 305,
+        "red big": 5,
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 1300,
+        "yellow big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 11832,
+        "mismatches": {
+          "green big": {
+            "prediction": 0,
+            "ground_truth": 50
+          },
+          "red big": {
+            "prediction": 3,
+            "ground_truth": 5
+          },
+          "yellow big": {
+            "prediction": 5,
+            "ground_truth": 85
+          },
+          "yellow small": {
+            "prediction": 13000,
+            "ground_truth": 1300
+          }
+        }
+      }
+    }
+  ],
+  "cell": {
+    "id": "matrix-onnxtr-current-fixed",
+    "engine": "onnxtr",
+    "preprocess": "current",
+    "crop_mode": "fixed",
+    "mode": "matrix",
+    "color_normalization": "none"
+  }
+}

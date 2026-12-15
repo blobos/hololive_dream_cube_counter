@@ -1,0 +1,108 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/different_resolution/2048x921",
+    "ground_truth": "experiments/experiment_files/different_resolution/2048x921/diff_res_ground_truth.json",
+    "engine": "rapidocr-rec",
+    "reader_mode": "production",
+    "preprocess": "tight",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "panel",
+    "row_aware": true,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/rec-only-phone-panel-row-aware/inventory/matrix-rapidocr-rec-tight-panel.json",
+    "ocr_only": false,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 0
+  },
+  "summary": {
+    "images": 2,
+    "exact_images": 2,
+    "image_accuracy_pct": 100.0,
+    "mismatched_labels": 0,
+    "absolute_error": 0,
+    "elapsed_seconds": 0.175,
+    "cpu_seconds": 4.194,
+    "average_cpu_utilization_pct": 2396.8
+  },
+  "results": [
+    {
+      "image": "phone_holodori_237.jpeg",
+      "prediction": {
+        "red small": 4100,
+        "red big": 325,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "ground_truth": {
+        "red small": 4100,
+        "red big": 325,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      }
+    },
+    {
+      "image": "phone_holodori_257.jpeg",
+      "prediction": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 540,
+        "green big": 50
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 540,
+        "green big": 50
+      },
+      "score": {
+        "exact": true,
+        "mismatched_labels": 0,
+        "absolute_error": 0,
+        "mismatches": {}
+      }
+    }
+  ],
+  "cell": {
+    "id": "matrix-rapidocr-rec-tight-panel",
+    "engine": "rapidocr-rec",
+    "preprocess": "tight",
+    "crop_mode": "panel",
+    "mode": "matrix",
+    "color_normalization": "none"
+  }
+}

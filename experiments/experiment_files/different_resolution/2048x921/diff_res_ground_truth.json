@@ -1,0 +1,33 @@
+{
+  "source_images": 2,
+  "per_image": {
+    "phone_holodori_237.jpeg": {
+      "red small": 4100,
+      "red big": 325,
+      "blue small": 1300,
+      "blue big": 85,
+      "yellow small": 1000,
+      "yellow big": 60,
+      "green small": 100
+    },
+    "phone_holodori_257.jpeg": {
+      "yellow small": 1000,
+      "yellow big": 35,
+      "green small": 540,
+      "green big": 50
+    }
+  },
+  "totals": {
+    "red small": 4100,
+    "red big": 325,
+    "blue small": 1300,
+    "blue big": 85,
+    "yellow small": 2000,
+    "yellow big": 95,
+    "green small": 640,
+    "green big": 50
+  },
+  "flagged": [],
+  "unreviewed": [],
+  "skipped": []
+}

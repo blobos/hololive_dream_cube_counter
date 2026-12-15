@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "images": {
+    "phone_holodori_237.jpeg": {
+      "values": {
+        "red small": 4100,
+        "red big": 325,
+        "blue small": 1300,
+        "blue big": 85,
+        "yellow small": 1000,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "red small",
+        "1": "red big"
+      },
+      "orb_slot": null
+    },
+    "phone_holodori_257.jpeg": {
+      "values": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 540,
+        "green big": 50
+      },
+      "reviewed": true,
+      "skipped": false,
+      "detected": {
+        "0": "yellow small",
+        "1": "yellow big",
+        "2": "green small",
+        "3": "green big"
+      },
+      "orb_slot": null
+    }
+  }
+}

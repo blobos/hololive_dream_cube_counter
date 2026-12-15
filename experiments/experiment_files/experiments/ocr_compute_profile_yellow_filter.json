@@ -1,0 +1,348 @@
+{
+  "hardware": {
+    "cpu_only": true,
+    "cuda_available": false,
+    "note": "All timings are CPU only: torch reports no usable CUDA device on this machine."
+  },
+  "config": {
+    "engines": [
+      "onnxtr",
+      "rapidocr",
+      "easyocr",
+      "smoldocling"
+    ],
+    "preprocess": [
+      "current",
+      "tight"
+    ],
+    "crop_mode": "fixed",
+    "row_aware": false,
+    "color_normalization": "pill-neutral",
+    "limit": 2,
+    "images": "experiments/experiment_files/color_experiment_inputs/yellow_filter",
+    "gem_ground_truth": "experiments/experiment_files/color_experiment_labels/yellow_filter_ground_truth.json",
+    "slot_ground_truth": null
+  },
+  "baseline_cells": {},
+  "skipped_engines": [],
+  "inventory": [
+    {
+      "engine": "onnxtr",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 0,
+      "images": 2,
+      "image_accuracy_pct": 0.0,
+      "mismatched_labels": 4,
+      "absolute_error": 1235,
+      "elapsed_seconds": 0.116,
+      "cpu_seconds": 1.855,
+      "average_cpu_utilization_pct": 1601.0,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 0.058,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "onnxtr",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 0,
+      "images": 2,
+      "image_accuracy_pct": 0.0,
+      "mismatched_labels": 4,
+      "absolute_error": 74835,
+      "elapsed_seconds": 0.091,
+      "cpu_seconds": 2.188,
+      "average_cpu_utilization_pct": 2400.4,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 0.0455,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "rapidocr",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 5.25,
+      "cpu_seconds": 154.911,
+      "average_cpu_utilization_pct": 2950.4,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 2.625,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "rapidocr",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 0.737,
+      "cpu_seconds": 22.111,
+      "average_cpu_utilization_pct": 3001.3,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 0.3685,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "easyocr",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 1.453,
+      "cpu_seconds": 39.326,
+      "average_cpu_utilization_pct": 2706.4,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 0.7265,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "easyocr",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 0.222,
+      "cpu_seconds": 3.817,
+      "average_cpu_utilization_pct": 1719.6,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 0.111,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "smoldocling",
+      "preprocess": "current",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 30.817,
+      "cpu_seconds": 525.955,
+      "average_cpu_utilization_pct": 1706.7,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 15.4085,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    },
+    {
+      "engine": "smoldocling",
+      "preprocess": "tight",
+      "crop_mode": "fixed",
+      "mode": "matrix",
+      "status": "run",
+      "exact_images": 2,
+      "images": 2,
+      "image_accuracy_pct": 100.0,
+      "mismatched_labels": 0,
+      "absolute_error": 0,
+      "elapsed_seconds": 23.716,
+      "cpu_seconds": 518.569,
+      "average_cpu_utilization_pct": 2186.6,
+      "sample_images": [
+        "Screenshot (124).png",
+        "Screenshot (125).png"
+      ],
+      "seconds_per_image": 11.858,
+      "text_exact": null,
+      "scored_slots": null,
+      "text_accuracy_pct": null,
+      "quantity_exact": null,
+      "quantity_accuracy_pct": null,
+      "parse_ok": null,
+      "mean_confidence": null
+    }
+  ],
+  "engine_aggregates": [
+    {
+      "engine": "easyocr",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 1.675,
+      "cpu_seconds": 43.143,
+      "seconds_per_image": 0.4188,
+      "average_cpu_utilization_pct": 2575.7
+    },
+    {
+      "engine": "onnxtr",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 0.207,
+      "cpu_seconds": 4.043,
+      "seconds_per_image": 0.0518,
+      "average_cpu_utilization_pct": 1953.1
+    },
+    {
+      "engine": "rapidocr",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 5.987,
+      "cpu_seconds": 177.022,
+      "seconds_per_image": 1.4968,
+      "average_cpu_utilization_pct": 2956.8
+    },
+    {
+      "engine": "smoldocling",
+      "cells": 2,
+      "images": 4,
+      "elapsed_seconds": 54.533,
+      "cpu_seconds": 1044.524,
+      "seconds_per_image": 13.6333,
+      "average_cpu_utilization_pct": 1915.4
+    }
+  ],
+  "ocr_only": [],
+  "failures": [
+    {
+      "engine": "onnxtr",
+      "preprocess": "current",
+      "image": "Screenshot (124).png",
+      "mismatches": {
+        "red small": {
+          "prediction": 4000,
+          "ground_truth": 4100
+        },
+        "yellow big": {
+          "prediction": 0,
+          "ground_truth": 35
+        },
+        "yellow small": {
+          "prediction": 0,
+          "ground_truth": 1000
+        }
+      }
+    },
+    {
+      "engine": "onnxtr",
+      "preprocess": "current",
+      "image": "Screenshot (125).png",
+      "mismatches": {
+        "red small": {
+          "prediction": 4000,
+          "ground_truth": 4100
+        }
+      }
+    },
+    {
+      "engine": "onnxtr",
+      "preprocess": "tight",
+      "image": "Screenshot (124).png",
+      "mismatches": {
+        "red small": {
+          "prediction": 41000,
+          "ground_truth": 4100
+        },
+        "yellow big": {
+          "prediction": 0,
+          "ground_truth": 35
+        },
+        "yellow small": {
+          "prediction": 0,
+          "ground_truth": 1000
+        }
+      }
+    },
+    {
+      "engine": "onnxtr",
+      "preprocess": "tight",
+      "image": "Screenshot (125).png",
+      "mismatches": {
+        "red small": {
+          "prediction": 41000,
+          "ground_truth": 4100
+        }
+      }
+    }
+  ],
+  "ocr_failures": []
+}

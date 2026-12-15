@@ -1,0 +1,1576 @@
+{
+  "options": {
+    "images": "experiments/experiment_files/cropped_output",
+    "ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json",
+    "engine": "easyocr-rec",
+    "reader_mode": "production",
+    "preprocess": "tight",
+    "roi_top": 0.72,
+    "trim_x": 0.15,
+    "upscale": 3,
+    "psm": 7,
+    "allowlist": "0123456789.kK",
+    "crop_mode": "none",
+    "row_aware": false,
+    "crop_box": [
+      363,
+      335,
+      1557,
+      560
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "detector": "color",
+    "clip_min_score": 0.0,
+    "color_normalization": "none",
+    "occupancy": "pill",
+    "color_bounds": "current",
+    "min_slot_pct": 5.0,
+    "size_method": "solidity",
+    "area_threshold": 400,
+    "morphology": "current",
+    "output": "experiments/experiment_files/experiments/matrix/rec-only-unfiltered/inventory/matrix-easyocr-rec-tight-none.json",
+    "ocr_only": false,
+    "slot_ground_truth": "experiments/experiment_files/color_experiment_labels/unfiltered_slot_ground_truth.json",
+    "verbose": false,
+    "limit": 0
+  },
+  "summary": {
+    "images": 54,
+    "exact_images": 0,
+    "image_accuracy_pct": 0.0,
+    "mismatched_labels": 122,
+    "absolute_error": 2452198,
+    "elapsed_seconds": 1.201,
+    "cpu_seconds": 28.788,
+    "average_cpu_utilization_pct": 2396.9
+  },
+  "results": [
+    {
+      "image": "Screenshot (237).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (238).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (239).png",
+      "prediction": {
+        "green small": 22609,
+        "yellow small": 71000,
+        "yellow big": 35
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 260
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 92349,
+        "mismatches": {
+          "green small": {
+            "prediction": 22609,
+            "ground_truth": 260
+          },
+          "yellow small": {
+            "prediction": 71000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (240).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 1609
+      },
+      "ground_truth": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 22458,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 1609,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (241).png",
+      "prediction": {
+        "blue small": 61800,
+        "blue big": 21609,
+        "green small": 1860,
+        "green big": 50
+      },
+      "ground_truth": {
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 82449,
+        "mismatches": {
+          "blue big": {
+            "prediction": 21609,
+            "ground_truth": 160
+          },
+          "blue small": {
+            "prediction": 61800,
+            "ground_truth": 1800
+          },
+          "green small": {
+            "prediction": 1860,
+            "ground_truth": 860
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (242).png",
+      "prediction": {
+        "green small": 28609,
+        "green big": 1509,
+        "yellow small": 609
+      },
+      "ground_truth": {
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 29757,
+        "mismatches": {
+          "green big": {
+            "prediction": 1509,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 28609,
+            "ground_truth": 860
+          },
+          "yellow small": {
+            "prediction": 609,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (243).png",
+      "prediction": {
+        "blue small": 61800,
+        "blue big": 21609,
+        "green small": 18609,
+        "red small": 71000,
+        "green big": 506,
+        "red big": 1009
+      },
+      "ground_truth": {
+        "red small": 1000,
+        "red big": 100,
+        "blue small": 1800,
+        "blue big": 160,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 6,
+        "absolute_error": 170563,
+        "mismatches": {
+          "blue big": {
+            "prediction": 21609,
+            "ground_truth": 160
+          },
+          "blue small": {
+            "prediction": 61800,
+            "ground_truth": 1800
+          },
+          "green big": {
+            "prediction": 506,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 18609,
+            "ground_truth": 860
+          },
+          "red big": {
+            "prediction": 1009,
+            "ground_truth": 100
+          },
+          "red small": {
+            "prediction": 71000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (244).png",
+      "prediction": {
+        "blue small": 61600,
+        "blue big": 21359,
+        "green small": 18609,
+        "green big": 50,
+        "yellow small": 606
+      },
+      "ground_truth": {
+        "blue small": 1600,
+        "blue big": 135,
+        "yellow small": 60,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 99519,
+        "mismatches": {
+          "blue big": {
+            "prediction": 21359,
+            "ground_truth": 135
+          },
+          "blue small": {
+            "prediction": 61600,
+            "ground_truth": 1600
+          },
+          "green small": {
+            "prediction": 18609,
+            "ground_truth": 860
+          },
+          "yellow small": {
+            "prediction": 606,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (245).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 71000,
+        "yellow big": 135
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 91009,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow big": {
+            "prediction": 135,
+            "ground_truth": 35
+          },
+          "yellow small": {
+            "prediction": 71000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (246).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 1609
+      },
+      "ground_truth": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 22458,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 1609,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (247).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (248).png",
+      "prediction": {
+        "green small": 28609,
+        "green big": 1509
+      },
+      "ground_truth": {
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 29208,
+        "mismatches": {
+          "green big": {
+            "prediction": 1509,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 28609,
+            "ground_truth": 860
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (249).png",
+      "prediction": {
+        "blue small": 21500,
+        "blue big": 1859,
+        "green small": 1860,
+        "green big": 50,
+        "yellow small": 406
+      },
+      "ground_truth": {
+        "blue small": 1500,
+        "blue big": 85,
+        "yellow small": 40,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 23140,
+        "mismatches": {
+          "blue big": {
+            "prediction": 1859,
+            "ground_truth": 85
+          },
+          "blue small": {
+            "prediction": 21500,
+            "ground_truth": 1500
+          },
+          "green small": {
+            "prediction": 1860,
+            "ground_truth": 860
+          },
+          "yellow small": {
+            "prediction": 406,
+            "ground_truth": 40
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (250).png",
+      "prediction": {
+        "green small": 28609,
+        "green big": 1509
+      },
+      "ground_truth": {
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 29208,
+        "mismatches": {
+          "green big": {
+            "prediction": 1509,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 28609,
+            "ground_truth": 860
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (251).png",
+      "prediction": {
+        "red small": 24400,
+        "red big": 13259,
+        "green small": 21009
+      },
+      "ground_truth": {
+        "red small": 4400,
+        "red big": 325,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 53843,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "red big": {
+            "prediction": 13259,
+            "ground_truth": 325
+          },
+          "red small": {
+            "prediction": 24400,
+            "ground_truth": 4400
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (252).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 1609
+      },
+      "ground_truth": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 22458,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 1609,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (253).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 1609
+      },
+      "ground_truth": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 22458,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 1609,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (254).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (255).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (256).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (257).png",
+      "prediction": {
+        "red small": 64100,
+        "red big": 23259,
+        "green small": 11009,
+        "yellow small": 61100,
+        "yellow big": 606
+      },
+      "ground_truth": {
+        "red small": 4100,
+        "red big": 325,
+        "yellow small": 1100,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 5,
+        "absolute_error": 154389,
+        "mismatches": {
+          "green small": {
+            "prediction": 11009,
+            "ground_truth": 100
+          },
+          "red big": {
+            "prediction": 23259,
+            "ground_truth": 325
+          },
+          "red small": {
+            "prediction": 64100,
+            "ground_truth": 4100
+          },
+          "yellow big": {
+            "prediction": 606,
+            "ground_truth": 60
+          },
+          "yellow small": {
+            "prediction": 61100,
+            "ground_truth": 1100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (258).png",
+      "prediction": {
+        "blue small": 22109,
+        "blue big": 710,
+        "green small": 11009
+      },
+      "ground_truth": {
+        "blue small": 210,
+        "blue big": 10,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 33508,
+        "mismatches": {
+          "blue big": {
+            "prediction": 710,
+            "ground_truth": 10
+          },
+          "blue small": {
+            "prediction": 22109,
+            "ground_truth": 210
+          },
+          "green small": {
+            "prediction": 11009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (259).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (260).png",
+      "prediction": {
+        "blue small": 21909,
+        "blue big": 10,
+        "green small": 21009,
+        "yellow small": 61100,
+        "yellow big": 356
+      },
+      "ground_truth": {
+        "blue small": 190,
+        "blue big": 10,
+        "yellow small": 1100,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 102949,
+        "mismatches": {
+          "blue small": {
+            "prediction": 21909,
+            "ground_truth": 190
+          },
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow big": {
+            "prediction": 356,
+            "ground_truth": 35
+          },
+          "yellow small": {
+            "prediction": 61100,
+            "ground_truth": 1100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (261).png",
+      "prediction": {
+        "green small": 25409,
+        "yellow small": 15509,
+        "yellow big": 359,
+        "green big": 50
+      },
+      "ground_truth": {
+        "yellow small": 550,
+        "yellow big": 35,
+        "green small": 540,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 40152,
+        "mismatches": {
+          "green small": {
+            "prediction": 25409,
+            "ground_truth": 540
+          },
+          "yellow big": {
+            "prediction": 359,
+            "ground_truth": 35
+          },
+          "yellow small": {
+            "prediction": 15509,
+            "ground_truth": 550
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (262).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (263).png",
+      "prediction": {
+        "green small": 2100
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 2000,
+        "mismatches": {
+          "green small": {
+            "prediction": 2100,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (264).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (265).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 7609
+      },
+      "ground_truth": {
+        "yellow small": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 28458,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 7609,
+            "ground_truth": 60
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (266).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (267).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (268).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (269).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (270).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (271).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (272).png",
+      "prediction": {
+        "green small": 21009,
+        "red small": 22259,
+        "red big": 475,
+        "yellow small": 61609
+      },
+      "ground_truth": {
+        "red small": 225,
+        "red big": 5,
+        "yellow small": 160,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 104862,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "red big": {
+            "prediction": 475,
+            "ground_truth": 5
+          },
+          "red small": {
+            "prediction": 22259,
+            "ground_truth": 225
+          },
+          "yellow small": {
+            "prediction": 61609,
+            "ground_truth": 160
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (273).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 21409
+      },
+      "ground_truth": {
+        "yellow small": 140,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 42178,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 21409,
+            "ground_truth": 140
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (274).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (275).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (276).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 1000,
+        "yellow big": 35
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (277).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (278).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 71000,
+        "yellow big": 135
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 91009,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow big": {
+            "prediction": 135,
+            "ground_truth": 35
+          },
+          "yellow small": {
+            "prediction": 71000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (279).png",
+      "prediction": {
+        "green small": 21009
+      },
+      "ground_truth": {
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 1,
+        "absolute_error": 20909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (280).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 12709,
+        "yellow big": 710
+      },
+      "ground_truth": {
+        "yellow small": 270,
+        "yellow big": 10,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 34048,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow big": {
+            "prediction": 710,
+            "ground_truth": 10
+          },
+          "yellow small": {
+            "prediction": 12709,
+            "ground_truth": 270
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (281).png",
+      "prediction": {
+        "blue small": 21500,
+        "blue big": 1859,
+        "green small": 18609,
+        "green big": 50
+      },
+      "ground_truth": {
+        "blue small": 1500,
+        "blue big": 85,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 39523,
+        "mismatches": {
+          "blue big": {
+            "prediction": 1859,
+            "ground_truth": 85
+          },
+          "blue small": {
+            "prediction": 21500,
+            "ground_truth": 1500
+          },
+          "green small": {
+            "prediction": 18609,
+            "ground_truth": 860
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (282).png",
+      "prediction": {
+        "green small": 28609,
+        "yellow small": 21409,
+        "green big": 750
+      },
+      "ground_truth": {
+        "yellow small": 140,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 49718,
+        "mismatches": {
+          "green big": {
+            "prediction": 750,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 28609,
+            "ground_truth": 860
+          },
+          "yellow small": {
+            "prediction": 21409,
+            "ground_truth": 140
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (283).png",
+      "prediction": {
+        "blue small": 61200,
+        "blue big": 1859,
+        "green small": 18609,
+        "yellow small": 40,
+        "green big": 506
+      },
+      "ground_truth": {
+        "blue small": 1200,
+        "blue big": 85,
+        "yellow small": 40,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 79979,
+        "mismatches": {
+          "blue big": {
+            "prediction": 1859,
+            "ground_truth": 85
+          },
+          "blue small": {
+            "prediction": 61200,
+            "ground_truth": 1200
+          },
+          "green big": {
+            "prediction": 506,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 18609,
+            "ground_truth": 860
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (284).png",
+      "prediction": {
+        "green small": 28609,
+        "yellow small": 71000,
+        "yellow big": 35,
+        "green big": 150
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 97849,
+        "mismatches": {
+          "green big": {
+            "prediction": 150,
+            "ground_truth": 50
+          },
+          "green small": {
+            "prediction": 28609,
+            "ground_truth": 860
+          },
+          "yellow small": {
+            "prediction": 71000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (285).png",
+      "prediction": {
+        "green small": 28609,
+        "yellow small": 1000,
+        "yellow big": 359,
+        "green big": 50
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 860,
+        "green big": 50
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 28073,
+        "mismatches": {
+          "green small": {
+            "prediction": 28609,
+            "ground_truth": 860
+          },
+          "yellow big": {
+            "prediction": 359,
+            "ground_truth": 35
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (286).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 41100,
+        "yellow big": 60
+      },
+      "ground_truth": {
+        "yellow small": 1100,
+        "yellow big": 60,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 2,
+        "absolute_error": 60909,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 41100,
+            "ground_truth": 1100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (287).png",
+      "prediction": {
+        "blue small": 25109,
+        "blue big": 710,
+        "green small": 720
+      },
+      "ground_truth": {
+        "blue small": 510,
+        "blue big": 10,
+        "green small": 20
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 25999,
+        "mismatches": {
+          "blue big": {
+            "prediction": 710,
+            "ground_truth": 10
+          },
+          "blue small": {
+            "prediction": 25109,
+            "ground_truth": 510
+          },
+          "green small": {
+            "prediction": 720,
+            "ground_truth": 20
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (288).png",
+      "prediction": {
+        "blue small": 27309,
+        "blue big": 1359,
+        "green small": 11009,
+        "yellow small": 61009
+      },
+      "ground_truth": {
+        "blue small": 730,
+        "blue big": 35,
+        "yellow small": 100,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 4,
+        "absolute_error": 99721,
+        "mismatches": {
+          "blue big": {
+            "prediction": 1359,
+            "ground_truth": 35
+          },
+          "blue small": {
+            "prediction": 27309,
+            "ground_truth": 730
+          },
+          "green small": {
+            "prediction": 11009,
+            "ground_truth": 100
+          },
+          "yellow small": {
+            "prediction": 61009,
+            "ground_truth": 100
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (289).png",
+      "prediction": {
+        "green small": 21009,
+        "red small": 13159,
+        "red big": 715,
+        "yellow small": 2509,
+        "yellow big": 106
+      },
+      "ground_truth": {
+        "red small": 315,
+        "red big": 15,
+        "yellow small": 250,
+        "yellow big": 10,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 5,
+        "absolute_error": 36808,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "red big": {
+            "prediction": 715,
+            "ground_truth": 15
+          },
+          "red small": {
+            "prediction": 13159,
+            "ground_truth": 315
+          },
+          "yellow big": {
+            "prediction": 106,
+            "ground_truth": 10
+          },
+          "yellow small": {
+            "prediction": 2509,
+            "ground_truth": 250
+          }
+        }
+      }
+    },
+    {
+      "image": "Screenshot (326).png",
+      "prediction": {
+        "green small": 21009,
+        "yellow small": 71000,
+        "yellow big": 135
+      },
+      "ground_truth": {
+        "yellow small": 1000,
+        "yellow big": 35,
+        "green small": 100
+      },
+      "score": {
+        "exact": false,
+        "mismatched_labels": 3,
+        "absolute_error": 91009,
+        "mismatches": {
+          "green small": {
+            "prediction": 21009,
+            "ground_truth": 100
+          },
+          "yellow big": {
+            "prediction": 135,
+            "ground_truth": 35
+          },
+          "yellow small": {
+            "prediction": 71000,
+            "ground_truth": 1000
+          }
+        }
+      }
+    }
+  ],
+  "cell": {
+    "id": "matrix-easyocr-rec-tight-none",
+    "engine": "easyocr-rec",
+    "preprocess": "tight",
+    "crop_mode": "none",
+    "mode": "matrix",
+    "color_normalization": "none"
+  }
+}
