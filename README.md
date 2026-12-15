@@ -2,7 +2,7 @@
 
 Counts the gems on a Hololive Dreams member board from screenshots, then adds the quantities you type in from your inventory.
 
-<img width="649" height="1242" alt="the counter output" src="https://github.com/user-attachments/assets/e5b1783f-d83c-4db9-9020-6e1aaf9ac7fd" />
+<img width="512" height="619" alt="the counter output" src="./assets/gradio-ui.png" />
 
 <img width="1280" height="720" alt="a member board" src="https://github.com/user-attachments/assets/18568926-1fdd-484f-ad27-e5cd59e0aa3e" />
 
