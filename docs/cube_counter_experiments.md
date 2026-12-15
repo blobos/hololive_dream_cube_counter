@@ -108,6 +108,10 @@ python -m experiments.experiment_scripts.run_counter_experiments \
 
 ## Alternative OCR engines
 
+The completed engine/preprocessing matrix and the exact evaluation-set description are summarized
+in [OCR experiments](./ocr_experiments.md); the detailed machine-readable run is in the
+[OCR engine matrix](../experiments/experiment_files/experiments/ocr_engine_matrix.md).
+
 `--engine` accepts three more readers besides EasyOCR and Tesseract. Each lives behind an adapter in `experiments/experiment_scripts/ocr_engines.py` and returns a plain `recognize(image) -> str` callable, so it plugs into the same `ocr_recognizer` hook the production pipeline exposes.
 
 | Engine | Adapter behavior | Notes |
@@ -153,7 +157,7 @@ The 1080p set is not entirely single-row: `Screenshot (243).png` holds six gems 
 
 Two limits found while checking that set:
 
-- Pill selection is size-based, so a bright capsule that happens to match the item-pill size joins the cluster. In 7 of the 55 yellow-filtered images the 99th-percentile white balance and the cast push one extra capsule (about 125x36 px, sitting above the item row) into the cluster, which the fixed provider would read as an extra one-pill row. Filtered 1080p therefore stays on the pill-neutral path; row-aware is verified unfiltered only.
+- Pill selection is size-based, so a bright capsule that happens to match the item-pill size joins the cluster. The original 55-image yellow-filter run found one extra capsule in 7 images; that result predates removal of duplicate Screenshot 178. A rerun on the 54-image working set with row-aware counting and no color normalization scored 0/54 exact, with 164 mismatched labels and 73,803 absolute quantity error. Its per-image failures are preserved in [`yellow-rows-fixed-dedup.json`](../experiments/experiment_files/experiments/yellow-rows-fixed-dedup.json); the separate pill-neutral path scores 54/54.
 - `geometry_from_crop` sizes the tile from the crop box when it sees one row, and from the column pitch when it sees several. The pitch path is what makes 243 work; the single-row path is what keeps the other 53 identical to production.
 
 ## Per-slot OCR scoring
@@ -226,7 +230,7 @@ This tests the unit helpers and production regression suite. The experiment runn
 | Oct 22, 12:16 onward | Alternative detector | Added an optional template-matching route using saved gem patches and a `0.85` match-score cutoff. | It remains an alternative; the latest config selects `DETECTOR="color"`. No reason or comparative result for preferring color over templates is recorded. |
 | Oct 22, 12:16–12:40 | OCR ROI/performance | Changed the text ROI start from 80% to 72% of strip height. The comment explicitly says 80% cut the digits in half. The final path uses 3× upscaling, trims 15% from each side, normalizes contrast, and first tries EasyOCR recognition without text detection, falling back to `readtext()`. | The ROI change has an explicit failure reason. The recognition shortcut is described as faster; the fallback remains for cases where `recognize()` fails. See [12:16](./colab-revisions/cube_counter_2026-10-22_1216_r001.ipynb) and [12:40](./colab-revisions/cube_counter_2026-10-22_1240_r001.ipynb). |
 | Dec 3 | Multi-row dialogs | Added `--row-aware` to the experiment runner and `experiments/experiment_scripts/row_counting.py`: locate the panel, cut one full-width strip per quantity-pill row, count each row separately, then sum the per-row inventories by label. | On `phone_holodori_237.jpeg` the two-row crop was read as one strip: `find_occupied_slots` returned `[0, 1]`, so `--crop-mode panel` predicted `red small 100` / `red big 6258` and scored 1/2. Row-aware counting scores 2/2 exact (`diff_res_rows.json`); the orb is still dropped by the colour-dominance check. |
-| Dec 3 | Row-aware geometry provider | Split row-aware counting from dialog detection: `row_counting.geometry_from_crop` keeps the hard-coded `CROP_BOX`'s left/right/pitch and measures only the pills/rows down the whole image height, so the fixed 1080p path can count wrapped dialogs without a taller crop or any panel detection. `build_row_strips` now carries an explicit per-row gem window (row 0 = the production `GEM_ZONE_BOTTOM_FRAC` window of the crop box), and a pill that maps outside the six-column grid prints a warning instead of being dropped silently. | The 54-image unfiltered 1080p set is 54/54 exact under `--crop-mode fixed --row-aware` (`unfiltered-rows-fixed.json`, zero absolute error), matching the shipped counter, and the phone pair stays 2/2 (`diff_res_rows-recheck.json`). That set does contain one wrapped 1080p dialog — `Screenshot (243).png`, six gems then the orb on a second row 232 px lower — so the wrapped branch is verified on a real capture, not only on drawn dialogs. On the yellow-filtered set, 7 of 55 images add a stray same-size capsule to the pill cluster, so row-aware stays unfiltered-only. |
+| Dec 3 | Row-aware geometry provider | Split row-aware counting from dialog detection: `row_counting.geometry_from_crop` keeps the hard-coded `CROP_BOX`'s left/right/pitch and measures only the pills/rows down the whole image height, so the fixed 1080p path can count wrapped dialogs without a taller crop or any panel detection. `build_row_strips` now carries an explicit per-row gem window (row 0 = the production `GEM_ZONE_BOTTOM_FRAC` window of the crop box), and a pill that maps outside the six-column grid prints a warning instead of being dropped silently. | The 54-image unfiltered 1080p set is 54/54 exact under `--crop-mode fixed --row-aware` (`unfiltered-rows-fixed.json`, zero absolute error), matching the shipped counter, and the phone pair stays 2/2 (`diff_res_rows-recheck.json`). That set does contain one wrapped 1080p dialog — `Screenshot (243).png`, six gems then the orb on a second row 232 px lower — so the wrapped branch is verified on a real capture, not only on drawn dialogs. The original yellow-filter result is historical and was measured on 55 images; the deduplicated unnormalized rerun scored 0/54 exact (`yellow-rows-fixed-dedup.json`). |
 
 ## HSV color-bound states
 
@@ -268,6 +272,9 @@ The latest main OCR configuration is in [the final revision](./colab-revisions/c
 ## Gem-detection and framework-family experiments
 
 The experiments above all vary the *quantity OCR*. A later round varied the *gem detector* instead, and added the framework families that compete with the hand-written HSV masks rather than with the OCR engines. The full write-up is in [Framework families](./framework_families.md); the short version:
+
+The pretrained segmentation comparison has its own report in
+[segmentation experiments](./segmentation_experiments.md).
 
 | What was measured | Result |
 |---|---|

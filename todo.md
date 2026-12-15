@@ -3,8 +3,8 @@
 Remaining work before the CIS606 submission. Everything in `docs/` is written and every number in
 it is reproducible; this list is what is still open.
 
-Status at the time of writing: 201 tests pass, 54/54 exact inventories on the unfiltered set,
-55/55 on the colour-cast set with pill-neutral white balance.
+Status at the time of writing: 209 tests pass, 54/54 exact inventories on the unfiltered set,
+and 54/54 on the deduplicated colour-cast set with pill-neutral white balance.
 
 ---
 
@@ -34,8 +34,10 @@ cost. Moving them out of `experiments/` is the remaining packaging step:
 
 Notes:
 
-- Row-aware needs the colour detector and `--color-normalization none`. It is unfiltered-only:
-  on the yellow-filtered set, 7 of 55 images add a stray same-size capsule to the pill cluster.
+- Row-aware needs the colour detector and `--color-normalization none`. It is validated on the
+  unfiltered set; the deduplicated yellow-filter run without normalization scored 0/54 exact
+  (`yellow-rows-fixed-dedup.json`). The earlier 7/55 stray-capsule note refers to the original
+  pre-dedup set.
 - `--crop-mode panel` and `--crop-mode fixed` are two geometry providers for the same row counter.
   `fixed` keeps the hard-coded left/right/pitch and measures only the rows, so a single-row 1080p
   dialog is unchanged by construction.
@@ -43,7 +45,7 @@ Notes:
   drops out on its own as an occupied pill with no dominant gem colour, so nothing may exclude it
   by position — a dialog without an orb would then lose a real gem.
 
-Validated after promotion (201 tests pass):
+Validated after promotion (202 tests pass):
 
 - 54/54 exact on the unfiltered 1080p archive under `--row-aware`: all eight totals match the
   committed ground truth (`unfiltered-rows-fixed.json` is 54/54, zero absolute error).
@@ -98,6 +100,10 @@ Verified: `8/8 exact images (100.0%); 0 mismatched labels; absolute quantity err
 
 These are not code tasks, but they constrain what the paper can claim.
 
+- [x] **Report cross-cohort model coverage accurately.** OCR ablations cover all
+      four supported cohorts (113 images total); segmentation comparisons cover
+      408 slots. Alternate OCR cohorts have inventory-level scoring only, while
+      slot-level OCR text scoring is available for the unfiltered set.
 - [ ] **Do not quote per-class accuracies.** `red small` and `red big` have 5 labelled slots each;
       `green small` is 40% of the data. Aggregate figures (54/54, 136/136) are fine. Per-class
       figures should be reported as counts (`5/5`), not rates.

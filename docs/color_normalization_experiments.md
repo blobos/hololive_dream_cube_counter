@@ -1,7 +1,7 @@
 # Color-normalization experiment log
 
-The normalization candidate is experimental and is not used by
-`cube_counter.py`. The runner's default remains no color correction.
+Pill-neutral normalization is available through
+`--color-normalization pill-neutral`, but remains disabled by default.
 
 ## Accuracy method
 
@@ -32,7 +32,10 @@ re-created from the ignored `experiments/experiment_files/test_input/`:
 | Dataset | Images | Resolution |
 |---|---:|---:|
 | `Screenshots.7z` (filter-off control) | 54 | 1920×1080 |
-| `Screenshot_yellow_filter.7z` | 55 | 1920×1080 |
+| `Screenshot_yellow_filter.7z` | 55 archived; 54 in the deduplicated working set | 1920×1080 |
+
+Screenshots 177 and 178 share the same inventory label; the working set and
+ground truth omit 178. The original archive is retained unchanged.
 
 Each dataset has its own label state and exported ground-truth file. The image
 and archive directories are ignored; the compact labels and experiment reports
@@ -135,11 +138,31 @@ tiles by color-mask dominance.
 | 2026-11-30 | Yellow filter, 55 images | Pill-neutral, pre-fix | 54/55 (98.2%) | 1 | 50 | The only mismatch, Screenshot 133, was its final green-big slot being discarded before OCR. |
 | 2026-11-30 | Filter-off, 54 images | No correction, after orb fix | 54/54 (100.0%) | 0 | 0 | All inventories match ground truth, including Screenshot 243's final red-big quantity of 100. |
 | 2026-11-30 | Yellow filter, 55 images | Pill-neutral, after orb fix | 55/55 (100.0%) | 0 | 0 | Screenshot 133 now predicts green big = 50; OCR reads `50`. |
+| 2026-12-13 | Yellow filter, 54 unique images | No correction, after duplicate removal | 0/54 (0.0%) | 127 | 47,105 | Full per-image records: `yellow-before-dedup.json`. |
+| 2026-12-13 | Yellow filter, 54 unique images | Pill-neutral, after duplicate removal | 54/54 (100.0%) | 0 | 0 | Full per-image records: `yellow-pill-neutral-dedup.json`. |
+| 2026-12-13 | Filter-off, 54 images | Pill-neutral, after orb fix | 54/54 (100.0%) | 0 | 0 | Full per-image records: `unfiltered-pill-neutral-orb-fix.json`. |
 
-The post-fix reports are
-[`unfiltered-after-orb-fix.json`](../experiments/experiment_files/experiments/unfiltered-after-orb-fix.json)
-and
-[`yellow-pill-neutral-orb-fix.json`](../experiments/experiment_files/experiments/yellow-pill-neutral-orb-fix.json).
+The 55-image results above are the original runs. Screenshots 177 and 178 have
+the same inventory label; 178 has since been removed from the yellow-filter
+working set. The current comparison uses 54 unique yellow-filter images.
+
+| Variant | Filter-off | Yellow filter | Aggregate |
+|---|---:|---:|---:|
+| No correction | 54/54 | 0/54 | 54/108 |
+| Pill-neutral | 54/54 | 54/54 | 108/108 |
+
+The aggregate combines only the two disjoint 54-image evaluation sets; it does
+not include the overlapping 8-image sample fixture or the separate layout
+captures. Per-image result and failure records:
+
+- Filter-off, no correction:
+  [`unfiltered-after-orb-fix.json`](../experiments/experiment_files/experiments/unfiltered-after-orb-fix.json).
+- Filter-off, pill-neutral:
+  [`unfiltered-pill-neutral-orb-fix.json`](../experiments/experiment_files/experiments/unfiltered-pill-neutral-orb-fix.json).
+- Yellow filter, no correction:
+  [`yellow-before-dedup.json`](../experiments/experiment_files/experiments/yellow-before-dedup.json).
+- Yellow filter, pill-neutral:
+  [`yellow-pill-neutral-dedup.json`](../experiments/experiment_files/experiments/yellow-pill-neutral-dedup.json).
 
 For Screenshot 133, pill-neutral sampled BGR `[127, 179, 232]` and used gains
 `[1.874, 1.302, 1.004]`. The reported 8.389% is the share of pixels where at
@@ -150,7 +173,6 @@ distort some pixel colors by changing channel ratios, so it remains relevant
 to assess separately. It did not cause Screenshot 133's old missing quantity:
 the post-fix debug run detects the final green-big tile and OCRs `50`.
 
-All 55 yellow-filter images supplied a reference sample, with BGR values
-ranging from `[126, 178, 232]` to `[127, 179, 233]`. The updated results match
-both provided 1080p datasets, but they do not establish robustness across other
-filter strengths or responsive layouts.
+All 54 unique yellow-filter images supplied a reference sample in the rerun.
+The updated results match both provided 1080p datasets, but they do not
+establish robustness across other filter strengths or responsive layouts.

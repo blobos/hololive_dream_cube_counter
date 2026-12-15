@@ -1,9 +1,10 @@
-# Framework families and gem-detection experiments
+# Framework-family overview and gem-detection experiments
 
-This document records the framework-family evidence for the project: which deep-learning
-families were reviewed, how each was measured, and what the numbers say. It also records the
-HSV bound provenance work, because the shipped colour bounds are hand-tuned constants and the
-data now shows what the measured values actually are.
+This document summarizes the framework-family evidence and gem-detection experiments. The
+standalone [OCR experiments](./ocr_experiments.md) and
+[segmentation experiments](./segmentation_experiments.md) contain the detailed methods and
+results. This page also records HSV bound provenance, because the shipped colour bounds are
+hand-tuned constants and the data shows what the measured values actually are.
 
 **Every number here is CPU-only.** `torch.cuda.is_available()` is `False` on this machine: torch
 is a CUDA 13 build and the installed driver reports 12.4. All timings are wall-clock on CPU and
@@ -11,12 +12,20 @@ are load-dependent, so compare accuracy across rows and treat seconds as rough c
 
 Companion documents:
 
-- [Cube counter experiments](./cube_counter_experiments.md) — the chronological experiment log,
-  HSV bound history, and the OCR chain.
+- [OCR experiments](./ocr_experiments.md) — engine/preprocessing matrix, per-slot scoring, and
+  recognizer family evidence.
+- [Segmentation experiments](./segmentation_experiments.md) — pretrained masks versus the
+  hand-written HSV masks.
+- [Cube counter experiments](./cube_counter_experiments.md) — chronological notebook analysis,
+  HSV bound history, and the historical OCR chain.
 - [Colour normalization experiments](./color_normalization_experiments.md) — the pill-referenced
-  white balance that takes the colour-cast set from 0/55 to 55/55.
-- [OCR engine matrix](../experiments/experiment_files/experiments/ocr_engine_matrix.md) — the
-  engine x preprocessing accuracy and cost tables this document summarises.
+  white balance that takes the deduplicated colour-cast set from 0/54 to 54/54.
+
+The headline family table below uses the labelled unfiltered benchmark. Separate
+OCR ablations now cover all four supported cohorts (113 images total), while
+the segmentation comparison covers 408 slots across those cohorts. Alternate
+OCR cohorts have inventory labels but no per-slot OCR text labels; detailed
+results and failure records are linked from the standalone reports.
 
 ## Summary
 
@@ -29,29 +38,10 @@ Companion documents:
 | Dual-encoder contrastive VLM | CLIP ViT-B/32, zero-shot | 128/136 slots, 39/54 images | n/a | Works, but loses to hand-tuned HSV. |
 | Pretrained semantic segmentation | FCN-ResNet50, DeepLabV3-MobileNetV3 | 2/189 and 72/189 masks | n/a | Wrong tool: COCO has no gem class. |
 
-The four OCR-side engines are **not four families** either, and the details were checked against the
-actual downloaded weights rather than assumed from the model names:
-
-| Engine | Detector | Recogniser sequence model |
-|---|---|---|
-| EasyOCR | CRAFT (VGG16 backbone, `basenet.slice1-5`) | **bidirectional LSTM** (1024x256 `weight_ih_l0` + `_reverse`) |
-| RapidOCR | DBNet (`PP-OCRv6_det_small`, conv-only) | **convolutional, no recurrence** (`PP-OCRv6_rec_small`: 57 Conv, 13 MatMul, 0 LSTM/GRU) |
-| OnnxTR | DBNet (disabled here: recognition-only) | **CRNN** (`crnn_mobilenet_v3_small`) |
-| SmolDocling | none | **generative Idefics3 VLM** |
-
-So the honest count is **three** recogniser families, not four and not one:
-
-1. **CNN + BiLSTM + CTC** — EasyOCR. The `SequenceModeling.1.rnn` keys with both `_l0` and
-   `_l0_reverse` prove the recurrence.
-2. **Fully convolutional / attention-based CTC** — RapidOCR's PP-OCRv6. Zero LSTM or GRU operators
-   in the graph; sequence modelling happens through convolution and MatMul.
-3. **Generative transformer VLM** — SmolDocling, an Idefics3 vision-encoder-to-language-model stack.
-
-OnnxTR's CRNN is a fourth *implementation* but belongs to family 1 structurally (MobileNetV3
-feature extractor + recurrent head), so it is grouped there rather than counted separately. CLIP and
-the segmentation models add two families that act on the *gem tile* rather than the quantity text,
-which is why they are the interesting comparison: they compete with the hand-written HSV detector,
-not with EasyOCR.
+The OCR engines represent three recognizer families, not four: EasyOCR and OnnxTR are recurrent
+CRNN-style systems, RapidOCR's PP-OCRv6 is fully convolutional/attention-based CTC, and SmolDocling
+is a generative vision-language model. The downloaded-weight evidence and the engine results are
+documented in the [OCR experiments report](./ocr_experiments.md).
 
 ## 1. HSV bound provenance
 
@@ -196,44 +186,12 @@ Reproduce with:
     --detector clip --clip-min-score 0.5
 ```
 
-## 3. Pretrained segmentation vs the hand-written HSV masks
+## 3. Pretrained segmentation
 
-`experiments/experiment_scripts/run_segmentation_matrix.py` swaps the mask source and leaves the
-downstream solidity sizing identical, so any disagreement is attributable to the mask alone.
-
-| Model | Slots compared | Produced a usable mask | Size agrees with HSV | s/slot |
-|---|---|---|---|---|
-| `fcn_resnet50` | 189 | 2/189 (1.1%) | 2/189 (1.1%) | 0.057 |
-| `deeplabv3_mobilenet_v3_large` | 189 | 72/189 (38.1%) | 41/189 (21.7%) | 0.018 |
-
-### Why this is a null result, and why it is still worth reporting
-
-The COCO-pretrained models were trained on 80 everyday object classes. A stylised gem icon on a
-pale tile is not one of them, and the models say so: on a gem tile, `fcn_resnet50` assigns **99.8%
-background probability**, with its strongest non-background class at 0.11. Across all 136 gem
-slots the mean maximum non-background probability is 0.11 (FCN) and 0.39
-(DeepLabV3-MobileNetV3), and 187 of 189 slots yield an empty mask under FCN.
-
-DeepLabV3-MobileNetV3 is more willing to fire, producing a mask on 38% of slots, but only 22% of
-its sizes agree with the HSV verdict — the mask is usually the tile or a speck rather than the gem,
-because the model was never asked the right question.
-
-**This is a fair comparison of the wrong hypothesis,** and the honest conclusion is that a
-generic-pretrained segmenter is not a substitute for task-specific colour masks here. To be usable
-it would need fine-tuning on gem masks, which is a training task this project does not have data
-for (136 labelled slots, 5 examples each for the red classes). Reporting the null result is more
-useful than omitting it: it establishes that the classical path is not merely cheaper but
-*appropriate*, because the problem has a strong colour prior that general-purpose models do not
-share.
-
-The trade the measurement supports:
-
-- **Learned segmenter:** pretrained prior knowledge, no hand tuning, but 18–57 ms per slot per
-  model, a model download, no colour semantics (colour would still need a separate step), and no
-  way to name a class it was not trained on.
-- **HSV masks:** effectively free, no dependencies, gives colour *and* a mask in one step, but
-  hand-tuned, and coupled to `MIN_SLOT_PCT` / `MIN_COLOR_DOMINANCE` so it needs recalibration per
-  capture condition — which is the problem the pill-neutral white balance already addresses.
+The pretrained segmentation comparison and its null-result interpretation have moved to
+[`segmentation_experiments.md`](./segmentation_experiments.md). In brief, generic COCO segmenters
+did not provide reliable gem masks on the 189 evaluated slots; the HSV baseline remains the better
+fit for this color-defined task.
 
 Reproduce with:
 
@@ -262,7 +220,7 @@ be quoted as a rate. Report support counts alongside any per-class figure.
 This applies to the CLIP confusion result above: `red big` 5/5 is reported as a count, not as
 "100% accuracy", because 5/5 and 50/50 are not comparable evidence.
 
-## Reproducing everything here
+## Reproducing the gem-detection experiments
 
 ```
 # HSV bound provenance
@@ -275,19 +233,14 @@ This applies to the CLIP confusion result above: `red big` 5/5 is reported as a 
     --ground-truth experiments/experiment_files/color_experiment_labels/unfiltered_ground_truth.json \
     --output experiments/experiment_files/experiments/clip-none.json
 
-# Pretrained segmentation vs HSV masks (writes segmentation_matrix.json)
-.venv/bin/python -m experiments.experiment_scripts.run_segmentation_matrix \
-    --output experiments/experiment_files/experiments/segmentation_matrix.json
-
-# The OCR engine matrix (EasyOCR, RapidOCR, OnnxTR, SmolDocling)
-.venv/bin/python -m experiments.experiment_scripts.ocr_engine_matrix
-
 # Fast test suite (add -m "not slow" to skip the pretrained-model tests)
 .venv/bin/python -m pytest tests -q
 ```
 
-Recorded artifacts: `experiments/experiment_files/experiments/clip-none.json`,
-`segmentation_matrix.json`, and the existing `ocr_engine_matrix.{json,md}`.
+For OCR and segmentation matrix commands, see their respective reports:
+[`ocr_experiments.md`](./ocr_experiments.md) and
+[`segmentation_experiments.md`](./segmentation_experiments.md). The gem-detection artifact is
+`experiments/experiment_files/experiments/clip-none.json`.
 
-OnnxTR is retained in `ocr_engine_matrix.md` as recorded history but is not part of the current
-comparison set. Its result files stay tracked so the earlier numbers remain checkable.
+OnnxTR is retained in the OCR matrix as historical comparison data. Its result files stay tracked
+so the earlier numbers remain checkable.

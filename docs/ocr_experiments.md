@@ -78,6 +78,73 @@ failures:
 - [Phone, panel crop and row-aware](../experiments/experiment_files/experiments/ocr_engine_matrix_phone_panel_rows.md)
 - [Dual-row, fixed crop and row-aware](../experiments/experiment_files/experiments/ocr_engine_matrix_dual_rows.md)
 
+## Recognition-only ablation (detection disabled)
+
+EasyOCR (CRAFT) and RapidOCR (`PP-OCRv6_det_small` plus the
+`ch_ppocr_mobile_v2.0_cls_mobile` orientation classifier) both run a text
+detector before recognition by default. OnnxTR is already recognition-only, and
+SmolDocling-256M (SmolVLM-256M) is a single-stage generative VLM with no
+separate text detector to disable.
+
+To test whether detection can be turned off on already-cropped quantity pills,
+two dedicated recognition-only adapters were added in
+`experiments/experiment_scripts/ocr_engines.py`:
+
+- `easyocr-rec`: constructs `easyocr.Reader(["en"], detector=False)` and calls
+  `reader.recognize()` directly (CRAFT is never loaded or run).
+- `rapidocr-rec`: constructs its own `RapidOCR` instance with
+  `Global.use_det=False`, `Global.use_cls=False`, `Global.use_rec=True`
+  (neither the detector nor the orientation classifier is loaded or run).
+
+### Unfiltered inventory and slot-text scores (54 images, 136 slots)
+
+| Engine | Preprocess | Exact images | Slot texts | Slot quantities | Parseable | Mean confidence | Wall time |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `easyocr-rec` | `current` | 0/54 | 0/136 (0.0%) | 0/136 (0.0%) | 131/136 | 0.134 | 1.25 s |
+| `easyocr-rec` | `tight` | 0/54 | 5/136 (3.68%) | 14/136 (10.29%) | 136/136 | 0.241 | 1.20 s |
+| `rapidocr-rec` | `current` | 54/54 | 136/136 (100.0%) | 136/136 (100.0%) | 136/136 | 0.995 | 1.07 s |
+| `rapidocr-rec` | `tight` | 54/54 | 136/136 (100.0%) | 136/136 (100.0%) | 136/136 | 1.000 | 0.683 s |
+
+### Cross-cohort inventory scores (113 images)
+
+| Engine | Preprocess | Unfiltered (54) | Yellow (54) | Phone (2) | Dual-row (3) | Aggregate (113) |
+|---|---|---:|---:|---:|---:|---:|
+| `easyocr-rec` | `current` | 0/54 | 0/54 | 0/2 | 0/3 | 0/113 |
+| `easyocr-rec` | `tight` | 0/54 | 0/54 | 0/2 | 0/3 | 0/113 |
+| `rapidocr-rec` | `current` | 54/54 | 54/54 | 1/2 | 2/3 | 111/113 |
+| `rapidocr-rec` | `tight` | 54/54 | 54/54 | 2/2 | 3/3 | 113/113 |
+
+Findings:
+
+- **EasyOCR requires CRAFT even on `tight` crops.** `tight_text_crop` takes the
+  rectangular bounding box of the rounded quantity pill and applies Otsu
+  thresholding, which retains the dark curved corners of the capsule at the
+  left and right edges. Without CRAFT to localize the interior glyphs, EasyOCR's
+  CRNN reads those borders as spurious leading and trailing digits (e.g., `100`
+  → `21009`, `1K` → `71K9`, `1.8K` → `61.8K9`), dropping exact inventory
+  accuracy from `113/113` to `0/113`.
+- **RapidOCR improves when detection and orientation classification are off.**
+  `rapidocr-rec` with `tight` matches `113/113` across all four cohorts and
+  `136/136` slot texts (mean confidence `1.000`) in `0.683 s` on unfiltered
+  (`0.0126 s/image`) — about 3× faster than `rapidocr / tight` (`2.05 s`) and
+  122× faster than `rapidocr / current` (`83.4 s`). On `current`, turning
+  detection off cuts unfiltered wall time from `83.4 s` to `1.07 s` (~78×
+  faster) and resolves the yellow-filter mismatch (`53/54` → `54/54`,
+  `111/113` overall).
+- **Mutable-state note on the default `rapidocr` adapter:** `RapidOCR.__call__`
+  mutates `use_det` and `use_cls` in place when called with overrides. In the
+  earlier combined matrix run, once `rapidocr / tight` triggered a fallback
+  call (`use_det=False, use_cls=False`), the cached engine remained
+  recognition-only for the later `ocr-only` `current` cell (`1.46 s`).
+  `rapidocr-rec` avoids this by holding an isolated cache entry.
+
+Recognition-only matrix reports:
+
+- [Unfiltered (inventory + 136-slot OCR-only)](../experiments/experiment_files/experiments/ocr_engine_matrix_rec_only.md)
+- [Yellow-filter, pill-neutral](../experiments/experiment_files/experiments/ocr_engine_matrix_rec_only_yellow_filter_pill_neutral.md)
+- [Phone, panel crop and row-aware](../experiments/experiment_files/experiments/ocr_engine_matrix_rec_only_phone_panel_rows.md)
+- [Dual-row, fixed crop and row-aware](../experiments/experiment_files/experiments/ocr_engine_matrix_rec_only_dual_rows.md)
+
 ## Sampled CPU and runtime profile
 
 To compare compute cost separately from the full accuracy matrix, each engine
@@ -139,6 +206,16 @@ Run the complete matrix, resuming matching saved cells:
 python -m experiments.experiment_scripts.ocr_engine_matrix \
   --engines onnxtr,rapidocr,easyocr,smoldocling \
   --preprocess current,tight --crop-mode none
+```
+
+Run the recognition-only ablation on the unfiltered cohort:
+
+```bash
+python -m experiments.experiment_scripts.ocr_engine_matrix \
+  --engines easyocr-rec,rapidocr-rec \
+  --preprocess current,tight --crop-mode none \
+  --output-dir experiments/experiment_files/experiments/matrix/rec-only-unfiltered \
+  --report experiments/experiment_files/experiments/ocr_engine_matrix_rec_only.md
 ```
 
 For a quick smoke test, add `--limit 5`. To regenerate the independent

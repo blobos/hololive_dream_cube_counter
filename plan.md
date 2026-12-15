@@ -78,7 +78,9 @@ colors reliably, and exclude the Holomem/orb tile.
   the other has a single row. Scaling the existing rectangle by image dimensions
   cannot reliably find every row.
 - The local `Screenshots.7z` and `Screenshot_yellow_filter.7z` archives contain
-  54 and 55 images respectively, all at 1920x1080. The filter-off set is the
+  54 and 55 images respectively, all at 1920x1080. Screenshots 177 and 178 in
+  the yellow-filter archive share the same inventory label; 178 is excluded
+  from the 54-image working set and ground truth. The filter-off set is the
   control; the filtered set supplies one dominant cast level, not a range of
   strengths.
 - The new warm-filter examples show that a fixed HSV range for the purple dialog
@@ -155,9 +157,10 @@ This supports using the quantity-pill background as a candidate neutral
 reference after locating it. The two warm samples appear to represent a similar
 cast level, so they do not establish robustness across yellowing intensities.
 
-The archive-backed experiment prototype finds a pill reference in all 54
-filter-off and all 55 yellow-filter screenshots by taking the median of bright
-pixels in the existing quantity-pill band. The median references were
+The archive-backed experiment prototype found a pill reference in all 54
+filter-off screenshots and all 55 files in the original yellow-filter archive
+(now 54 in the deduplicated working set) by taking the median of bright pixels
+in the existing quantity-pill band. The median references were
 `[239, 233, 233]` and `[127, 179, 233]` respectively. This is a fixed-crop
 experiment, not a general dialog or pill detector.
 
@@ -312,8 +315,8 @@ cannot be verified as one focused change.
 
 - Are the supplied phone screenshots representative of the layouts to support,
   or should we collect more resolutions and item counts before implementation?
-- The two supplied warm screenshots and all 55 images in the yellow-filter
-  archive have nearly identical pill samples. Collect real screenshots at
+- The two supplied warm screenshots and the 54 unique yellow-filter working
+  images have nearly identical pill samples. Collect real screenshots at
   additional cast strengths; synthetic casts can probe the channel-gain model
   but are not evidence of real-filter accuracy.
 - Should Task 1 stop at producing a crop of the full grid, or is mobile counting

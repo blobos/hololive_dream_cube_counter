@@ -1,0 +1,32 @@
+[project]
+name = "hololive-dream-cube-counter"
+version = "0.1.0"
+description = "Hololive Dreams gem/cube counter (notebook + CLI)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "easyocr",
+    "gradio",
+    "ipykernel",
+    "numpy",
+    "opencv-python-headless",
+    "pillow",
+    "py7zr",
+    "pytest",
+    "torch",
+    "torchvision",
+]
+
+[tool.uv]
+package = false
+
+# CPU-only torch wheels (much smaller than CUDA builds).
+# For GPU later: remove this index/sources and `uv sync` again
+# (or point pytorch-cpu at .../whl/cu124 etc.), then EasyOCR will use CUDA.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
