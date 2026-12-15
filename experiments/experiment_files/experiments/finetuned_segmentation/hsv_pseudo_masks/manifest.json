@@ -1,0 +1,1412 @@
+[
+ {
+  "image": "Screenshot (237).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/000_Screenshot_(237)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/000_Screenshot_(237)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/000_Screenshot_(237)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (237).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/001_Screenshot_(237)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/001_Screenshot_(237)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/001_Screenshot_(237)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (239).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/002_Screenshot_(239)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/002_Screenshot_(239)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/002_Screenshot_(239)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (239).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/003_Screenshot_(239)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/003_Screenshot_(239)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/003_Screenshot_(239)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (239).png",
+  "slot": 2,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/004_Screenshot_(239)_slot2_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/004_Screenshot_(239)_slot2_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/004_Screenshot_(239)_slot2_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (239).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/005_Screenshot_(239)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/005_Screenshot_(239)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/005_Screenshot_(239)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (240).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/006_Screenshot_(240)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/006_Screenshot_(240)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/006_Screenshot_(240)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (240).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/007_Screenshot_(240)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/007_Screenshot_(240)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/007_Screenshot_(240)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (240).png",
+  "slot": 2,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.38,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/008_Screenshot_(240)_slot2_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/008_Screenshot_(240)_slot2_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/008_Screenshot_(240)_slot2_blue_big.png"
+ },
+ {
+  "image": "Screenshot (241).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/009_Screenshot_(241)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/009_Screenshot_(241)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/009_Screenshot_(241)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (241).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/010_Screenshot_(241)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/010_Screenshot_(241)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/010_Screenshot_(241)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (241).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/011_Screenshot_(241)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/011_Screenshot_(241)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/011_Screenshot_(241)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (241).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/012_Screenshot_(241)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/012_Screenshot_(241)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/012_Screenshot_(241)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (241).png",
+  "slot": 4,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/013_Screenshot_(241)_slot4_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/013_Screenshot_(241)_slot4_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/013_Screenshot_(241)_slot4_green_big.png"
+ },
+ {
+  "image": "Screenshot (246).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/014_Screenshot_(246)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/014_Screenshot_(246)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/014_Screenshot_(246)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (246).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/015_Screenshot_(246)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/015_Screenshot_(246)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/015_Screenshot_(246)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (246).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/016_Screenshot_(246)_slot2_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/016_Screenshot_(246)_slot2_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/016_Screenshot_(246)_slot2_green_big.png"
+ },
+ {
+  "image": "Screenshot (247).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/017_Screenshot_(247)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/017_Screenshot_(247)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/017_Screenshot_(247)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (247).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/018_Screenshot_(247)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/018_Screenshot_(247)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/018_Screenshot_(247)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (248).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/019_Screenshot_(248)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/019_Screenshot_(248)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/019_Screenshot_(248)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (248).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/020_Screenshot_(248)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/020_Screenshot_(248)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/020_Screenshot_(248)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (248).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/021_Screenshot_(248)_slot2_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/021_Screenshot_(248)_slot2_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/021_Screenshot_(248)_slot2_green_big.png"
+ },
+ {
+  "image": "Screenshot (249).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/022_Screenshot_(249)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/022_Screenshot_(249)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/022_Screenshot_(249)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (249).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/023_Screenshot_(249)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/023_Screenshot_(249)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/023_Screenshot_(249)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (249).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/024_Screenshot_(249)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/024_Screenshot_(249)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/024_Screenshot_(249)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (249).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/025_Screenshot_(249)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/025_Screenshot_(249)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/025_Screenshot_(249)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (249).png",
+  "slot": 4,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/026_Screenshot_(249)_slot4_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/026_Screenshot_(249)_slot4_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/026_Screenshot_(249)_slot4_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (249).png",
+  "slot": 5,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/027_Screenshot_(249)_slot5_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/027_Screenshot_(249)_slot5_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/027_Screenshot_(249)_slot5_green_big.png"
+ },
+ {
+  "image": "Screenshot (250).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/028_Screenshot_(250)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/028_Screenshot_(250)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/028_Screenshot_(250)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (250).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/029_Screenshot_(250)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/029_Screenshot_(250)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/029_Screenshot_(250)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (250).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/030_Screenshot_(250)_slot2_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/030_Screenshot_(250)_slot2_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/030_Screenshot_(250)_slot2_green_big.png"
+ },
+ {
+  "image": "Screenshot (253).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/031_Screenshot_(253)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/031_Screenshot_(253)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/031_Screenshot_(253)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (253).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/032_Screenshot_(253)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/032_Screenshot_(253)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/032_Screenshot_(253)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (253).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/033_Screenshot_(253)_slot2_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/033_Screenshot_(253)_slot2_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/033_Screenshot_(253)_slot2_green_big.png"
+ },
+ {
+  "image": "Screenshot (255).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/034_Screenshot_(255)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/034_Screenshot_(255)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/034_Screenshot_(255)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (255).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/035_Screenshot_(255)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/035_Screenshot_(255)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/035_Screenshot_(255)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (256).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/036_Screenshot_(256)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/036_Screenshot_(256)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/036_Screenshot_(256)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (256).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/037_Screenshot_(256)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/037_Screenshot_(256)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/037_Screenshot_(256)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (257).png",
+  "slot": 0,
+  "colour": "red",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/038_Screenshot_(257)_slot0_red_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/038_Screenshot_(257)_slot0_red_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/038_Screenshot_(257)_slot0_red_small.png"
+ },
+ {
+  "image": "Screenshot (257).png",
+  "slot": 1,
+  "colour": "red",
+  "hsv_size": "big",
+  "hsv_solidity": 0.81,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/039_Screenshot_(257)_slot1_red_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/039_Screenshot_(257)_slot1_red_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/039_Screenshot_(257)_slot1_red_big.png"
+ },
+ {
+  "image": "Screenshot (257).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/040_Screenshot_(257)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/040_Screenshot_(257)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/040_Screenshot_(257)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (257).png",
+  "slot": 3,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/041_Screenshot_(257)_slot3_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/041_Screenshot_(257)_slot3_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/041_Screenshot_(257)_slot3_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (257).png",
+  "slot": 4,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/042_Screenshot_(257)_slot4_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/042_Screenshot_(257)_slot4_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/042_Screenshot_(257)_slot4_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (257).png",
+  "slot": 5,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/043_Screenshot_(257)_slot5_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/043_Screenshot_(257)_slot5_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/043_Screenshot_(257)_slot5_green_big.png"
+ },
+ {
+  "image": "Screenshot (258).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/044_Screenshot_(258)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/044_Screenshot_(258)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/044_Screenshot_(258)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (258).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/045_Screenshot_(258)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/045_Screenshot_(258)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/045_Screenshot_(258)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (258).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/046_Screenshot_(258)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/046_Screenshot_(258)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/046_Screenshot_(258)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (258).png",
+  "slot": 3,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.27,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/047_Screenshot_(258)_slot3_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/047_Screenshot_(258)_slot3_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/047_Screenshot_(258)_slot3_blue_big.png"
+ },
+ {
+  "image": "Screenshot (259).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/048_Screenshot_(259)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/048_Screenshot_(259)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/048_Screenshot_(259)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (259).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/049_Screenshot_(259)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/049_Screenshot_(259)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/049_Screenshot_(259)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (260).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/050_Screenshot_(260)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/050_Screenshot_(260)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/050_Screenshot_(260)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (260).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/051_Screenshot_(260)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/051_Screenshot_(260)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/051_Screenshot_(260)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (260).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/052_Screenshot_(260)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/052_Screenshot_(260)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/052_Screenshot_(260)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (260).png",
+  "slot": 3,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/053_Screenshot_(260)_slot3_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/053_Screenshot_(260)_slot3_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/053_Screenshot_(260)_slot3_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (260).png",
+  "slot": 4,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/054_Screenshot_(260)_slot4_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/054_Screenshot_(260)_slot4_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/054_Screenshot_(260)_slot4_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (260).png",
+  "slot": 5,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/055_Screenshot_(260)_slot5_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/055_Screenshot_(260)_slot5_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/055_Screenshot_(260)_slot5_green_big.png"
+ },
+ {
+  "image": "Screenshot (261).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/056_Screenshot_(261)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/056_Screenshot_(261)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/056_Screenshot_(261)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (261).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/057_Screenshot_(261)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/057_Screenshot_(261)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/057_Screenshot_(261)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (261).png",
+  "slot": 2,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/058_Screenshot_(261)_slot2_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/058_Screenshot_(261)_slot2_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/058_Screenshot_(261)_slot2_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (261).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/059_Screenshot_(261)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/059_Screenshot_(261)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/059_Screenshot_(261)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (261).png",
+  "slot": 4,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/060_Screenshot_(261)_slot4_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/060_Screenshot_(261)_slot4_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/060_Screenshot_(261)_slot4_green_big.png"
+ },
+ {
+  "image": "Screenshot (262).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/061_Screenshot_(262)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/061_Screenshot_(262)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/061_Screenshot_(262)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (262).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/062_Screenshot_(262)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/062_Screenshot_(262)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/062_Screenshot_(262)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (263).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/063_Screenshot_(263)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/063_Screenshot_(263)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/063_Screenshot_(263)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (263).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/064_Screenshot_(263)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/064_Screenshot_(263)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/064_Screenshot_(263)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (265).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/065_Screenshot_(265)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/065_Screenshot_(265)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/065_Screenshot_(265)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (265).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/066_Screenshot_(265)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/066_Screenshot_(265)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/066_Screenshot_(265)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (265).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.46,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/067_Screenshot_(265)_slot2_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/067_Screenshot_(265)_slot2_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/067_Screenshot_(265)_slot2_green_big.png"
+ },
+ {
+  "image": "Screenshot (266).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/068_Screenshot_(266)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/068_Screenshot_(266)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/068_Screenshot_(266)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (266).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/069_Screenshot_(266)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/069_Screenshot_(266)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/069_Screenshot_(266)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (267).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/070_Screenshot_(267)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/070_Screenshot_(267)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/070_Screenshot_(267)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (267).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/071_Screenshot_(267)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/071_Screenshot_(267)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/071_Screenshot_(267)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (268).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/072_Screenshot_(268)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/072_Screenshot_(268)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/072_Screenshot_(268)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (268).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/073_Screenshot_(268)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/073_Screenshot_(268)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/073_Screenshot_(268)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (269).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/074_Screenshot_(269)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/074_Screenshot_(269)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/074_Screenshot_(269)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (269).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/075_Screenshot_(269)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/075_Screenshot_(269)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/075_Screenshot_(269)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (270).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/076_Screenshot_(270)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/076_Screenshot_(270)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/076_Screenshot_(270)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (270).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/077_Screenshot_(270)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/077_Screenshot_(270)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/077_Screenshot_(270)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (272).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/078_Screenshot_(272)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/078_Screenshot_(272)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/078_Screenshot_(272)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (272).png",
+  "slot": 1,
+  "colour": "red",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/079_Screenshot_(272)_slot1_red_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/079_Screenshot_(272)_slot1_red_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/079_Screenshot_(272)_slot1_red_small.png"
+ },
+ {
+  "image": "Screenshot (272).png",
+  "slot": 2,
+  "colour": "red",
+  "hsv_size": "big",
+  "hsv_solidity": 0.81,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/080_Screenshot_(272)_slot2_red_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/080_Screenshot_(272)_slot2_red_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/080_Screenshot_(272)_slot2_red_big.png"
+ },
+ {
+  "image": "Screenshot (272).png",
+  "slot": 3,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/081_Screenshot_(272)_slot3_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/081_Screenshot_(272)_slot3_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/081_Screenshot_(272)_slot3_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (272).png",
+  "slot": 4,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/082_Screenshot_(272)_slot4_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/082_Screenshot_(272)_slot4_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/082_Screenshot_(272)_slot4_green_big.png"
+ },
+ {
+  "image": "Screenshot (273).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/083_Screenshot_(273)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/083_Screenshot_(273)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/083_Screenshot_(273)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (273).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/084_Screenshot_(273)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/084_Screenshot_(273)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/084_Screenshot_(273)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (273).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/085_Screenshot_(273)_slot2_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/085_Screenshot_(273)_slot2_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/085_Screenshot_(273)_slot2_green_big.png"
+ },
+ {
+  "image": "Screenshot (275).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/086_Screenshot_(275)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/086_Screenshot_(275)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/086_Screenshot_(275)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (275).png",
+  "slot": 1,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/087_Screenshot_(275)_slot1_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/087_Screenshot_(275)_slot1_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/087_Screenshot_(275)_slot1_green_big.png"
+ },
+ {
+  "image": "Screenshot (276).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/088_Screenshot_(276)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/088_Screenshot_(276)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/088_Screenshot_(276)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (276).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/089_Screenshot_(276)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/089_Screenshot_(276)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/089_Screenshot_(276)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (276).png",
+  "slot": 2,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/090_Screenshot_(276)_slot2_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/090_Screenshot_(276)_slot2_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/090_Screenshot_(276)_slot2_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (276).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/091_Screenshot_(276)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/091_Screenshot_(276)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/091_Screenshot_(276)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (278).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/092_Screenshot_(278)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/092_Screenshot_(278)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/092_Screenshot_(278)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (278).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/093_Screenshot_(278)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/093_Screenshot_(278)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/093_Screenshot_(278)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (278).png",
+  "slot": 2,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/094_Screenshot_(278)_slot2_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/094_Screenshot_(278)_slot2_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/094_Screenshot_(278)_slot2_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (278).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/095_Screenshot_(278)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/095_Screenshot_(278)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/095_Screenshot_(278)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (279).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/096_Screenshot_(279)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/096_Screenshot_(279)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/096_Screenshot_(279)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (279).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.99,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/097_Screenshot_(279)_slot1_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/097_Screenshot_(279)_slot1_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/097_Screenshot_(279)_slot1_blue_small.png"
+ },
+ {
+  "image": "Screenshot (281).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/098_Screenshot_(281)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/098_Screenshot_(281)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/098_Screenshot_(281)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (281).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/099_Screenshot_(281)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/099_Screenshot_(281)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/099_Screenshot_(281)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (281).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/100_Screenshot_(281)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/100_Screenshot_(281)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/100_Screenshot_(281)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (281).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/101_Screenshot_(281)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/101_Screenshot_(281)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/101_Screenshot_(281)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (281).png",
+  "slot": 4,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/102_Screenshot_(281)_slot4_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/102_Screenshot_(281)_slot4_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/102_Screenshot_(281)_slot4_green_big.png"
+ },
+ {
+  "image": "Screenshot (282).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/103_Screenshot_(282)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/103_Screenshot_(282)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/103_Screenshot_(282)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (282).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/104_Screenshot_(282)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/104_Screenshot_(282)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/104_Screenshot_(282)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (282).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/105_Screenshot_(282)_slot2_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/105_Screenshot_(282)_slot2_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/105_Screenshot_(282)_slot2_green_big.png"
+ },
+ {
+  "image": "Screenshot (282).png",
+  "slot": 3,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.99,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/106_Screenshot_(282)_slot3_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/106_Screenshot_(282)_slot3_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/106_Screenshot_(282)_slot3_blue_small.png"
+ },
+ {
+  "image": "Screenshot (283).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/107_Screenshot_(283)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/107_Screenshot_(283)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/107_Screenshot_(283)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (283).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/108_Screenshot_(283)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/108_Screenshot_(283)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/108_Screenshot_(283)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (283).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/109_Screenshot_(283)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/109_Screenshot_(283)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/109_Screenshot_(283)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (283).png",
+  "slot": 3,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/110_Screenshot_(283)_slot3_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/110_Screenshot_(283)_slot3_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/110_Screenshot_(283)_slot3_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (283).png",
+  "slot": 4,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/111_Screenshot_(283)_slot4_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/111_Screenshot_(283)_slot4_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/111_Screenshot_(283)_slot4_green_big.png"
+ },
+ {
+  "image": "Screenshot (283).png",
+  "slot": 5,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/112_Screenshot_(283)_slot5_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/112_Screenshot_(283)_slot5_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/112_Screenshot_(283)_slot5_green_big.png"
+ },
+ {
+  "image": "Screenshot (285).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/113_Screenshot_(285)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/113_Screenshot_(285)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/113_Screenshot_(285)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (285).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/114_Screenshot_(285)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/114_Screenshot_(285)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/114_Screenshot_(285)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (285).png",
+  "slot": 2,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/115_Screenshot_(285)_slot2_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/115_Screenshot_(285)_slot2_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/115_Screenshot_(285)_slot2_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (285).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/116_Screenshot_(285)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/116_Screenshot_(285)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/116_Screenshot_(285)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (285).png",
+  "slot": 4,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/117_Screenshot_(285)_slot4_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/117_Screenshot_(285)_slot4_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/117_Screenshot_(285)_slot4_green_big.png"
+ },
+ {
+  "image": "Screenshot (286).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/118_Screenshot_(286)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/118_Screenshot_(286)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/118_Screenshot_(286)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (286).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/119_Screenshot_(286)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/119_Screenshot_(286)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/119_Screenshot_(286)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (286).png",
+  "slot": 2,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/120_Screenshot_(286)_slot2_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/120_Screenshot_(286)_slot2_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/120_Screenshot_(286)_slot2_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (286).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/121_Screenshot_(286)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/121_Screenshot_(286)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/121_Screenshot_(286)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (287).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/122_Screenshot_(287)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/122_Screenshot_(287)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/122_Screenshot_(287)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (287).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/123_Screenshot_(287)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/123_Screenshot_(287)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/123_Screenshot_(287)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (287).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/124_Screenshot_(287)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/124_Screenshot_(287)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/124_Screenshot_(287)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (287).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/125_Screenshot_(287)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/125_Screenshot_(287)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/125_Screenshot_(287)_slot3_green_big.png"
+ },
+ {
+  "image": "Screenshot (288).png",
+  "slot": 0,
+  "colour": "blue",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/126_Screenshot_(288)_slot0_blue_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/126_Screenshot_(288)_slot0_blue_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/126_Screenshot_(288)_slot0_blue_small.png"
+ },
+ {
+  "image": "Screenshot (288).png",
+  "slot": 1,
+  "colour": "blue",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/127_Screenshot_(288)_slot1_blue_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/127_Screenshot_(288)_slot1_blue_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/127_Screenshot_(288)_slot1_blue_big.png"
+ },
+ {
+  "image": "Screenshot (288).png",
+  "slot": 2,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/128_Screenshot_(288)_slot2_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/128_Screenshot_(288)_slot2_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/128_Screenshot_(288)_slot2_green_small.png"
+ },
+ {
+  "image": "Screenshot (288).png",
+  "slot": 3,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/129_Screenshot_(288)_slot3_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/129_Screenshot_(288)_slot3_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/129_Screenshot_(288)_slot3_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (288).png",
+  "slot": 4,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/130_Screenshot_(288)_slot4_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/130_Screenshot_(288)_slot4_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/130_Screenshot_(288)_slot4_green_big.png"
+ },
+ {
+  "image": "Screenshot (289).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/131_Screenshot_(289)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/131_Screenshot_(289)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/131_Screenshot_(289)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (289).png",
+  "slot": 1,
+  "colour": "red",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/132_Screenshot_(289)_slot1_red_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/132_Screenshot_(289)_slot1_red_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/132_Screenshot_(289)_slot1_red_small.png"
+ },
+ {
+  "image": "Screenshot (289).png",
+  "slot": 2,
+  "colour": "red",
+  "hsv_size": "big",
+  "hsv_solidity": 0.81,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/133_Screenshot_(289)_slot2_red_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/133_Screenshot_(289)_slot2_red_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/133_Screenshot_(289)_slot2_red_big.png"
+ },
+ {
+  "image": "Screenshot (289).png",
+  "slot": 3,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/134_Screenshot_(289)_slot3_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/134_Screenshot_(289)_slot3_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/134_Screenshot_(289)_slot3_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (289).png",
+  "slot": 4,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/135_Screenshot_(289)_slot4_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/135_Screenshot_(289)_slot4_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/135_Screenshot_(289)_slot4_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (289).png",
+  "slot": 5,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/136_Screenshot_(289)_slot5_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/136_Screenshot_(289)_slot5_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/136_Screenshot_(289)_slot5_green_big.png"
+ },
+ {
+  "image": "Screenshot (326).png",
+  "slot": 0,
+  "colour": "green",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/137_Screenshot_(326)_slot0_green_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/137_Screenshot_(326)_slot0_green_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/137_Screenshot_(326)_slot0_green_small.png"
+ },
+ {
+  "image": "Screenshot (326).png",
+  "slot": 1,
+  "colour": "yellow",
+  "hsv_size": "small",
+  "hsv_solidity": 0.98,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/138_Screenshot_(326)_slot1_yellow_small.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/138_Screenshot_(326)_slot1_yellow_small.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/138_Screenshot_(326)_slot1_yellow_small.png"
+ },
+ {
+  "image": "Screenshot (326).png",
+  "slot": 2,
+  "colour": "yellow",
+  "hsv_size": "big",
+  "hsv_solidity": 0.85,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/139_Screenshot_(326)_slot2_yellow_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/139_Screenshot_(326)_slot2_yellow_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/139_Screenshot_(326)_slot2_yellow_big.png"
+ },
+ {
+  "image": "Screenshot (326).png",
+  "slot": 3,
+  "colour": "green",
+  "hsv_size": "big",
+  "hsv_solidity": 0.5,
+  "tile": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/tiles/140_Screenshot_(326)_slot3_green_big.png",
+  "mask": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/masks/140_Screenshot_(326)_slot3_green_big.png",
+  "overlay": "experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/overlays/140_Screenshot_(326)_slot3_green_big.png"
+ }
+]

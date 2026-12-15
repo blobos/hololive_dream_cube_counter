@@ -48,6 +48,49 @@ supports gem-color classification. In the alternate cohorts, the segmentation
 comparison still measures mask availability and size agreement against HSV;
 it does not score exact ground-truth gem masks.
 
+## Fine-tuned binary segmentation (HSV pseudo-masks)
+
+To check whether the zero-shot failure is caused by the missing COCO cube class
+rather than model capacity, a follow-up experiment fine-tunes both models as
+binary foreground segmenters (cube vs. background) using HSV masks as
+pseudo-labels. The unfiltered 1080p cohort is split at the image level (seed
+42) into 40 training images (141 occupied cube tiles) and 14 held-out test
+images (`unfiltered_test`). Training applies horizontal flips, random
+scale/translation, and color/channel-gain jitter with a BCE + Dice loss
+(`deeplabv3_mobilenet_v3_large`: 20 epochs, 53.8 s on CPU; `fcn_resnet50`: 15
+epochs, 269.3 s on CPU). Evaluation reuses `cc.classify_size` unchanged and
+also tests **raw** `yellow_filter` captures (no pill-neutralization) scored
+against the pill-neutralized HSV reference masks.
+
+| Cohort | Slots | FCN masks | FCN agrees | FCN mIoU | DeepLab masks | DeepLab agrees | DeepLab mIoU |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `unfiltered_test` (14 imgs) | 48 | 48/48 (100%) | 46/48 (95.8%) | 0.734 | 48/48 (100%) | 23/48 (47.9%) | 0.675 |
+| `yellow_filter` (pill-neutral) | 180 | 180/180 (100%) | 172/180 (95.6%) | 0.600 | 180/180 (100%) | 86/180 (47.8%) | 0.566 |
+| `yellow_filter` (raw, no WB) | 180 | 180/180 (100%) | 176/180 (97.8%) | 0.594 | 180/180 (100%) | 95/180 (52.8%) | 0.564 |
+| `phone` | 13 | 13/13 (100%) | 13/13 (100.0%) | 0.668 | 13/13 (100%) | 7/13 (53.8%) | 0.614 |
+| `dual_row` | 26 | 26/26 (100%) | 23/26 (88.5%) | 0.736 | 26/26 (100%) | 14/26 (53.8%) | 0.668 |
+
+Both models reach 100% mask availability across all five cohorts (~0.039 s/slot
+for `fcn_resnet50` and ~0.011 s/slot for `deeplabv3_mobilenet_v3_large` on
+CPU). Fine-tuned `fcn_resnet50` preserves sharp boundaries (mean solidity
+0.934–0.960 for small cubes vs. 0.676–0.764 for big cubes) and generalizes
+through the uncorrected yellow color cast at 97.8% (176/180) size agreement.
+Fine-tuned `deeplabv3_mobilenet_v3_large` also separates small and big solidity
+(mean 0.852–0.887 vs. 0.661–0.770), but its coarser stride-16 output rounds
+small-cube edges just below the unmodified `0.90` HSV solidity threshold,
+causing most small cubes to be classified as big. Because both training and
+evaluation use HSV pseudo-masks rather than human-drawn masks—and binary
+foreground masks do not name cube color—this is a distillation/transferability
+check rather than an independent replacement for the HSV detector.
+
+The 141 training tiles, binary HSV pseudo-masks, green-tinted overlays, and
+[manifest.json](../experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/manifest.json)
+are saved under
+`experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/`
+(`tiles/`, `masks/`, `overlays/`).
+
+![Sample HSV pseudo-masks used for fine-tuning (tile, binary mask, and overlay)](../experiments/experiment_files/experiments/finetuned_segmentation/hsv_pseudo_masks/contact_sheet.png)
+
 ## Failure cases
 
 A failure is an image where at least one compared slot failed: the model
@@ -110,6 +153,7 @@ The per-slot result JSONs preserve source image, row, and failure details:
 - [Yellow-filter](../experiments/experiment_files/experiments/segmentation_matrix_yellow.json)
 - [Phone](../experiments/experiment_files/experiments/segmentation_matrix_phone.json)
 - [Dual-row](../experiments/experiment_files/experiments/segmentation_matrix_dual_row.json)
+- [Fine-tuned binary segmentation](../experiments/experiment_files/experiments/segmentation_finetuned_matrix.json)
 
 To regenerate the unfiltered report:
 
@@ -117,6 +161,12 @@ To regenerate the unfiltered report:
 python -m experiments.experiment_scripts.run_segmentation_matrix \
   --images experiments/experiment_files/cropped_output \
   --output experiments/experiment_files/experiments/segmentation_matrix.json
+```
+
+To reproduce the fine-tuned binary segmentation check:
+
+```bash
+python -m experiments.experiment_scripts.finetune_segmentation
 ```
 
 The runner needs `torchvision` and downloads pretrained weights on first use.

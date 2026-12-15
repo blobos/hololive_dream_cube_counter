@@ -22,3 +22,9 @@ labels.ocr_prefill.json
 paper/references/**/pdf/
 paper/references/**/*.pdf
 paper
+
+# ML checkpoints are large binaries (GitHub rejects files >100 MB); keep them local only.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
