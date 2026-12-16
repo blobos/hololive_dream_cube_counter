@@ -39,6 +39,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+import cube_counter
+
 
 # =============================================================================
 # CONFIG  -- the stuff you're most likely to tweak
@@ -737,9 +739,20 @@ def add_extra_gems(totals):
 # MAIN
 # =============================================================================
 
-def run_pipeline(sources, crop=True, debug=False):
+def run_pipeline(sources, crop=True, debug=False, row_aware=False, auto_crop=False,
+                 color_normalization="none"):
     """Everything except printing/prompting. Returns (totals, per_image).
     A UI can call this directly."""
+    if row_aware or auto_crop or color_normalization != "none":
+        return cube_counter.run_pipeline(
+            sources,
+            crop=crop,
+            debug=debug,
+            row_aware=row_aware,
+            auto_crop=auto_crop,
+            color_normalization=color_normalization,
+        )
+
     if crop:
         reset_dir(EXTRACT_DIR)
         reset_dir(CROPPED_DIR)
@@ -871,12 +884,24 @@ def to_table(totals):
     return head + "".join(body) + "</table>"
 
 
-def count(files):
+def count(files, row_aware=False, auto_crop=False, color_normalization="none"):
     """Extract the archives, count every screenshot, return totals + table HTML."""
     if not files:
         return {}, to_table({}), "Upload a screenshot archive first."
+    if row_aware and color_normalization != "none":
+        return (
+            {},
+            to_table({}),
+            "Row-aware counting cannot be combined with pill-neutral normalization. "
+            "Set color normalization to none.",
+        )
     paths = [getattr(f, "name", f) for f in files]
-    totals, per_image = run_pipeline(paths)
+    totals, per_image = run_pipeline(
+        paths,
+        row_aware=row_aware,
+        auto_crop=auto_crop,
+        color_normalization=color_normalization,
+    )
     if not per_image:
         status = "No screenshots were processed. Check the archive and the runtime output for errors."
     elif not totals:
@@ -911,6 +936,27 @@ with gr.Blocks() as app:
         with gr.Column(scale=1, min_width=0):
             files = gr.File(file_count="multiple", file_types=[".zip", ".7z"],
                             label="Screenshot zips", height=140, scale=1, min_width=0)
+    gr.Markdown("**Counting options**", container=False)
+    with gr.Row():
+        row_aware = gr.Checkbox(
+            label="Row-aware counting",
+            value=False,
+            info="For dialogs where the gem row wraps onto a second line.",
+        )
+        auto_crop = gr.Checkbox(
+            label="Auto-detect dialog panel",
+            value=False,
+            info="Find the panel instead of using the fixed 1080p crop.",
+        )
+        color_normalization = gr.Radio(
+            choices=[
+                ("None (default)", "none"),
+                ("Pill-neutral (yellow filter)", "pill-neutral"),
+            ],
+            value="none",
+            label="Color normalization",
+            info="Pill-neutral requires the color detector and cannot be combined with row-aware counting.",
+        )
     gr.Markdown("**Inventory gems** (optional - blank skips)",
                 container=False)
     extras = []
@@ -933,7 +979,11 @@ with gr.Blocks() as app:
                     scale=1, min_width=0)
     count_status = gr.Markdown()
 
-    count_btn.click(count, files, [totals_state, table, count_status])
+    count_btn.click(
+        count,
+        [files, row_aware, auto_crop, color_normalization],
+        [totals_state, table, count_status],
+    )
     extras_btn.click(with_extras, [totals_state, *extras], table)
 
 # Gradio 6 ignores scale=0 for a fixed-width icon column, so pin its width

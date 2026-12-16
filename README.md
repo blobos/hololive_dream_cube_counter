@@ -76,7 +76,7 @@ At the end it asks for extra gems to add by hand, one prompt per gem type, and E
 
 ## Web interface
 
-`app.py` runs the same pipeline behind the Gradio UI from the last notebook cell, without Jupyter. Upload zips / 7z files containing 1920x1080 screenshots or already-cropped 1194x225 strips, press **Count gems**, then add your inventory gems.
+`app.py` runs the same pipeline behind the Gradio UI from the last notebook cell, without Jupyter. Upload zips / 7z files containing 1920x1080 screenshots or already-cropped 1194x225 strips, choose optional row-aware counting, auto-panel crop, or pill-neutral color normalization, then press **Count gems**. These options default to off / `none`; pill-neutral is for yellow-filtered captures, requires the color detector, and cannot be combined with row-aware counting. The Colab notebook exposes the same options.
 
 ```bash
 python app.py                  # local UI plus a public *.gradio.live share link
