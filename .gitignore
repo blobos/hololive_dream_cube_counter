@@ -6,6 +6,8 @@ debug_one/
 experiments/experiment_files/debug/
 experiments/experiment_files/debug_segmentation/
 temp/
+# Gradio's share tunnel writes a certificate here.
+.gradio/
 experiments/experiment_files/color_experiment_inputs/
 experiments/experiment_files/cropped_output/
 !experiments/experiment_files/different_color/

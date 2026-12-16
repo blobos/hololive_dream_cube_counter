@@ -74,6 +74,18 @@ python cube_counter.py Screenshots.zip --no-extras # skip the manual-extras prom
 
 At the end it asks for extra gems to add by hand, one prompt per gem type, and Enter skips a prompt. Quantities like `40`, `1K` and `4.1K` all work.
 
+## Web interface
+
+`app.py` runs the same pipeline behind the Gradio UI from the last notebook cell, without Jupyter. Upload zips / 7z files, press **Count gems**, then add your inventory gems.
+
+```bash
+python app.py                  # local UI plus a public *.gradio.live share link
+GRADIO_SHARE=0 python app.py   # local only, http://127.0.0.1:7860
+PORT=7861 python app.py        # pick a different port
+```
+
+With [uv](https://docs.astral.sh/uv/): `uv run python app.py`. The share link is public to anyone who has it and lasts for up to a week while the process keeps running, so stop the process when you are done. Press Ctrl-C to shut the UI and its tunnel down.
+
 ## Auto capturing screenshots (Windows only, optional)
 
 `1080_macro_scrnsht.ahk` is an [AutoHotkey v2](https://www.autohotkey.com/) script that clicks through the game's pages and takes the screenshots for you. It needs Windows' built-in Win + PrtScn shortcut and a 1920x1080 game window titled `hololive-Dreams`. I have run it a few times; I am not responsible if clicking like this ever gets your account banned. The controls, the per-cycle steps, the settings and the registry loop counter are in [the macro notes](./docs/macro.md).
