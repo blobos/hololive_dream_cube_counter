@@ -23,6 +23,30 @@ def write_png(path, value=120):
     return str(path)
 
 
+def test_crop_images_keeps_an_already_cropped_strip_unchanged(tmp_path):
+    source_dir = tmp_path / "input"
+    source_dir.mkdir()
+    image = np.full((225, 1194, 3), 120, np.uint8)
+    source = source_dir / "strip.png"
+    assert cv2.imwrite(str(source), image)
+
+    cropped = cc.crop_images([str(source_dir)], output_dir=str(tmp_path / "output"))
+
+    assert len(cropped) == 1
+    assert np.array_equal(cv2.imread(cropped[0]), image)
+
+
+def test_crop_images_skips_image_that_does_not_fit_crop_box(tmp_path, capsys):
+    source_dir = tmp_path / "input"
+    source_dir.mkdir()
+    write_png(source_dir / "too-small.png")
+
+    cropped = cc.crop_images([str(source_dir)], output_dir=str(tmp_path / "output"))
+
+    assert cropped == []
+    assert "crop requires at least" in capsys.readouterr().out
+
+
 def test_extract_zip(tmp_path):
     src = write_png(tmp_path / "shot.png")
     archive = tmp_path / "shots.zip"

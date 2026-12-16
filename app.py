@@ -648,7 +648,8 @@ def expand_archives(sources, extract_dir=EXTRACT_DIR):
 
 def crop_images(folders, output_dir=CROPPED_DIR, crop_box=CROP_BOX):
     """
-    Crops every image found under `folders` into output_dir (flat).
+    Prepares every image found under `folders` in output_dir (flat).
+    Already-cropped strips matching the crop dimensions are kept unchanged.
     Duplicate filenames get a _2, _3... suffix instead of overwriting.
     Returns the list of cropped file paths.
     """
@@ -665,12 +666,22 @@ def crop_images(folders, output_dir=CROPPED_DIR, crop_box=CROP_BOX):
                 out_path = os.path.join(output_dir, f"{stem}_{k}{ext}")
             try:
                 with Image.open(img_path) as img:
-                    img.crop(crop_box).save(out_path)
+                    expected_size = (crop_box[2] - crop_box[0],
+                                     crop_box[3] - crop_box[1])
+                    if img.size == expected_size:
+                        prepared = img.copy()
+                    elif img.width < crop_box[2] or img.height < crop_box[3]:
+                        print(f"Failed to process {img_path}: image is {img.width}x{img.height}; "
+                              f"crop requires at least {crop_box[2]}x{crop_box[3]}")
+                        continue
+                    else:
+                        prepared = img.crop(crop_box)
+                    prepared.save(out_path)
                 cropped_paths.append(out_path)
             except Exception as e:
                 print(f"Failed to process {img_path}: {e}")
 
-    print(f"Successfully cropped {len(cropped_paths)} images!")
+    print(f"Prepared {len(cropped_paths)} images for counting.")
     return cropped_paths
 
 
@@ -863,10 +874,19 @@ def to_table(totals):
 def count(files):
     """Extract the archives, count every screenshot, return totals + table HTML."""
     if not files:
-        return {}, to_table({})
+        return {}, to_table({}), "Upload a screenshot archive first."
     paths = [getattr(f, "name", f) for f in files]
-    totals, _per_image = run_pipeline(paths)
-    return totals, to_table(totals)
+    totals, per_image = run_pipeline(paths)
+    if not per_image:
+        status = "No screenshots were processed. Check the archive and the runtime output for errors."
+    elif not totals:
+        status = (
+            f"Processed {len(per_image)} screenshot(s), but found no gems. "
+            "Use 1920x1080 screenshots or already-cropped 1194x225 strips."
+        )
+    else:
+        status = f"Counted gems from {len(per_image)} screenshot(s)."
+    return totals, to_table(totals), status
 
 
 def with_extras(totals, *extras):
@@ -884,7 +904,8 @@ with gr.Blocks() as app:
     with gr.Row():
         with gr.Column(scale=1, min_width=0):
             count_btn = gr.Button("1. Count gems", variant="primary")
-            gr.Markdown("Upload `.zip` / `.7z` screenshots, then press "
+            gr.Markdown("Upload `.zip` / `.7z` files with 1920x1080 screenshots "
+                        "or already-cropped 1194x225 strips, then press "
                         "**1. Count gems**; add inventory gems below afterwards.",
                         container=False)
         with gr.Column(scale=1, min_width=0):
@@ -910,8 +931,9 @@ with gr.Blocks() as app:
         gr.HTML("", container=False, scale=1, min_width=0)
     table = gr.HTML(label="Totals", container=True, show_label=False, value=to_table({}),
                     scale=1, min_width=0)
+    count_status = gr.Markdown()
 
-    count_btn.click(count, files, [totals_state, table])
+    count_btn.click(count, files, [totals_state, table, count_status])
     extras_btn.click(with_extras, [totals_state, *extras], table)
 
 # Gradio 6 ignores scale=0 for a fixed-width icon column, so pin its width

@@ -745,7 +745,8 @@ def expand_archives(sources, extract_dir=EXTRACT_DIR):
 
 def crop_images(folders, output_dir=CROPPED_DIR, crop_box=CROP_BOX):
     """
-    Crops every image found under `folders` into output_dir (flat).
+    Prepares every image found under `folders` in output_dir (flat).
+    Already-cropped strips matching the crop dimensions are kept unchanged.
     Duplicate filenames get a _2, _3... suffix instead of overwriting.
     Returns the list of cropped file paths.
     """
@@ -762,12 +763,22 @@ def crop_images(folders, output_dir=CROPPED_DIR, crop_box=CROP_BOX):
                 out_path = os.path.join(output_dir, f"{stem}_{k}{ext}")
             try:
                 with Image.open(img_path) as img:
-                    img.crop(crop_box).save(out_path)
+                    expected_size = (crop_box[2] - crop_box[0],
+                                     crop_box[3] - crop_box[1])
+                    if img.size == expected_size:
+                        prepared = img.copy()
+                    elif img.width < crop_box[2] or img.height < crop_box[3]:
+                        print(f"Failed to process {img_path}: image is {img.width}x{img.height}; "
+                              f"crop requires at least {crop_box[2]}x{crop_box[3]}")
+                        continue
+                    else:
+                        prepared = img.crop(crop_box)
+                    prepared.save(out_path)
                 cropped_paths.append(out_path)
             except Exception as e:
                 print(f"Failed to process {img_path}: {e}")
 
-    print(f"Successfully cropped {len(cropped_paths)} images!")
+    print(f"Prepared {len(cropped_paths)} images for counting.")
     return cropped_paths
 
 
