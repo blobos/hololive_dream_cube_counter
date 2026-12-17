@@ -103,3 +103,14 @@ With [uv](https://docs.astral.sh/uv/): `uv run python app.py`. The share link is
 | [Segmentation experiments](./docs/segmentation_experiments.md) | Pretrained segmentation masks against the HSV masks |
 | [Colour normalization](./docs/color_normalization_experiments.md) | The pill-neutral white balance and its results |
 | [Report prompt](./docs/report_prompt.md) | The drafting brief for the course paper |
+
+## Credits and licence
+
+OCR is [RapidOCR](https://github.com/RapidAI/RapidOCR) (Apache-2.0), running on
+[ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT) with the PP-OCRv6
+weights from [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (Apache-2.0).
+Third-party component licences, model terms and the game-imagery notice are in
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+This is an unofficial fan-made companion; it is not affiliated with, endorsed by
+or supported by COVER Corp. or hololive production.

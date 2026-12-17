@@ -57,7 +57,7 @@ Everything you are likely to tweak is in the `CONFIG` block at the top of `cube_
 | `TEXT_ROI_TOP_FRAC` | Where the quantity text starts vertically (0.72 means 72% down the strip) |
 | `TEXT_ROI_TRIM_X_FRAC` | Side margin trimmed off each slot before OCR, which drops the capsule border |
 | `OCR_UPSCALE` | How much the text crop is enlarged before OCR |
-| `OCR_ALLOWLIST` | Characters OCR is allowed to return (post-filter; RapidOCR reads the digits, the parser keeps `K`) |
+| `OCR_ALLOWLIST` | Characters OCR (RapidOCR) is allowed to return |
 | `LABEL_ORDER`, `EMOJI` | Output order and emoji |
 
 ## Template setup (optional alternative)
