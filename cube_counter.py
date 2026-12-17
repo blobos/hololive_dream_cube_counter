@@ -18,10 +18,13 @@ Pipeline (each stage is its own function so you can edit/replace it freely):
     add_extra_gems()       optionally type in extra gems by hand
 
 Install:
-    pip install easyocr opencv-python numpy Pillow
+    pip install rapidocr onnxruntime opencv-python numpy Pillow
     pip install py7zr                  # only needed for .7z input (.zip needs nothing extra)
                                        # pyunpack + patool work too, but they need a 7-Zip
                                        # binary (7z/7zz) on PATH; py7zr is pure Python
+
+    OCR is RapidOCR (PP-OCRv6, ONNX) in recognition-only mode. That needs no
+    PyTorch, runs CPU-only, and needs no GPU.
 
 Usage (any mix of zips, 7z files and folders; zips inside zips are opened too):
     python cube_counter.py Screenshots.zip
@@ -82,12 +85,15 @@ TEXT_ROI_TOP_FRAC = 0.72      # quantity pill sits at ~72-90% of the strip heigh
 TEXT_ROI_TRIM_X_FRAC = 0.15   # trim 15% off each side to drop the capsule border
 OCR_UPSCALE = 3
 OCR_ALLOWLIST = "0123456789.kK"
-USE_GPU = True                # EasyOCR falls back to CPU on its own if no CUDA
-# Text detection (reader.readtext) must stay on. Recognition-only
-# (reader.recognize) treats the whole crop as one line of text and reads the
-# rounded ends of the quantity pill as extra digits: "325" came back as
-# "43250", "820" as "08200", "50" as "6500". Detection crops to the text line
-# first and fixes all of them, for ~70 ms per slot instead of ~10 ms.
+# OCR is RapidOCR (PP-OCRv6, ONNX) with the detector and orientation classifier
+# OFF. Only the recogniser loads, so there is no PyTorch dependency, nothing to
+# download beyond the small ONNX weights, and it runs CPU-only.
+#
+# Recognition-only works here because the crop is already isolated: the slot
+# crop below trims the capsule border, which is what a detector would otherwise
+# have to find. EasyOCR could not do this -- its recogniser read the rounded
+# pill ends as digits -- but RapidOCR's reads the trimmed crop cleanly.
+
 
 # How gems are identified:
 #   "color"    = HSV colour masks (see get_tuned_gem_bounds); size (small/big) is
@@ -351,12 +357,25 @@ _reader = None
 
 
 def get_reader():
-    """Creates the EasyOCR reader once, on first use."""
+    """Creates the RapidOCR recognition-only reader once, on first use."""
     global _reader
     if _reader is None:
-        import easyocr  # imported lazily so the rest of the script works without it
-        _reader = easyocr.Reader(["en"], gpu=USE_GPU)
+        from rapidocr import RapidOCR  # lazy: the rest of the script runs without it
+        _reader = RapidOCR(params={
+            "Global.log_level": "error",
+            "Global.use_det": False,   # no detector: the slot crop is already isolated
+            "Global.use_cls": False,   # no angle classifier: the pills are never rotated
+            "Global.use_rec": True,
+        })
     return _reader
+
+
+def _reader_text(output):
+    """Joins RapidOCR's recognised lines into one string."""
+    texts = getattr(output, "txts", None)
+    if not texts:
+        return ""
+    return "".join(texts)
 
 
 def parse_quantity(text):
@@ -388,7 +407,7 @@ def preprocess_slot_text(img_bgr, slot_index, num_slots=NUM_SLOTS):
 
     roi = cv2.resize(roi, (0, 0), fx=OCR_UPSCALE, fy=OCR_UPSCALE, interpolation=cv2.INTER_CUBIC)
 
-    # Grayscale + contrast stretch, then back to 3-channel as EasyOCR expects
+    # Grayscale + contrast stretch, then back to 3-channel as the recogniser expects
     gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
     gray = cv2.normalize(gray, None, 0, 255, cv2.NORM_MINMAX)
     return cv2.cvtColor(gray, cv2.COLOR_GRAY2RGB)
@@ -406,23 +425,10 @@ def ocr_slot_quantity(img_bgr, slot_index, num_slots=NUM_SLOTS,
         raw_text = ocr_recognizer(processed)
     else:
         reader = get_reader()
-        results = reader.readtext(
-            processed,
-            allowlist=OCR_ALLOWLIST,
-            detail=0,
-            text_threshold=0.5,
-            low_text=0.3,
-        )
-        raw_text = "".join(results)
-
-    if not raw_text and ocr_recognizer is None:
-        # Nothing at all was found: recognition-only mode can still answer,
-        # because it has no detector that could have missed the line.
-        try:
-            raw_text = "".join(reader.recognize(processed, allowlist=OCR_ALLOWLIST,
-                                                detail=0))
-        except Exception as e:
-            print(f"  recognize() fallback failed ({e})")
+        # Recognition-only: det and cls are off, so the whole crop is read as one
+        # line. The slot crop above is already trimmed to the digits.
+        output = reader(processed, use_det=False, use_cls=False, use_rec=True)
+        raw_text = _reader_text(output)
 
     return parse_quantity(raw_text), raw_text, processed
 

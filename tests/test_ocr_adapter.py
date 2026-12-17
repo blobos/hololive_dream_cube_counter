@@ -17,10 +17,10 @@ def test_ocr_slot_quantity_accepts_experiment_preprocessor_and_recognizer(monkey
         received["processed"] = img
         return "4.1K"
 
-    def fail_if_easyocr_is_loaded():
-        raise AssertionError("the injected recognizer should bypass EasyOCR")
+    def fail_if_ocr_reader_is_loaded():
+        raise AssertionError("the injected recognizer should bypass the built-in OCR reader")
 
-    monkeypatch.setattr(cc, "get_reader", fail_if_easyocr_is_loaded)
+    monkeypatch.setattr(cc, "get_reader", fail_if_ocr_reader_is_loaded)
 
     count, text, actual_processed = cc.ocr_slot_quantity(
         source,

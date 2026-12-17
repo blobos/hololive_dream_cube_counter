@@ -57,8 +57,7 @@ Everything you are likely to tweak is in the `CONFIG` block at the top of `cube_
 | `TEXT_ROI_TOP_FRAC` | Where the quantity text starts vertically (0.72 means 72% down the strip) |
 | `TEXT_ROI_TRIM_X_FRAC` | Side margin trimmed off each slot before OCR, which drops the capsule border |
 | `OCR_UPSCALE` | How much the text crop is enlarged before OCR |
-| `OCR_ALLOWLIST` | Characters OCR is allowed to return |
-| `USE_GPU` | Use the GPU for OCR if one is available |
+| `OCR_ALLOWLIST` | Characters OCR is allowed to return (post-filter; RapidOCR reads the digits, the parser keeps `K`) |
 | `LABEL_ORDER`, `EMOJI` | Output order and emoji |
 
 ## Template setup (optional alternative)
@@ -136,7 +135,7 @@ For example, `--out experiments/experiment_files/debug/rapidocr/tight/yellow-fil
 
 With `--debug`, each OCR read prints like `slot 2: OCR '1K' -> 1000`, and the exact image the OCR saw is saved as `debug_output/<name>_slot<N>_ocr.png`. If numbers are misread, look at that image first, then adjust `TEXT_ROI_TOP_FRAC`, `TEXT_ROI_TRIM_X_FRAC` or `OCR_UPSCALE`.
 
-Keep text detection on. EasyOCR's `recognize()` treats the whole crop as a single line, and the rounded ends of the quantity pill get read as digits: `325` comes back as `43250`, `820` as `08200`, `50` as `6500`. `readtext()` finds the text line first and reads all of them correctly.
+OCR runs without a text detector. That works because `preprocess_slot_text` already trims the capsule border off the slot crop, so the recogniser only ever sees the digits. This is engine-specific: EasyOCR's recogniser read the rounded pill ends as digits (`325` came back as `43250`, `820` as `08200`, `50` as `6500`) and needed its detector to fix them. RapidOCR's does not, so it ships recognition-only.
 
 ## Checking the numbers by hand
 
@@ -182,9 +181,9 @@ Progress goes to `labels.json` on every keystroke, so quitting loses nothing. `E
 
 ## Speed
 
-OCR is the slow part. Measured on CPU here, EasyOCR takes about 70 ms per number with text detection on, which is the correct setting, against about 10 ms with it off, which misreads the pill edges. Low RAM use is normal because the work is compute-bound. The first run of a session is slower because the models download and load once. A GPU runtime is faster if you have one.
+OCR is the slow part. Because RapidOCR runs recognition-only, each slot costs one small recogniser pass rather than a detector pass plus a recogniser pass. Everything runs on CPU. The first run of a session is slower because the ONNX weights download and load once.
 
-If OCR speed matters more than the shipped default, the experiment runner gets 54/54 with `--engine rapidocr --preprocess tight` at 0.0379 s per image, against 0.217 s for EasyOCR's current preprocessing. See the [engine matrix](../experiments/experiment_files/experiments/ocr_engine_matrix.md).
+There is no GPU path and nothing to configure: the shipped OCR is CPU-only by construction.
 
 ## Limitations
 

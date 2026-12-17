@@ -225,13 +225,17 @@ def build_rapidocr_rec_recognizer(with_confidence=False):
 
 
 def get_easyocr_rec_reader():
-    """Returns an EasyOCR reader with CRAFT text detection disabled."""
+    """Returns an EasyOCR reader with CRAFT text detection disabled.
+
+    Experiment-only: the shipped counter uses RapidOCR and has no torch
+    dependency, so this path is used by the OCR matrix, not by production.
+    """
     if "easyocr-rec" not in _engines:
         import easyocr
-        import cube_counter as cc
 
+        # Recorded CPU-only; the counter no longer exposes a USE_GPU switch.
         _engines["easyocr-rec"] = easyocr.Reader(
-            ["en"], gpu=cc.USE_GPU, detector=False
+            ["en"], gpu=False, detector=False
         )
     return _engines["easyocr-rec"]
 

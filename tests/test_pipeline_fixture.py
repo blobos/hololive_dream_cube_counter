@@ -43,7 +43,7 @@ def test_ground_truth_is_self_consistent(ground_truth):
 
 
 def test_pipeline_matches_the_ground_truth(ground_truth):
-    pytest.importorskip("easyocr")
+    pytest.importorskip("rapidocr")
 
     # Fall back to the committed sample subset when the full capture set is not
     # present, so this stays a real regression test on a fresh clone.

@@ -18,7 +18,7 @@ The shipped counter is `cube_counter.py`. `cube_counter.ipynb` is a standalone C
 | Gem detection | HSV colour masks (`DETECTOR = "color"`), with `MIN_SLOT_PCT = 5.0` and `MIN_COLOR_DOMINANCE = 2.1` |
 | Small or big | The gem's shape solidity, split at `SIZE_SOLIDITY_THRESHOLD = 0.92` |
 | Slot occupancy | The light quantity-pill band under each gem (`PILL_ZONE_FRAC = (0.73, 0.89)`) |
-| OCR | EasyOCR, English, `readtext()` with text detection on, GPU if available otherwise CPU; allowlist `0123456789.kK` |
+| OCR | RapidOCR (PP-OCRv6, ONNX), recognition-only (detector and angle classifier off), CPU-only; no PyTorch |
 | Geometry | Fixed 1080p crop `CROP_BOX = (363, 335, 1557, 560)`, split into 6 equal-width slots; single-row dialogs |
 | Archives | `.zip` through the standard library, `.7z` through `py7zr` (falling back to `pyunpack`/`patool`) |
 | Optional modes | `--row-aware`, `--auto-crop` and `--color-normalization pill-neutral` are off by default and lazily imported when used |
@@ -35,18 +35,18 @@ It scores 54/54 exact inventories on the unfiltered 1920x1080 evaluation set, an
 
 ## Colab, without installing anything
 
-Open [`cube_counter.ipynb`](cube_counter.ipynb) in [Google Colab](https://colab.research.google.com/), run the cells from the top, and use the interface in the last cell. The first cell installs the dependencies. You only need your screenshots, as files or as a zip / 7z of them. A CPU runtime works; pick a GPU runtime if you have one, and the CPU-or-GPU cell shows you which device you got.
+Open [`cube_counter.ipynb`](cube_counter.ipynb) in [Google Colab](https://colab.research.google.com/), run the cells from the top, and use the interface in the last cell. The first cell installs the dependencies. You only need your screenshots, as files or as a zip / 7z of them. A plain CPU runtime is all it needs.
 
 ## Install
 
 ```bash
-pip install easyocr opencv-python numpy Pillow
+pip install rapidocr onnxruntime opencv-python numpy Pillow
 pip install py7zr              # only if you have .7z files (zip needs nothing extra)
 ```
 
 `.7z` files are read with [py7zr](https://pypi.org/project/py7zr/), which is pure Python, so no 7-Zip program has to be installed. If py7zr is missing the script falls back to `pyunpack` / `patool`, and those do need an external unpacker (`7z`, `7zz` or `unar`) on your `PATH`.
 
-EasyOCR downloads its models on first use, so the first run needs internet. It uses the GPU when one is available and falls back to CPU otherwise. Set `USE_GPU = False` to force CPU.
+There is **no PyTorch and no GPU requirement**. OCR is RapidOCR running on ONNX Runtime in recognition-only mode, so the install is small and CPU-only. The small ONNX weights download on first use, so the first run needs internet.
 
 ## Usage
 

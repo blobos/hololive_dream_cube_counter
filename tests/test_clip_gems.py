@@ -5,6 +5,8 @@ the tile crop, and the score-to-slot logic, which is where the bugs live. The
 one integration test at the bottom is skipped unless CLIP is available locally.
 """
 
+import importlib.util
+
 import cv2
 import numpy as np
 import pytest
@@ -84,6 +86,15 @@ class FakeClassifier(clip.ClipGemClassifier):
         return torch.as_tensor(self._score_table, dtype=torch.float32)
 
 
+# CLIP is an experiment-only, PyTorch-backed detector. The shipped counter has
+# no torch dependency, so a torch-free install skips these instead of failing.
+_needs_torch = pytest.mark.skipif(
+    importlib.util.find_spec("torch") is None,
+    reason="CLIP tests need PyTorch, which the shipped counter does not use",
+)
+
+
+@_needs_torch
 class TestClassify:
     def _scores(self, per_slot_winner, confidence, num_labels=None):
         """Builds a label x slot score table with one winner per slot."""
@@ -138,6 +149,7 @@ class TestClassify:
         assert classifier.classify(np.zeros((100, 600, 3), dtype=np.uint8), []) == {}
 
 
+@_needs_torch
 class TestDetectGemsByClip:
     def test_reports_the_rejected_slot_when_verbose(self, monkeypatch, capsys):
         monkeypatch.setattr(clip, "get_classifier", lambda: FakeClassifier(
