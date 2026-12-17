@@ -1,4 +1,9 @@
+# Local Python environments (virtualenv or conda). They hold third-party
+# packages and their bundled model weights, so they must never be committed.
+# The broad .venv*/ rule also covers names such as .venv-conda.bak.
 .venv/
+.venv*/
+/.venv-conda.bak
 __pycache__/
 *.pyc
 debug_output/
@@ -30,3 +35,7 @@ paper
 *.pth
 *.ckpt
 *.safetensors
+# ONNX weights here are third-party (RapidOCR / PaddleOCR, Apache-2.0). They are
+# downloaded at runtime by rapidocr and are never redistributed from this repo,
+# so they must not be committed either.
+*.onnx
