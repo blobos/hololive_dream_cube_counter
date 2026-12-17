@@ -103,4 +103,3 @@ With [uv](https://docs.astral.sh/uv/): `uv run python app.py`. The share link is
 | [Segmentation experiments](./docs/segmentation_experiments.md) | Pretrained segmentation masks against the HSV masks |
 | [Colour normalization](./docs/color_normalization_experiments.md) | The pill-neutral white balance and its results |
 | [Report prompt](./docs/report_prompt.md) | The drafting brief for the course paper |
-| [Release notes v0.1.0](./docs/release/v0.1.0.html) | The self-contained release page: features, evidence numbers, usage and changelog |
