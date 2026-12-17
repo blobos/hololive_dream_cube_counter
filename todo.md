@@ -133,4 +133,4 @@ Outside the scope of the code work.
 - [ ] Academic integrity / generative-AI acknowledgement.
 - [ ] Slides, 20-25, under 5 MB, images JPG at 1920x1080 or less, 12-15 minutes.
 - [ ] `requirements.txt` — install steps currently live only in `README.md` prose.
-- [ ] `LICENSE`.
+- [x] `LICENSE`.

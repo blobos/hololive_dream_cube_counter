@@ -22,7 +22,7 @@ The shipped counter is `cube_counter.py`. `cube_counter.ipynb` is a standalone C
 | Geometry | Fixed 1080p crop `CROP_BOX = (363, 335, 1557, 560)`, split into 6 equal-width slots; single-row dialogs |
 | Archives | `.zip` through the standard library, `.7z` through `py7zr` (falling back to `pyunpack`/`patool`) |
 | Optional modes | `--row-aware`, `--auto-crop` and `--color-normalization pill-neutral` are off by default and lazily imported when used |
-| Not the default | Template matching, CLIP, and the alternative OCR engines (RapidOCR, OnnxTR, SmolDocling) |
+| Not the default | Template matching, CLIP, and the alternative OCR engines (OnnxTR, SmolDocling) |
 
 It scores 54/54 exact inventories on the unfiltered 1920x1080 evaluation set, and 113/113 across the four supported cohorts when the matching optional mode is enabled. The evidence is in the [experiment reports](./docs/cube_counter_experiments.md).
 
@@ -111,6 +111,8 @@ OCR is [RapidOCR](https://github.com/RapidAI/RapidOCR) (Apache-2.0), running on
 weights from [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (Apache-2.0).
 Third-party component licences, model terms and the game-imagery notice are in
 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+The project itself is released under the [MIT licence](./LICENSE).
 
 This is an unofficial fan-made companion; it is not affiliated with, endorsed by
 or supported by COVER Corp. or hololive production.
