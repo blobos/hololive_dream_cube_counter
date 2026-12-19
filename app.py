@@ -57,6 +57,10 @@ DEBUG_DIR = "debug_output"
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".bmp")
 ARCHIVE_EXTENSIONS = (".zip", ".7z")
 
+# Loose image files passed as sources are copied into this subfolder of
+# EXTRACT_DIR, so the rest of the pipeline keeps working on folders only.
+LOOSE_IMAGES_SUBDIR = "_loose_images"
+
 # Layout of the cropped strip
 NUM_SLOTS = 6                 # slots are equal-width columns
 MIN_SLOT_PCT = 5.0            # % of a slot's gem area that must match a colour to count as a gem
@@ -555,6 +559,10 @@ def is_archive(name):
     return name.lower().endswith(ARCHIVE_EXTENSIONS)
 
 
+def is_image(name):
+    return name.lower().endswith(IMAGE_EXTENSIONS)
+
+
 def reset_dir(path):
     """Deletes and recreates a working folder so stale files from earlier runs
     never get counted."""
@@ -600,12 +608,20 @@ def extract_archive(archive_path, dest_dir):
 
 def expand_archives(sources, extract_dir=EXTRACT_DIR):
     """
-    Takes any mix of folders and archives and returns a list of folders that
-    contain the actual files. Archives are extracted into extract_dir (one
-    subfolder each), and archives found inside folders or inside other
-    archives are extracted too.
+    Takes any mix of folders, archives and plain image files and returns a list
+    of folders that contain the actual files. Archives are extracted into
+    extract_dir (one subfolder each), and archives found inside folders or
+    inside other archives are extracted too.
+
+    Loose image files (``IMAGE_EXTENSIONS``) are staged into one shared
+    subfolder of extract_dir, copied with collision-safe names, so every other
+    stage keeps working on folders only. The same path passed twice is counted
+    once, and anything that is neither a folder, an image nor an archive is
+    reported and skipped.
     """
     folders, queue, seen = [], [], set()
+    loose_dir = os.path.join(extract_dir, LOOSE_IMAGES_SUBDIR)
+    loose, seen_images = [], set()
 
     def queue_archives_in(folder):
         for root, _dirs, filenames in os.walk(folder):
@@ -613,14 +629,40 @@ def expand_archives(sources, extract_dir=EXTRACT_DIR):
                 if is_archive(filename):
                     queue.append(os.path.join(root, filename))
 
+    def stage_loose_image(src):
+        os.makedirs(loose_dir, exist_ok=True)
+        stem, ext = os.path.splitext(os.path.basename(src))
+        dest, k = os.path.join(loose_dir, os.path.basename(src)), 1
+        while os.path.exists(dest):
+            k += 1
+            dest = os.path.join(loose_dir, f"{stem}_{k}{ext}")
+        shutil.copyfile(src, dest)
+        loose.append(dest)
+
     for src in sources:
         if os.path.isdir(src):
             folders.append(src)
             queue_archives_in(src)
-        elif is_archive(src):
-            queue.append(src)
+            continue
+
+        if is_archive(src):
+            queue.append(src)  # deduplicated by the extraction loop's `seen` set
+        elif is_image(src):
+            key = os.path.abspath(src)
+            if key in seen_images:
+                continue
+            seen_images.add(key)
+            print(f"Copying {src}...")
+            try:
+                stage_loose_image(src)
+            except OSError as e:
+                print(f"Failed to copy {src}: {e}")
         else:
             print(f"Skipping {src} (not a folder or a supported archive)")
+
+    if loose:
+        print(f"  Staged {len(loose)} loose image(s) in {loose_dir}")
+        folders.append(loose_dir)
 
     n = 0
     while queue:
@@ -887,9 +929,10 @@ def to_table(totals):
 
 
 def count(files, row_aware=False, auto_crop=False, color_normalization="none"):
-    """Extract the archives, count every screenshot, return totals + table HTML."""
+    """Extract archives and stage loose images, count every screenshot,
+    returning totals, table HTML, and status."""
     if not files:
-        return {}, to_table({}), "Upload a screenshot archive first."
+        return {}, to_table({}), "Upload screenshots or a screenshot archive first."
     if row_aware and color_normalization != "none":
         return (
             {},
@@ -931,13 +974,14 @@ with gr.Blocks() as app:
     with gr.Row():
         with gr.Column(scale=1, min_width=0):
             count_btn = gr.Button("1. Count gems", variant="primary")
-            gr.Markdown("Upload `.zip` / `.7z` files with 1920x1080 screenshots "
-                        "or already-cropped 1194x225 strips, then press "
+            gr.Markdown("Drag in screenshots (`.png`, `.jpg`, `.jpeg`, `.bmp`) "
+                        "or `.zip` / `.7z` archives, one or many, then press "
                         "**1. Count gems**; add inventory gems below afterwards.",
                         container=False)
         with gr.Column(scale=1, min_width=0):
-            files = gr.File(file_count="multiple", file_types=[".zip", ".7z"],
-                            label="Screenshot zips", height=140, scale=1, min_width=0)
+            files = gr.File(file_count="multiple",
+                            file_types=[".zip", ".7z", ".png", ".jpg", ".jpeg", ".bmp"],
+                            label="Screenshots or zips", height=140, scale=1, min_width=0)
     gr.Markdown("**Counting options**", container=False)
     with gr.Row():
         row_aware = gr.Checkbox(

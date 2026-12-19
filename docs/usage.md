@@ -5,8 +5,8 @@ Everything about running `cube_counter.py`, tuning it, and what it creates. For 
 ## How it works
 
 ```
-zips / folders
-   │  expand_archives()          extract archives (including nested ones)
+images / zips / folders
+   │  expand_archives()          stage loose images, extract archives (incl. nested)
    ▼
 screenshots
    │  crop_images()              crop to the gem strip using CROP_BOX
@@ -26,6 +26,8 @@ add_extra_gems()                 optional manual additions
 ```
 
 Each stage is its own function, so you can edit or replace one without touching the others.
+
+`expand_archives()` takes any mix of screenshots (`.png`, `.jpg`, `.jpeg`, `.bmp`, one or many), `.zip` / `.7z` archives, and folders. Loose image files are staged into `temp/extracted_images/_loose_images/` with collision-safe names, so every later stage still works on folders. The same path given twice is counted once, and a file that is neither an image nor an archive is reported and skipped.
 
 ### Assumptions the detection makes
 
@@ -172,7 +174,7 @@ Progress goes to `labels.json` on every keystroke, so quitting loses nothing. `E
 
 | Folder | Contents |
 |---|---|
-| `temp/extracted_images/` | Unpacked archives, one subfolder per archive |
+| `temp/extracted_images/` | Unpacked archives, one subfolder per archive, plus `_loose_images/` for screenshots passed as plain files |
 | `temp/cropped_output/` | Cropped strips. Duplicate filenames get `_2`, `_3`, and so on. |
 | `gem_templates/` | Gem icons for template detection, created by `make_templates` and never deleted automatically |
 | `debug_output/` | Only with `--debug`: OCR crops, plus colour masks in colour mode |

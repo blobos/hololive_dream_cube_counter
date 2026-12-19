@@ -29,13 +29,13 @@ It scores 54/54 exact inventories on the unfiltered 1920x1080 evaluation set, an
 ## TL;DR
 
 1. Play at 1920x1080 and capture the board. `1080_macro_scrnsht.ahk` clicks through the game for you, or take the screenshots by hand.
-2. Put the screenshots in a zip, a 7z, or a folder.
-3. Run `python cube_counter.py Screenshots.zip`, or open [`cube_counter.ipynb`](cube_counter.ipynb) in [Google Colab](https://colab.research.google.com/) and press Count gems.
+2. Point the counter at the screenshots themselves (one or many), or put them in a zip, a 7z, or a folder.
+3. Run `python cube_counter.py screenshot.png` (or `python cube_counter.py Screenshots.zip`), or open [`cube_counter.ipynb`](cube_counter.ipynb) in [Google Colab](https://colab.research.google.com/) and press Count gems.
 4. Type in the quantities from your inventory when it asks.
 
 ## Colab, without installing anything
 
-Open [`cube_counter.ipynb`](cube_counter.ipynb) in [Google Colab](https://colab.research.google.com/), run the cells from the top, and use the interface in the last cell. The first cell installs the dependencies. You only need your screenshots, as files or as a zip / 7z of them. A plain CPU runtime is all it needs.
+Open [`cube_counter.ipynb`](cube_counter.ipynb) in [Google Colab](https://colab.research.google.com/), run the cells from the top, and use the interface in the last cell. The first cell installs the dependencies. You only need your screenshots, dragged in as image files or as a zip / 7z of them. A plain CPU runtime is all it needs.
 
 ## Install
 
@@ -50,9 +50,11 @@ There is **no PyTorch and no GPU requirement**. OCR is RapidOCR running on ONNX 
 
 ## Usage
 
-Pass any mix of `.zip` and `.7z` files and folders. Nesting is handled: zips inside zips and archives inside folders get opened as well.
+Pass screenshots directly (`.png`, `.jpg`, `.jpeg`, `.bmp`, one or many), or any mix of `.zip` and `.7z` files and folders. Nesting is handled: zips inside zips and archives inside folders get opened as well.
 
 ```bash
+python cube_counter.py screenshot.png
+python cube_counter.py *.png                           # several screenshots at once
 python cube_counter.py Screenshots.zip
 python cube_counter.py a.zip b.zip some_folder/
 python cube_counter.py temp/cropped_output/ --no-crop   # images are already cropped
@@ -76,7 +78,7 @@ At the end it asks for extra gems to add by hand, one prompt per gem type, and E
 
 ## Web interface
 
-`app.py` runs the same pipeline behind the Gradio UI from the last notebook cell, without Jupyter. Upload zips / 7z files containing 1920x1080 screenshots or already-cropped 1194x225 strips, choose optional row-aware counting, auto-panel crop, or pill-neutral color normalization, then press **Count gems**. These options default to off / `none`; pill-neutral is for yellow-filtered captures, requires the color detector, and cannot be combined with row-aware counting. The Colab notebook exposes the same options.
+`app.py` runs the same pipeline behind the Gradio UI from the last notebook cell, without Jupyter. Upload screenshots (`.png`, `.jpg`, `.jpeg`, `.bmp`) or zips / 7z files of 1920x1080 screenshots or already-cropped 1194x225 strips, choose optional row-aware counting, auto-panel crop, or pill-neutral color normalization, then press **Count gems**. These options default to off / `none`; pill-neutral is for yellow-filtered captures, requires the color detector, and cannot be combined with row-aware counting. The Colab notebook exposes the same options.
 
 ```bash
 python app.py                  # local UI plus a public *.gradio.live share link

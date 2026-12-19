@@ -2,6 +2,8 @@ import ast
 import json
 from pathlib import Path
 
+import gradio as gr
+
 import app
 import cube_counter
 
@@ -148,3 +150,62 @@ def test_count_callbacks_report_incompatible_modes(monkeypatch):
 
     assert "cannot be combined" in app_result[2]
     assert "cannot be combined" in notebook_result[2]
+
+
+# --- Plain image uploads ------------------------------------------------------
+
+IMAGE_PATHS = ["Screenshot (237).png", "Screenshot (238).jpg"]
+
+
+def test_app_count_passes_uploaded_images_through_unchanged(monkeypatch):
+    seen = {}
+
+    def fake_run_pipeline(paths, **options):
+        seen["paths"] = paths
+        return {"blue big": 40}, {path: {"blue big": 40} for path in paths}
+
+    monkeypatch.setattr(app, "run_pipeline", fake_run_pipeline)
+    result = app.count(IMAGE_PATHS)
+
+    assert seen["paths"] == IMAGE_PATHS
+    assert result[0] == {"blue big": 40}
+    assert "Counted gems from 2 screenshot(s)." == result[2]
+
+
+def test_app_count_unwraps_gradio_uploaded_file_objects(monkeypatch):
+    """gr.File hands the callback FileData objects (with .name), not plain paths."""
+    class Uploaded:
+        def __init__(self, name):
+            self.name = name
+
+    seen = {}
+    monkeypatch.setattr(
+        app, "run_pipeline",
+        lambda paths, **options: seen.update(paths=paths) or ({}, {}),
+    )
+
+    app.count([Uploaded(p) for p in IMAGE_PATHS])
+
+    assert seen["paths"] == IMAGE_PATHS
+
+
+def test_notebook_count_passes_uploaded_images_through_unchanged():
+    seen = {}
+    count = _notebook_count_callback(
+        lambda paths, **options: seen.update(paths=paths) or ({}, {})
+    )
+
+    count(IMAGE_PATHS)
+
+    assert seen["paths"] == IMAGE_PATHS
+
+
+def test_file_widget_accepts_screenshots_and_archives():
+    file_inputs = [block for block in app.app.blocks.values() if isinstance(block, gr.File)]
+
+    assert len(file_inputs) == 1
+    widget = file_inputs[0]
+    assert widget.file_count == "multiple"
+    for extension in (".zip", ".7z", ".png", ".jpg", ".jpeg", ".bmp"):
+        assert extension in widget.file_types
+    assert widget.label == "Screenshots or zips"

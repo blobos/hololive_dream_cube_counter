@@ -4,6 +4,10 @@ The .7z tests build their own tiny archives, so they need no screenshots and no
 7-Zip program installed. That is exactly the regression they guard: patool used
 to be the only .7z path, and it fails ("patool can not unpack") on machines
 without a 7z/7zz/unar binary.
+
+Loose image files (a bare .png/.jpg passed as a source) are staged into
+`<extract_dir>/_loose_images`, so expand_archives still returns folders and the
+rest of the pipeline is unchanged. Those tests are here too.
 """
 
 import os
@@ -89,3 +93,100 @@ def test_expand_archives_unpacks_nested_archives(tmp_path):
     found = [p for folder in folders for p in cc.find_images(folder)]
 
     assert [os.path.basename(p) for p in found] == ["inner.png"]
+# --- Loose image files as sources --------------------------------------------
+
+def find_image_names(folders):
+    """Every image expand_archives pointed at, as bare filenames."""
+    return [os.path.basename(p) for folder in folders for p in cc.find_images(folder)]
+
+
+def test_expand_archives_accepts_a_single_bare_image(tmp_path):
+    source = write_png(tmp_path / "shot.png")
+
+    folders = cc.expand_archives([source], extract_dir=str(tmp_path / "extract"))
+
+    assert find_image_names(folders) == ["shot.png"]
+
+
+def test_expand_archives_accepts_several_bare_images(tmp_path):
+    sources = [write_png(tmp_path / f"shot{i}.png") for i in range(3)]
+
+    folders = cc.expand_archives(sources, extract_dir=str(tmp_path / "extract"))
+
+    assert sorted(find_image_names(folders)) == ["shot0.png", "shot1.png", "shot2.png"]
+
+
+def test_expand_archives_accepts_images_mixed_with_an_archive(tmp_path):
+    image = write_png(tmp_path / "loose.png")
+    archived = write_png(tmp_path / "archived.png")
+    archive = tmp_path / "shots.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.write(archived, arcname=os.path.basename(archived))
+
+    folders = cc.expand_archives([image, str(archive)], extract_dir=str(tmp_path / "extract"))
+
+    assert sorted(find_image_names(folders)) == ["archived.png", "loose.png"]
+
+
+def test_expand_archives_keeps_loose_images_in_their_own_folder(tmp_path):
+    image = write_png(tmp_path / "loose.png")
+
+    folders = cc.expand_archives([image], extract_dir=str(tmp_path / "extract"))
+
+    assert folders == [os.path.join(str(tmp_path / "extract"), cc.LOOSE_IMAGES_SUBDIR)]
+
+
+def test_expand_archives_skips_a_non_image_non_archive_file(tmp_path, capsys):
+    notes = tmp_path / "notes.txt"
+    notes.write_text("not a screenshot")
+
+    folders = cc.expand_archives([str(notes)], extract_dir=str(tmp_path / "extract"))
+
+    assert folders == []
+    assert f"Skipping {notes} (not a folder or a supported archive)" in capsys.readouterr().out
+
+
+def test_expand_archives_does_not_count_a_path_passed_twice(tmp_path):
+    image = write_png(tmp_path / "shot.png")
+
+    folders = cc.expand_archives([image, image], extract_dir=str(tmp_path / "extract"))
+
+    assert find_image_names(folders) == ["shot.png"]
+
+
+def test_expand_archives_gives_same_named_images_distinct_staged_names(tmp_path):
+    for name in ("a", "b"):
+        (tmp_path / name).mkdir()
+    first = write_png(tmp_path / "a" / "shot.png", value=10)
+    second = write_png(tmp_path / "b" / "shot.png", value=20)
+
+    folders = cc.expand_archives([first, second], extract_dir=str(tmp_path / "extract"))
+
+    assert sorted(find_image_names(folders)) == ["shot.png", "shot_2.png"]
+
+
+def test_run_pipeline_counts_a_single_bare_image(tmp_path, monkeypatch):
+    """Full run_pipeline path with OCR stubbed out, so it stays fast and offline."""
+    # Already-cropped strip, so crop_images keeps it as-is (no 1557x560 needed).
+    image = tmp_path / "strip.png"
+    assert cv2.imwrite(str(image), np.full((225, 1194, 3), 120, np.uint8))
+    seen = {}
+
+    monkeypatch.setattr(cc, "EXTRACT_DIR", str(tmp_path / "extract"))
+    monkeypatch.setattr(cc, "CROPPED_DIR", str(tmp_path / "cropped"))
+
+    def fake_cumulative_gem_count(paths, **kwargs):
+        seen["paths"] = [os.path.basename(p) for p in paths]
+        seen["kwargs"] = kwargs
+        return {"blue big": 40}, {p: {"blue big": 40} for p in paths}
+
+    monkeypatch.setattr(cc, "cumulative_gem_count", fake_cumulative_gem_count)
+
+    totals, per_image = cc.run_pipeline([str(image)])
+
+    assert totals == {"blue big": 40}
+    assert len(per_image) == 1
+    assert seen["paths"] == ["strip.png"]  # the staged copy, then cropped as-is
+    assert seen["kwargs"]["row_aware"] is False
+    assert (tmp_path / "extract" / cc.LOOSE_IMAGES_SUBDIR / "strip.png").is_file()
+    assert (tmp_path / "cropped" / "strip.png").is_file()

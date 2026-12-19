@@ -7,7 +7,7 @@ its colour), OCRs the quantity printed under each gem, and sums everything up.
 
 Pipeline (each stage is its own function so you can edit/replace it freely):
 
-    expand_archives()      zips / 7z (even nested) -> folders of screenshots
+    expand_archives()      loose images + zips / 7z (even nested) -> folders of screenshots
     crop_images()          full screenshots -> cropped strips
     count_gems()           one image -> {"red small": 40, ...}
         apply_color_thresholds()   HSV colour masks             <-- colour tuning lives here
@@ -26,7 +26,10 @@ Install:
     OCR is RapidOCR (PP-OCRv6, ONNX) in recognition-only mode. That needs no
     PyTorch, runs CPU-only, and needs no GPU.
 
-Usage (any mix of zips, 7z files and folders; zips inside zips are opened too):
+Usage (any mix of image files, zips, 7z files and folders; single or several
+images; zips inside zips are opened too):
+    python cube_counter.py screenshot.png
+    python cube_counter.py one.png two.png *.png
     python cube_counter.py Screenshots.zip
     python cube_counter.py a.zip b.zip some_folder/
     python cube_counter.py temp/cropped_output/ --no-crop # already-cropped images
@@ -67,6 +70,10 @@ DEBUG_DIR = "debug_output"
 
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".bmp")
 ARCHIVE_EXTENSIONS = (".zip", ".7z")
+
+# Loose image files passed as sources are copied into this subfolder of
+# EXTRACT_DIR, so the rest of the pipeline keeps working on folders only.
+LOOSE_IMAGES_SUBDIR = "_loose_images"
 
 # Layout of the cropped strip
 NUM_SLOTS = 6                 # slots are equal-width columns
@@ -654,6 +661,10 @@ def is_archive(name):
     return name.lower().endswith(ARCHIVE_EXTENSIONS)
 
 
+def is_image(name):
+    return name.lower().endswith(IMAGE_EXTENSIONS)
+
+
 def reset_dir(path):
     """Deletes and recreates a working folder so stale files from earlier runs
     never get counted."""
@@ -699,12 +710,20 @@ def extract_archive(archive_path, dest_dir):
 
 def expand_archives(sources, extract_dir=EXTRACT_DIR):
     """
-    Takes any mix of folders and archives and returns a list of folders that
-    contain the actual files. Archives are extracted into extract_dir (one
-    subfolder each), and archives found inside folders or inside other
-    archives are extracted too.
+    Takes any mix of folders, archives and plain image files and returns a list
+    of folders that contain the actual files. Archives are extracted into
+    extract_dir (one subfolder each), and archives found inside folders or
+    inside other archives are extracted too.
+
+    Loose image files (``IMAGE_EXTENSIONS``) are staged into one shared
+    subfolder of extract_dir, copied with collision-safe names, so every other
+    stage keeps working on folders only. The same path passed twice is counted
+    once, and anything that is neither a folder, an image nor an archive is
+    reported and skipped.
     """
     folders, queue, seen = [], [], set()
+    loose_dir = os.path.join(extract_dir, LOOSE_IMAGES_SUBDIR)
+    loose, seen_images = [], set()
 
     def queue_archives_in(folder):
         for root, _dirs, filenames in os.walk(folder):
@@ -712,14 +731,40 @@ def expand_archives(sources, extract_dir=EXTRACT_DIR):
                 if is_archive(filename):
                     queue.append(os.path.join(root, filename))
 
+    def stage_loose_image(src):
+        os.makedirs(loose_dir, exist_ok=True)
+        stem, ext = os.path.splitext(os.path.basename(src))
+        dest, k = os.path.join(loose_dir, os.path.basename(src)), 1
+        while os.path.exists(dest):
+            k += 1
+            dest = os.path.join(loose_dir, f"{stem}_{k}{ext}")
+        shutil.copyfile(src, dest)
+        loose.append(dest)
+
     for src in sources:
         if os.path.isdir(src):
             folders.append(src)
             queue_archives_in(src)
-        elif is_archive(src):
-            queue.append(src)
+            continue
+
+        if is_archive(src):
+            queue.append(src)  # deduplicated by the extraction loop's `seen` set
+        elif is_image(src):
+            key = os.path.abspath(src)
+            if key in seen_images:
+                continue
+            seen_images.add(key)
+            print(f"Copying {src}...")
+            try:
+                stage_loose_image(src)
+            except OSError as e:
+                print(f"Failed to copy {src}: {e}")
         else:
             print(f"Skipping {src} (not a folder or a supported archive)")
+
+    if loose:
+        print(f"  Staged {len(loose)} loose image(s) in {loose_dir}")
+        folders.append(loose_dir)
 
     n = 0
     while queue:
@@ -878,7 +923,8 @@ def main(argv=None):
     """CLI entry point. In a notebook, call main(["/content/Screenshots.zip"])."""
     parser = argparse.ArgumentParser(description="Count gems from inventory screenshots.")
     parser.add_argument("sources", nargs="*",
-                        help="One or more .zip/.7z files and/or folders of images")
+                        help="One or more .png/.jpg/.jpeg/.bmp files, .zip/.7z "
+                             "archives of them, and/or folders of them")
     parser.add_argument("--no-crop", action="store_true",
                         help="Images are already cropped; skip the crop step")
     parser.add_argument("--debug", action="store_true",
@@ -904,7 +950,7 @@ def main(argv=None):
             print('In a notebook, pass your files explicitly, e.g.\n'
                   '    main(["/content/Screenshots.zip"])')
             return
-        parser.error("give at least one .zip/.7z file or folder")
+        parser.error("give at least one image file, .zip/.7z file or folder")
 
     if args.row_aware and DETECTOR != "color":
         parser.error("--row-aware requires the colour detector")
