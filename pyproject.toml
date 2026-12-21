@@ -1,6 +1,6 @@
 [project]
 name = "hololive-dream-cube-counter"
-version = "0.1.0"
+version = "0.1.2"
 description = "Hololive Dreams gem/cube counter (notebook + CLI)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
